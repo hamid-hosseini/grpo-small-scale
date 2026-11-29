@@ -78,3 +78,14 @@ def load_splits(revision, val_size, seed):
         "test": test,
         "dropped_train_in_test": len(train_all) - len(train),
     }
+
+
+
+def fingerprint(splits):
+    """SHA-256 over the ids, questions and gold answers of all three sets, in order.
+    It changes if the dataset version or the split changes, so every result records it."""
+    digest = hashlib.sha256()
+    for name in ("train", "val", "test"):
+        for r in splits[name]:
+            digest.update(f"{r['id']}\t{r['question']}\t{r['gold']}\n".encode())
+    return digest.hexdigest()
