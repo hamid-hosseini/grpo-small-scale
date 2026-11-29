@@ -9,11 +9,17 @@ steps, and checkpoints/final at the end) and completions.jsonl (every completion
 TRL scored, with its rewards and the number of updates made before it was
 generated). Writes into the repository: results/runs/<run>/train_log.json, with
 the settings, TRL's per-step log and the run's outcome, also when training fails.
+
+With --logprob-check N, the run also samples one completion for each of N training
+prompts from TRL's vLLM engine before and after training, and compares the
+log-probs of the sampled tokens under vLLM, the trainer (adapter on) and the base
+model (adapter off). Written to results/runs/<run>/logprob_check.json.
 """
 
 import argparse
 import json
 import os
+import random
 import shutil
 import socket
 import subprocess
@@ -59,6 +65,67 @@ class CompletionLogger:
         return [0.0] * len(completions)
 
 
+def logprob_gap(trainer, tokenizer, conversations, max_tokens):
+    """Push the current weights into TRL's vLLM engine, as TRL does before each
+    generation, sample one completion per prompt at temperature 1.0 with no top-p
+    or top-k, and compare the per-token log-probs of the sampled tokens under vLLM,
+    the trainer with its adapter, and the base model without it. vLLM 0.8.5 returns
+    log-probs computed from the raw logits, which at temperature 1.0 with no
+    filtering are the probabilities it sampled from."""
+    import torch
+    from vllm import SamplingParams
+
+    trainer._move_model_to_vllm()
+    prompts = [tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=True)
+               for c in conversations]
+    params = SamplingParams(temperature=1.0, top_p=1.0, top_k=-1, max_tokens=max_tokens,
+                            logprobs=0)
+    outputs = trainer.llm.generate(prompts, sampling_params=params, use_tqdm=False)
+    model = trainer.accelerator.unwrap_model(trainer.model)
+    was_training = model.training
+    model.eval()
+
+    def token_logprobs(ids, n_prompt):
+        x = torch.tensor([ids], device=model.device)
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = model(input_ids=x).logits[0, n_prompt - 1:-1].float()
+        return torch.log_softmax(logits, dim=-1).gather(1, x[0, n_prompt:, None]).squeeze(1).cpu()
+
+    vt, tb, vb = [], [], []
+    for o in outputs:
+        c = o.outputs[0]
+        if not c.token_ids:
+            continue
+        ids, n_prompt = list(o.prompt_token_ids) + list(c.token_ids), len(o.prompt_token_ids)
+        vllm_lp = torch.tensor([lp[t].logprob for lp, t in zip(c.logprobs, c.token_ids)])
+        trainer_lp = token_logprobs(ids, n_prompt)
+        with model.disable_adapter():
+            base_lp = token_logprobs(ids, n_prompt)
+        vt.append(trainer_lp - vllm_lp)
+        tb.append(trainer_lp - base_lp)
+        vb.append(vllm_lp - base_lp)
+    model.train(was_training)
+
+    d_vt, d_tb, d_vb = torch.cat(vt), torch.cat(tb), torch.cat(vb)
+
+    def stats(d):
+        return {"mean": d.mean().item(), "std": d.std().item(),
+                "mean_abs": d.abs().mean().item(), "max_abs": d.abs().max().item()}
+
+    ratio = torch.tensor([d.sum().item() for d in vt]).exp()
+    q = torch.quantile(ratio, torch.tensor([0.05, 0.5, 0.95]))
+    corr = torch.corrcoef(torch.stack([d_vb, d_tb]))[0, 1].item() if d_tb.std() > 0 else None
+    return {
+        "sequences": len(vt), "tokens": d_vt.numel(),
+        "trainer_minus_vllm": stats(d_vt),
+        "trainer_minus_base": stats(d_tb),
+        "vllm_minus_base": stats(d_vb),
+        "sequence_ratio_trainer_over_vllm": {"p05": q[0].item(), "median": q[1].item(),
+                                             "p95": q[2].item()},
+        "corr_vllm_movement_vs_trainer_movement": corr,
+    }
+
+
 def git(*args):
     return subprocess.run(["git", "-C", str(REPO), *args],
                           capture_output=True, text=True).stdout.strip()
@@ -71,6 +138,9 @@ def main():
     parser.add_argument("--output-root", required=True,
                         help="folder for checkpoints and completions, outside the repository")
     parser.add_argument("--max-steps", type=int, help="stop after this many updates (trial runs)")
+    parser.add_argument("--logprob-check", type=int, metavar="N",
+                        help="compare vLLM, trainer and base log-probs on N training prompts "
+                             "before and after training")
     parser.add_argument("--overwrite", action="store_true",
                         help="replace an existing run of the same name")
     args = parser.parse_args()
@@ -156,10 +226,21 @@ def main():
         },
         "status": "running",
     }
+    check = None
+    if args.logprob_check:
+        check_rows = random.Random(0).sample(rows, args.logprob_check)
+        check_prompts = [r["prompt"] for r in check_rows]
+        check = {"prompt_ids": [r["id"] for r in check_rows],
+                 "before_training": logprob_gap(trainer, tokenizer, check_prompts,
+                                                cfg["max_completion_length"])}
     start = time.perf_counter()
     try:
         output = trainer.train()
         trainer.save_model(str(run_dir / "checkpoints" / "final"))
+        if check is not None:
+            check["after_training"] = logprob_gap(trainer, tokenizer, check_prompts,
+                                                  cfg["max_completion_length"])
+            check["updates_between"] = trainer.state.global_step
         record["status"] = "completed"
         record["train_metrics"] = output.metrics
     except Exception:
@@ -183,6 +264,8 @@ def main():
             "log_history": trainer.state.log_history,
         })
         (log_dir / "train_log.json").write_text(json.dumps(record, indent=1, default=str) + "\n")
+        if check is not None:
+            (log_dir / "logprob_check.json").write_text(json.dumps(check, indent=1) + "\n")
         print(f"{record['status']}: {record['global_step']} steps in {record['wall_seconds']} s; "
               f"log in {log_dir / 'train_log.json'}")
 
