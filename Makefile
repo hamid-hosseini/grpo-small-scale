@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -45,3 +45,7 @@ trial:
 # Before the main run: vLLM vs trainer log-probs, and the weight-sync check.
 logprob-check:
 > $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml --run logprob_check_0.5b --max-steps 10 --logprob-check 64 --overwrite --output-root $(PROJECT)/runs
+
+# Step 5: the main 0.5B GRPO run (one pass over the training pool).
+train-0.5b:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml --run grpo_0.5b --output-root $(PROJECT)/runs
