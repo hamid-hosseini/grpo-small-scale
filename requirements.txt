@@ -7,3 +7,4 @@ transformers==4.51.3
 accelerate==1.6.0
 datasets==3.6.0
 pyyaml==6.0.4
+pytest==9.2.0
