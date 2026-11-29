@@ -1,0 +1,46 @@
+# GRPO training settings for the main 0.5B run, layered on config/base.yaml.
+# Every value is set explicitly, including those equal to TRL 0.18.2's defaults,
+# because TRL's defaults have changed between versions.
+
+# Data and sampling
+num_generations: 8
+per_device_train_batch_size: 8      # completions per micro-batch: one prompt's group
+gradient_accumulation_steps: 16     # 16 prompts, 128 completions per optimizer step
+num_train_epochs: 1                 # one pass over the 6,973-prompt training pool
+max_prompt_length: 512              # checked against the longest training prompt at start
+max_completion_length: 1024         # the same cap as evaluation
+temperature: 1.0
+top_p: 1.0
+top_k: null
+
+# Optimization
+learning_rate: 1.0e-5               # written with ".0": PyYAML reads "1e-5" as a string
+lr_scheduler_type: constant
+warmup_steps: 0
+seed: 0
+
+# GRPO objective
+beta: 0.04
+loss_type: bnpo
+scale_rewards: true
+num_iterations: 1
+epsilon: 0.2
+
+# Rewards, in the order of src.reward.REWARD_FUNCTIONS:
+# correctness (lenient), format, strict correctness (logged, never optimized)
+reward_weights: [1.0, 1.0, 0.0]
+
+# LoRA (passed to peft.LoraConfig, not to GRPOConfig)
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# Precision and generation backend
+bf16: true                          # autocast; the base weights stay in fp32, TRL's default
+vllm_gpu_memory_utilization: 0.3
+gradient_checkpointing: false
+
+# Records
+logging_steps: 1
+save_steps: 50
