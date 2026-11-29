@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke
+.PHONY: test smoke baseline baseline-repeat
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -25,3 +25,11 @@ smoke:
 # Unit tests; CPU only, no GPU needed.
 test:
 > $(RUN) -m pytest -q -rx tests
+
+# Step 4: the untrained model on the held-out test split.
+baseline:
+> $(RUN) -m src.evaluate --split test --out results/baseline.json
+
+# Step 4 check: the same evaluation again, to measure run-to-run variation.
+baseline-repeat:
+> $(RUN) -m src.evaluate --split test --out results/runs/baseline_repeat.json
