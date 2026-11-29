@@ -1,0 +1,10 @@
+# Python bytecode, created when src/ and tests/ run
+__pycache__/
+# Created by pytest
+.pytest_cache/
+# Created by JupyterLab when files in the repo are opened
+.ipynb_checkpoints/
+# Model weights and LoRA adapters live in /projects, never in the repo
+*.safetensors
+*.bin
+*.pt
