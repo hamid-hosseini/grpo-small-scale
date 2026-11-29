@@ -146,3 +146,49 @@ counted as allocated time (wall time x number of GPUs), failures included.
   here; run-to-run variation moved lenient accuracy by about 0.3 points.
 - **Open for step 5:** whether format A can be learned from a starting point where the
   tags almost never appear. To be measured under sampling before training is designed.
+
+  
+## 2026-11-29 (step 5)
+
+- **Format probe:** `make format-probe`, 1 min 35 s; 200 training prompts x 16 samples at
+  temperature 1.0. Answer tag 4.3%, strict parse 2.6%, think block 1.8%, `\boxed` 18.6%,
+  lenient correct 39.0%, truncated 0.16%. Share of prompts whose group varies, for groups
+  of 4 / 8 / 16: strict parse 9.5% / 16.0% / 34.5%; lenient correctness 59.5% / 79.5% /
+  86.5%. Format A kept.
+- **Rewards (approved):** correctness uses lenient extraction; format is binary (one
+  non-empty think block, then one strictly parseable answer block, whitespace only around
+  them); weights 1.0 / 1.0; strict correctness logged with weight 0.
+- **Training settings (approved):** 8 completions per prompt, 16 prompts per update, one
+  pass over the training pool, learning rate 1e-5 constant, LoRA r=16 / alpha=32 on all
+  seven projections, beta 0.04, bnpo loss, fp32 base with bf16 autocast. The LoRA
+  learning rate and rank follow "LoRA Without Regret" (Schulman et al., 2025), whose
+  summary also reports that LoRA can tolerate large batches worse than full fine-tuning;
+  128 completions per update is recorded as a limitation.
+- **Trial:** `make trial`, 10 updates in 143.4 s (14.1 s per update); peak GPU memory
+  52.1 GB; longest training prompt 309 tokens. Base-weight drift after 10 syncs: 168
+  tensors, at most 8.94e-08 (2.98e-08 after 2 syncs). Only 3 of 1,280 completions had the
+  full format.
+- **Format near-misses:** of 4,480 completions (trial and probe), 241 contain any tag;
+  215 of those fail because they lack exactly one of each tag; only 26 have exactly one
+  of each, and 7 pass. The full format's rate under sampling is about 0.16%.
+- **Correction:** the step-99 reason for "no partial credit" treated the separately
+  measured strict-parse and think-block rates as the rate of the full format. Decision
+  after the evidence above, made before the main run: keep the binary format reward.
+- **vLLM 0.8.5 log-probs** come from the raw logits, before temperature scaling. At
+  temperature 1.0 with no top-p or top-k they equal the sampling distribution; at other
+  temperatures they would not.
+- **Log-prob and weight-sync check:** `make logprob-check`, 3 min 56 s, 64 training
+  prompts. Before training (17,306 tokens): trainer minus vLLM per token mean -0.00046
+  (a per-token KL of about 4.6e-4), standard deviation 0.032, mean absolute 0.0126,
+  maximum 0.45. Sequence-level probability ratio, trainer over vLLM: median 0.88, 5th to
+  95th percentile 0.38 to 2.21. After 10 updates: vLLM's and the trainer's movement from
+  the base correlate at 0.81 (about 0.86 expected if vLLM tracked the trainer exactly up
+  to the measured noise); vLLM moved 0.0191 from the base against the trainer's 0.0197;
+  the trainer-vLLM gap stayed at 0.0119. The weight sync works. The uncorrected sequence
+  ratios are a measured property of TRL 0.18.2 and go in the README body.
+- **Main run launched:** `make train-0.5b`, 435 updates. At update 349, after 1 h 16 min:
+  13.8 s per update, GPU 72% busy, 60 GB in use, checkpoints every 50 updates. Exact
+  times are in its train_log.json.
+- **Correction:** the launch command ended in `| tail -n 5`, which holds back all output
+  until the run ends, so no progress bar appeared on screen as I had said it would.
+  Progress was read from the console log written by `tee` instead.
