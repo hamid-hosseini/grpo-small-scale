@@ -99,3 +99,50 @@ counted as allocated time (wall time x number of GPUs), failures included.
     comparison between vLLM and the trainer will test this.
 - **Budget:** 1.23 of 20 GPU-h used (1.13 in sessions with no GPU computation, 0.10
   on the smoke test); 18.77 remaining.
+
+
+  
+## 2026-11-29 (continued)
+
+- **Compute.** The 20 GPU-hour budget no longer applies: the advisor provides the GPUs
+  at no cost and sessions are requested as needed. JupyterLab job 12237408 (imanilab,
+  1 A100, 8 cores, 32 GB, 24 h) on d3233; a labmate uses the node's other GPU. The first
+  smoke test's measured peak memory was 5,298,500 KB (about 5.1 GB).
+- **Format decision:** format A, `<think> ... </think> <answer> ... </answer>`, with strict
+  and lenient accuracy both reported.
+- **GSM8K** downloaded at revision 740312add88f781978c0658806c59bc2815b9866: 7,473 train,
+  1,319 test. Every final answer is an integer; 93 use thousands commas (79 train, 14 test);
+  every solution has exactly one `####`; no train question appears in the test split.
+- **Split** (approved): train 6,973, validation 500 (seed 0, chosen by SHA-256 of the
+  question), test 1,319, no checkpoint selection. Data fingerprint
+  d4e9e50eabab8e4c4706ee823cfe4909bd741f146f9d07d7cf80ad37f45565fa. The validation set is
+  spread evenly over the train split (chi-square 10.8 on 9 df, p about 0.29; mean row index
+  3,605 against 3,736 expected, about 1.4 standard errors).
+- **Offline loading:** `datasets` reports using "the latest cached version" in offline mode,
+  which could load a different version if one were cached. Every result now records the
+  data fingerprint, and a unit test asserts it.
+- **base.yaml:** the DeepSeek-R1 (R1-Zero) template as the system prompt, verbatim; model
+  revision pinned. Makefile and kernel run with HF_HUB_OFFLINE=1 and vLLM's cache in the
+  project folder. pyyaml 6.0.4 and pytest 9.2.0 pinned as direct dependencies.
+- **Smoke test rerun** in the new environment (offline, project vLLM cache): PASSED in
+  3 min 30 s at commit d6e1f80, record results/runs/20261129T204717Z_smoke/. The base-weight
+  drift reproduced exactly (168 tensors, at most 2.98e-08). The largest LoRA change differed
+  from the first run's in the 12th digit, so runs are not bit-identical.
+- **Extraction and evaluation** written and tested before any training: 30 tests pass, and
+  6 known limitations of the extractor are kept as expected failures.
+- **Correction:** `make test | tail` returns tail's exit status, so a failing test would not
+  have stopped the commit that followed. Such commands now start with `set -o pipefail`.
+- **Baseline (step 4):** `make baseline`, 1 min 42 s in total (estimated 3 to 6 min); vLLM
+  start-up 60 s, generation 14.0 s. Strict accuracy 0.0000 [0.0000, 0.0000]; lenient
+  accuracy 0.4579 [0.4306, 0.4852]; strict-parse rate 0.0015; truncation rate 0.0121.
+  The zero is real, not a parser artifact: `<answer>` appears in 3 of 1,319 completions
+  (a loose pattern for any case or spacing also finds 3), `<think>` in 1, while `\boxed`
+  appears in 620. Under greedy decoding the model ignores the requested tags and keeps its
+  own `\boxed` habit.
+- **Baseline repeat:** `make baseline-repeat`, 1 min 34 s. Lenient accuracy 0.4549
+  [0.4276, 0.4822]. 146 of 1,319 completions differ from the first run, and 8 problems
+  changed between correct and wrong (604 correct, then 600). Paired 95% interval of the
+  difference: [-0.0076, +0.0008]. Greedy vLLM evaluation is not reproducible bit for bit
+  here; run-to-run variation moved lenient accuracy by about 0.3 points.
+- **Open for step 5:** whether format A can be learned from a starting point where the
+  tags almost never appear. To be measured under sampling before training is designed.
