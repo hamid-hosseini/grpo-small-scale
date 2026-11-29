@@ -1,0 +1,101 @@
+# Log
+
+Dated running log, oldest first. It records failed and wasted runs as well as
+successful ones, with how long each took. GPU budget: 20 GPU-hours in total,
+counted as allocated time (wall time x number of GPUs), failures included.
+
+## 2026-11-28
+
+- **Pins approved (step 1).** trl 0.18.2, vllm 0.8.5.post1, torch 2.6.0, peft 0.15.2,
+  transformers 4.51.3, accelerate 1.6.0, datasets 3.6.0. TRL's colocate mode first
+  appears in 0.18.0, and later TRL versions require newer vLLM. vLLM 0.8.5.post1 is
+  built against torch 2.6.0 with CUDA 12.4, one minor version above what driver
+  545.23.08 supports (12.3), so the stack relies on CUDA minor version compatibility,
+  which excludes PTX JIT. Fallback if it failed: the CUDA 11.8 builds.
+- **Install attempt 1 failed: disk quota.** Slurm job 12225563 (imanilab, 1 GPU,
+  21:10:46 to 22:12:42, 1:01:56, 1.03 GPU-h). The venv was created in
+  ~/Thesis/GRPO/.venv, and `pip install vllm==0.8.5.post1` failed during installation
+  with OSError Errno 122, Disk quota exceeded. The 102T free on /home belongs to the
+  filesystem; the per-user home quota is about 0.07 TiB, fixed, and was already full
+  (~/.local alone held 46G). No GPU computation ran in this session.
+- **Unneeded 2-GPU session.** Job 12226493 (imanilab, 2 GPUs, 22:48:36 to 22:51:35,
+  0:02:59, 0.10 GPU-h), cancelled without use. Because the budget counts allocated
+  time, installing and editing now happen in CPU-only jobs, and GPU work runs as
+  single `srun` commands that release the GPU when they finish.
+- **Storage moved to /projects.** Research Computing documents that environments
+  belong in the PI's /projects directory. The venv and the Hugging Face cache now live
+  in /projects/ImaniLab/hosseini.ha/grpo-small-scale/. ImaniLab was at 1.17 TiB, above
+  its 1.00 TiB soft limit (1.50 TiB hard), so the footprint is kept small and pip runs
+  with --no-cache-dir.
+
+## 2026-11-28 to 29, CPU job 12226604 (short partition, d0005, no GPU cost)
+
+- **Broken venv deleted** from home: 6 min 25 s for about 20,700 files, a measure of
+  how slow file operations are on this storage.
+- **Install attempt 2 succeeded:** one `pip install` of all seven pins, 32 min 38 s.
+  `pip check` found no broken requirements. Unpinned dependencies resolved to late-2026
+  versions far newer than the pinned stack (openai 3.60.0, pandas 3.1.1, pyarrow
+  26.0.1, setuptools 84.2.1, numpy 2.2.6). Unexpected packages traced to their source:
+  openai -> httpx2 -> httpcore2; fastapi-cloud-cli -> agent-detector,
+  detect-installer, fastar, rignore; vllm -> ray[cgraph] -> cupy-cuda12x.
+- **Jupyter kernel.** ipykernel 7.4.0 installed with the pre-install freeze as a
+  constraints file, so no existing package could change (3 min 52 s). The kernel
+  "Python (grpo-small-scale)" sets HF_HOME to the project cache and clears
+  LD_LIBRARY_PATH. Neither the plain shell nor JupyterLab loads a CUDA module;
+  JupyterLab loads anaconda3/2024.06 and nodejs and puts their library folders on
+  LD_LIBRARY_PATH.
+- **Repository created** (.gitignore first, then requirements.txt). Multi-line pastes
+  into this terminal gain a blank line before each line, so files are written in the
+  JupyterLab editor or with one-line commands.
+- **Qwen2.5-0.5B-Instruct downloaded** into the project cache in 8.0 s, snapshot
+  7ae557604adf67be50417f59c2c2f167def9a775.
+
+## 2026-11-29
+
+- **Code reading before the smoke test** (TRL 0.18.2, vLLM 0.8.5.post1):
+  - vLLM's context length is max_prompt_length + max_completion_length.
+  - vLLM's sampling seed is fixed at process_index // tensor_parallel_size, which is
+    0 on one GPU; GRPOConfig.seed never reaches vLLM.
+  - TRL sets no distributed environment variables for vLLM's external_launcher;
+    the smoke test sets RANK, LOCAL_RANK, WORLD_SIZE, MASTER_ADDR and MASTER_PORT
+    where unset.
+  - TRL's weight sync reaches vLLM's model through a V0-style path. vLLM's V1 engine
+    creates that path only when its engine core runs in-process, so the smoke test
+    sets VLLM_ENABLE_V1_MULTIPROCESSING=0.
+  - TRL merges LoRA into the base weights before each sync and unmerges after.
+- **Correction to step 1:** the blog comment cited as evidence that TRL colocate works
+  with vLLM 0.8.5 was a report of an error, not of a working setup.
+- **Smoke test dry run** on a CPU node (JupyterLab job 12227214, no GPU), 22 s. It
+  stopped at gpu_matmul as intended. Its record was deleted, because it ran
+  uncommitted code on a node without a GPU.
+- **Smoke test PASSED.** Job 12227488 (imanilab, 1 GPU, 00:33:56 to 00:40:00, 0:06:04,
+  0.10 GPU-h), `make smoke` at commit a8420e0, record in
+  results/runs/20261129T053400Z_smoke/. Check durations: context 1.0 s, environment
+  4.8 s, gpu_matmul 1.7 s, triton_kernel 5.7 s, torch_compile 49.3 s, vllm_generate
+  197.7 s, grpo_two_steps 91.5 s.
+  - TRITON_PTXAS_PATH was not needed. Triton's bundled ptxas (CUDA 12.4, V12.4.99)
+    compiled kernels that driver 545.23.08 loaded.
+  - The largest LoRA weight change was 1.5006e-05, the step 1 plus step 2 learning
+    rates (1e-5 + 5e-6), as expected from Adam's first steps.
+  - The base weights are not exactly frozen: 168 tensors (24 layers x 7 LoRA-wrapped
+    projections) changed by at most 2.98e-08 (2^-25, about one fp32 rounding step)
+    from merge-then-unmerge rounding. The base was fp32, TRL's default. In bf16 one
+    rounding step at this size is about 2^16 times larger and would recur at every
+    sync, so it must be measured before the base is loaded in bf16.
+  - KL was 0.0 at step 1 and 0.000455 at step 2; frac_reward_zero_std was 0.0.
+  - The loss was negative (-0.79, -0.86): loss_type bnpo averages over tokens, and the
+    smoke reward grows with length, so longer completions carry both more tokens and
+    the positive advantages.
+  - Defaults to set explicitly in config/grpo.yaml: learning_rate 1e-6, beta 0.04,
+    loss_type bnpo, scale_rewards True, and a learning rate that decays linearly to
+    zero over max_steps.
+  - With WORLD_SIZE=1 set, Accelerate wrapped the model in DDP on one GPU
+    (find_unused_parameters=True warning), adding overhead to every step.
+  - vLLM wrote its compile cache to ~/.cache/vllm in the home directory. The first
+    vLLM start compiled from scratch (198 s in total); the second reused the cache.
+  - FlashInfer is not installed, so vLLM uses its PyTorch top-p/top-k sampler.
+  - Peak memory during training was 24.7 GB, almost all of it vLLM's KV cache.
+  - Not shown by this test: that vLLM received the updated weights. The log-prob
+    comparison between vLLM and the trainer will test this.
+- **Budget:** 1.23 of 20 GPU-h used (1.13 in sessions with no GPU computation, 0.10
+  on the smoke test); 18.77 remaining.
