@@ -1,4 +1,4 @@
-"""GSM8K loading and the fixed train / validation / test split.
+"""GSM8K loading, the fixed train / validation / test split, prompts and configs.
 
 Held-out evaluation: the official test split (1,319 problems), used only for the
 baseline and final evaluations. Validation: val_size problems from the train
@@ -12,10 +12,26 @@ test split are dropped from the pool; at revision 740312a there are none.
 import hashlib
 import re
 
+import yaml
 from datasets import load_dataset
 
 DATASET = "openai/gsm8k"
 CONFIG = "main"
+
+
+def load_config(*paths):
+    """Merge YAML files left to right; a later file overrides keys of an earlier one."""
+    config = {}
+    for path in paths:
+        with open(path) as f:
+            config.update(yaml.safe_load(f) or {})
+    return config
+
+
+def build_messages(question, system_prompt):
+    """Chat messages for one problem: the fixed system prompt, then the question unchanged."""
+    return [{"role": "system", "content": system_prompt},
+            {"role": "user", "content": question}]
 
 
 def normalize_question(text):
