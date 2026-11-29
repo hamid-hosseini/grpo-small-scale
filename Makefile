@@ -1,17 +1,21 @@
 # Entry points for every result in this repository; run from the repository root.
-# PYTHON and HF_HOME default to this project's paths on the Explorer cluster.
-# Override them on the command line, for example:
-#   make smoke PYTHON=python HF_HOME=$HOME/hf_cache
-PYTHON ?= /projects/ImaniLab/hosseini.ha/grpo-small-scale/venv/bin/python
-HF_HOME ?= /projects/ImaniLab/hosseini.ha/grpo-small-scale/hf_cache
+# PROJECT, PYTHON, HF_HOME and VLLM_CACHE_ROOT default to this project's paths on
+# the Explorer cluster. Override them on the command line, for example:
+#   make smoke PYTHON=python HF_HOME=$HOME/hf_cache VLLM_CACHE_ROOT=$HOME/vllm_cache
+PROJECT ?= /projects/ImaniLab/hosseini.ha/grpo-small-scale
+PYTHON ?= $(PROJECT)/venv/bin/python
+HF_HOME ?= $(PROJECT)/hf_cache
+VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 
 # Recipe lines start with ">" instead of a tab, so a file whose tabs were turned
 # into spaces by pasting or by an editor cannot silently break.
 .RECIPEPREFIX = >
 
-# Same environment as the Jupyter kernel: LD_LIBRARY_PATH cleared, so torch loads
-# the CUDA libraries bundled with it, and HF_HOME pointing at the model cache.
-RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) $(PYTHON)
+# LD_LIBRARY_PATH cleared: torch loads the CUDA libraries bundled with it.
+# HF_HUB_OFFLINE=1: nothing is downloaded or re-resolved during a run, so the
+#   trainer and vLLM both load the cached, pinned model version.
+# VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
+RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
 .PHONY: smoke
 
