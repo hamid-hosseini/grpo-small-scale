@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe
+.PHONY: test smoke baseline baseline-repeat format-probe trial
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -37,3 +37,7 @@ baseline-repeat:
 # Step 5 input: format and signal rates under training-time sampling.
 format-probe:
 > $(RUN) -m src.analysis format-probe --out results/runs/format_probe_0.5b.json
+
+# Step 5 trial: 10 updates with the real configuration, to measure time and memory.
+trial:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml --run trial_0.5b --max-steps 10 --overwrite --output-root $(PROJECT)/runs
