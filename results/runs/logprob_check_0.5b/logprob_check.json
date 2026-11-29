@@ -1,0 +1,125 @@
+{
+ "prompt_ids": [
+  "train-7414",
+  "train-3391",
+  "train-6674",
+  "train-3706",
+  "train-361",
+  "train-2271",
+  "train-4510",
+  "train-4282",
+  "train-3568",
+  "train-6895",
+  "train-7289",
+  "train-2666",
+  "train-4200",
+  "train-3150",
+  "train-5139",
+  "train-1919",
+  "train-4452",
+  "train-1223",
+  "train-2476",
+  "train-1227",
+  "train-6655",
+  "train-830",
+  "train-5439",
+  "train-7028",
+  "train-2201",
+  "train-4700",
+  "train-6202",
+  "train-7123",
+  "train-5299",
+  "train-1288",
+  "train-2725",
+  "train-867",
+  "train-6426",
+  "train-649",
+  "train-7467",
+  "train-6018",
+  "train-2903",
+  "train-4161",
+  "train-4938",
+  "train-883",
+  "train-3113",
+  "train-3825",
+  "train-2779",
+  "train-5377",
+  "train-5635",
+  "train-1797",
+  "train-4872",
+  "train-4203",
+  "train-3898",
+  "train-4601",
+  "train-2283",
+  "train-551",
+  "train-7075",
+  "train-4838",
+  "train-127",
+  "train-817",
+  "train-6338",
+  "train-7378",
+  "train-3511",
+  "train-6247",
+  "train-7248",
+  "train-6906",
+  "train-5883",
+  "train-5500"
+ ],
+ "before_training": {
+  "sequences": 64,
+  "tokens": 17306,
+  "trainer_minus_vllm": {
+   "mean": -0.0004608623858075589,
+   "std": 0.03196229785680771,
+   "mean_abs": 0.012640265747904778,
+   "max_abs": 0.44989967346191406
+  },
+  "trainer_minus_base": {
+   "mean": 0.0,
+   "std": 0.0,
+   "mean_abs": 0.0,
+   "max_abs": 0.0
+  },
+  "vllm_minus_base": {
+   "mean": 0.0004608623858075589,
+   "std": 0.03196229785680771,
+   "mean_abs": 0.012640265747904778,
+   "max_abs": 0.44989967346191406
+  },
+  "sequence_ratio_trainer_over_vllm": {
+   "p05": 0.37844711542129517,
+   "median": 0.8801568746566772,
+   "p95": 2.208021402359009
+  },
+  "corr_vllm_movement_vs_trainer_movement": null
+ },
+ "after_training": {
+  "sequences": 64,
+  "tokens": 16151,
+  "trainer_minus_vllm": {
+   "mean": -0.00046560834744013846,
+   "std": 0.03130399435758591,
+   "mean_abs": 0.01186166238039732,
+   "max_abs": 0.4061272144317627
+  },
+  "trainer_minus_base": {
+   "mean": 0.0008439377998001873,
+   "std": 0.05155713111162186,
+   "mean_abs": 0.019676584750413895,
+   "max_abs": 0.8404586315155029
+  },
+  "vllm_minus_base": {
+   "mean": 0.001309546292759478,
+   "std": 0.049016568809747696,
+   "mean_abs": 0.019139409065246582,
+   "max_abs": 0.7378745079040527
+  },
+  "sequence_ratio_trainer_over_vllm": {
+   "p05": 0.3788749873638153,
+   "median": 0.855980396270752,
+   "p95": 1.8731473684310913
+  },
+  "corr_vllm_movement_vs_trainer_movement": 0.8073947429656982
+ },
+ "updates_between": 10
+}
