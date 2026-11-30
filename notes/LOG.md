@@ -258,3 +258,39 @@ counted as allocated time (wall time x number of GPUs), failures included.
   0.610 / 0.618, each with a 95% interval of about +/-0.044. The final adapter equals
   checkpoint-435 (0.618). Validation accuracy kept rising until about update 350, while
   the sampled training reward levelled off by about update 200. No checkpoint is selected.
+
+
+## 2026-11-29 (step 6: KL ablation)
+
+- **Measures fixed first:** the degeneracy measures were committed in 949b249, before any
+  analysis of the ablation's completions.
+- **Run:** `make train-ablation`, beta 0.0, every other setting identical (asserted key by
+  key). 435 updates in 4,516 s (10.4 s per update; faster than the main run's 13.2 s,
+  because no reference model runs); 76 min 20 s in total.
+- **Test:** lenient accuracy 0.5390 [0.5125, 0.5656]; strict accuracy 0; strict-parse
+  rate 0; truncation 0.0045. Repeat: identical accuracy, 13 flips each way, 1,039 of 1,319
+  completions identical.
+- **Paired comparisons:** against the baseline +0.0811 [+0.0538, +0.1084]; against the
+  main run +0.0288 [+0.0038, +0.0546]. Against the main run, `\boxed` usage +16.5 points
+  [+14.5, +18.6], but "correct number anywhere" only +1.3 [-1.1, +3.7], not
+  distinguishable from zero: the edge over the main run is consistent with answer
+  placement, not with more correct numbers.
+- **KL(final || base) per token**, estimated from each run's last 256 completions: main
+  run 0.0089 (TRL's logged median was 0.0094), ablation 0.113, about 13 times further.
+- **No lasting degeneracy:** in the final window, mean length 260 tokens, truncation
+  0.16%, repeated lines 0.22 (main run 0.31), distinct 4-grams 0.90 (main run 0.92).
+  The answer form collapsed onto `\boxed` (99.5%); `<think>` disappeared (0%).
+- **A transient collapse, generation steps 251 to 272:** correctness fell from 0.758 at
+  step 249 to exactly 0 at steps 254 to 258; `\boxed` disappeared; CJK text appeared in up
+  to 81 of 128 completions; the text became incoherent (the first two CJK completions at
+  step 260, the worst step, are quoted in the README). 8 updates in the episode had a
+  gradient of exactly zero: every completion earned reward 0, so every advantage was 0.
+  Recovered by step 273 (correctness 0.578) as rare correct completions reappeared. The
+  main run had no such episode.
+- **Believed, not measured:** with beta 0, nothing in the objective pulls the policy back
+  once all advantages vanish, while with beta 0.04 the KL gradient toward the reference
+  remains. Adam's momentum may have kept moving the policy during the zero-gradient
+  updates; not verified.
+- **Limitation:** one training run per setting. Paired intervals cover the choice of test
+  problems, not training randomness, so the +2.9-point difference from the main run cannot
+  be attributed to beta without training-seed replicates.

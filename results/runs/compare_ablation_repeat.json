@@ -1,0 +1,65 @@
+{
+ "before": "results/ablation_no_kl.json",
+ "after": "results/runs/ablation_no_kl/test_repeat.json",
+ "n": 1319,
+ "measures": {
+  "lenient_correct": {
+   "before": 0.5390447308567097,
+   "after": 0.5390447308567097,
+   "difference": 0.0,
+   "paired_ci95": [
+    -0.0075815011372251705,
+    0.0075815011372251705
+   ],
+   "became_true": 13,
+   "became_false": 13
+  },
+  "strict_correct": {
+   "before": 0.0,
+   "after": 0.0,
+   "difference": 0.0,
+   "paired_ci95": [
+    0.0,
+    0.0
+   ],
+   "became_true": 0,
+   "became_false": 0
+  },
+  "boxed_correct": {
+   "before": 0.5428354814253222,
+   "after": 0.5428354814253222,
+   "difference": 0.0,
+   "paired_ci95": [
+    -0.0075815011372251705,
+    0.0075815011372251705
+   ],
+   "became_true": 13,
+   "became_false": 13
+  },
+  "boxed_used": {
+   "before": 0.9939347990902199,
+   "after": 0.9939347990902199,
+   "difference": 0.0,
+   "paired_ci95": [
+    -0.003032600454890068,
+    0.003032600454890068
+   ],
+   "became_true": 2,
+   "became_false": 2
+  },
+  "gold_anywhere": {
+   "before": 0.6118271417740713,
+   "after": 0.6110689916603488,
+   "difference": -0.000758150113722517,
+   "paired_ci95": [
+    -0.0075815011372251705,
+    0.006065200909780136
+   ],
+   "became_true": 11,
+   "became_false": 12
+  }
+ },
+ "lenient_gains": 13,
+ "lenient_gains_with_gold_already_present": 4,
+ "identical_completions": 1039
+}

@@ -1,0 +1,61 @@
+{
+ "seed": 0,
+ "ids": [
+  "test-788",
+  "test-861",
+  "test-82"
+ ],
+ "completions": {
+  "results/baseline.json": {
+   "test-82": {
+    "gold": 623,
+    "lenient_correct": true,
+    "completion": "To find the combined weights of Grace and Alex, we first need to determine how much Alex weighs. We know that Alex weighs 2 pounds less than 4 times what Grace weighs. \n\nFirst, we calculate 4 times what Grace weighs:\n\\[ 4 \\times 125 = 500 \\]\n\nNext, we subtract 2 pounds from this amount to find out how much Alex weighs:\n\\[ 500 - 2 = 498 \\]\n\nNow that we know Alex weighs 498 pounds, we can find their combined weights by adding their individual weights:\n\\[ 125 + 498 = 623 \\]\n\nSo, their combined weights are 623 pounds."
+   },
+   "test-788": {
+    "gold": 100,
+    "lenient_correct": true,
+    "completion": "To determine how much money John is missing, we need to follow these steps:\n\n1. Calculate the total cost of the trip.\n2. Determine how much the school has covered.\n3. Find out how much John needs to contribute.\n4. Calculate the difference between what John needs to contribute and what he has.\n\nFirst, let's calculate the total cost of the trip. The trip costs $300, and the school has decided to cover half of the cost. So, the school will cover:\n\n\\[\n\\frac{300}{2} = 150\n\\]\n\nThis means John needs to contribute the remaining half of the trip cost:\n\n\\[\n300 - 150 = 150\n\\]\n\nJohn has $50, so the amount he is missing is:\n\n\\[\n150 - 50 = 100\n\\]\n\nTherefore, John is missing \\boxed{100} dollars."
+   },
+   "test-861": {
+    "gold": 30,
+    "lenient_correct": false,
+    "completion": "To determine how many more badges Wendy earns compared to Amber in a 1 year time frame, we need to follow these steps:\n\n1. **Calculate the number of badges Amber earns in a year:**\n   - Claire earns 1 badge per month.\n   - Amber earns twice as long as Claire, so she earns \\(2 \\times 1 = 2\\) badges per month.\n   - There are 12 months in a year, so in a year, Amber earns \\(2 \\times 12 = 24\\) badges.\n\n2. **Calculate the number of badges Wendy earns in a year:**\n   - Wendy earns three times the amount of badges as Claire in the same time frame.\n   - Claire earns 1 badge per month, so in a year, Wendy earns \\(3 \\times 1 = 3\\) badges.\n\n3. **Determine how many more badges Wendy earns compared to Amber:**\n   - Wendy earns 3 badges in a year.\n   - Amber earns 24 badges in a year.\n   - The difference is \\(3 - 24 = -21\\).\n\nSince the question asks how many more badges Wendy earns compared to Amber, and the result is negative, it means that Wendy earns 21 fewer badges than Amber in a year.\n\nTherefore, the answer is \\(\\boxed{-21}\\)."
+   }
+  },
+  "results/grpo_0.5b.json": {
+   "test-82": {
+    "gold": 623,
+    "lenient_correct": true,
+    "completion": "To find the combined weights of Grace and Alex, we need to follow these steps:\n\n1. Determine how much Alex weighs.\n2. Add Grace's weight and Alex's weight together.\n\nFirst, let's find out how much Alex weighs. We know that Alex weighs 2 pounds less than 4 times what Grace weighs. Grace weighs 125 pounds, so we calculate 4 times Grace's weight as follows:\n\n\\[ 4 \\times 125 = 500 \\text{ pounds} \\]\n\nNext, we subtract 2 pounds from this amount to find out how much Alex weighs:\n\n\\[ 500 - 2 = 498 \\text{ pounds} \\]\n\nNow, we add Grace's weight and Alex's weight together to find their combined weight:\n\n\\[ 125 + 498 = 623 \\text{ pounds} \\]\n\nSo, the combined weights of Grace and Alex are \\(\\boxed{623}\\) pounds."
+   },
+   "test-788": {
+    "gold": 100,
+    "lenient_correct": true,
+    "completion": "To determine how much money John is missing, we need to follow these steps:\n\n1. Calculate the total cost of the trip.\n2. Determine how much the school has covered.\n3. Find out how much John needs to contribute.\n4. Calculate the difference between what John needs to contribute and what he has.\n\nFirst, let's calculate the total cost of the trip. The trip costs $300, and the school has decided to cover half of the cost. So, the school will cover:\n\\[\n\\frac{300}{2} = 150\n\\]\nThis means John needs to contribute the remaining half of the cost:\n\\[\n300 - 150 = 150\n\\]\nJohn has $50, so the amount he is missing is:\n\\[\n150 - 50 = 100\n\\]\nTherefore, the amount John is missing is \\boxed{100}."
+   },
+   "test-861": {
+    "gold": 30,
+    "lenient_correct": false,
+    "completion": "To determine how many more badges Wendy earns compared to Amber in a 1 year time frame, we need to follow these steps:\n\n1. **Calculate the number of badges Claire earns in a year:**\n   - Claire earns 1 badge per month.\n   - There are 12 months in a year.\n   - Therefore, Claire earns \\( 1 \\times 12 = 12 \\) badges in a year.\n\n2. **Calculate the number of badges Amber earns in a year:**\n   - Amber earns twice as long as Claire to earn a badge.\n   - Claire earns 1 badge per month.\n   - Therefore, Amber earns \\( 1 \\times 2 = 2 \\) badges per month.\n   - There are 12 months in a year.\n   - Therefore, Amber earns \\( 2 \\times 12 = 24 \\) badges in a year.\n\n3. **Calculate the number of badges Wendy earns in a year:**\n   - Wendy earns three times the amount of badges as Claire.\n   - Claire earns 1 badge per month.\n   - Therefore, Wendy earns \\( 1 \\times 3 = 3 \\) badges per month.\n   - There are 12 months in a year.\n   - Therefore, Wendy earns \\( 3 \\times 12 = 36 \\) badges in a year.\n\n4. **Determine how many more badges Wendy earns compared to Amber:**\n   - Wendy earns 36 badges in a year.\n   - Amber earns 24 badges in a year.\n   - The difference is \\( 36 - 24 = 12 \\) badges.\n\nThus, Wendy earns \\(\\boxed{12}\\) more badges than Amber in a 1 year time frame."
+   }
+  },
+  "results/ablation_no_kl.json": {
+   "test-82": {
+    "gold": 623,
+    "lenient_correct": true,
+    "completion": "First, we need to determine how much Alex weighs. We know that Alex weighs 2 pounds less than 4 times what Grace weighs. Grace's weight is 125 pounds. Therefore, we can calculate 4 times Grace's weight as follows:\n\n\\[ 4 \\times 125 = 500 \\text{ pounds} \\]\n\nNext, we subtract 2 pounds from this amount to find out how much Alex weighs:\n\n\\[ 500 - 2 = 498 \\text{ pounds} \\]\n\nNow, we need to find the combined weight of Grace and Alex. We do this by adding their individual weights together:\n\n\\[ 125 + 498 = 623 \\text{ pounds} \\]\n\nSo, the combined weights of Grace and Alex are \\(\\boxed{623}\\) pounds."
+   },
+   "test-788": {
+    "gold": 100,
+    "lenient_correct": true,
+    "completion": "First, we need to determine the total cost of the school trip. The trip costs $300, and the school will cover half of this cost. Therefore, the cost for the school is:\n\n\\[\n\\frac{300}{2} = 150 \\text{ dollars}\n\\]\n\nNext, we calculate the amount of money John needs to contribute. John has $50, and the school will cover the remaining half of the trip cost. So, the amount John needs to contribute is:\n\n\\[\n150 - 50 = 100 \\text{ dollars}\n\\]\n\nTherefore, the amount of money John is missing is:\n\n\\[\n\\boxed{100}\n\\]"
+   },
+   "test-861": {
+    "gold": 30,
+    "lenient_correct": false,
+    "completion": "First, we need to determine how many badges each person earns in a year. Claire earns 1 badge per month. Therefore, in a year, Claire earns \\(1 \\text{ badge/month} \\times 12 \\text{ months/year} = 12 \\text{ badges/year}\\).\n\nAmber earns twice as long as Claire to earn a badge. Since Claire earns 1 badge per month, Amber earns \\(2 \\times 1 \\text{ badge/month} = 2 \\text{ badges/month}\\). In a year, Amber earns \\(2 \\text{ badges/month} \\times 12 \\text{ months/year} = 24 \\text{ badges/year}\\).\n\nWendy earns three times the amount of badges as Claire in the same time frame. Since Claire earns 1 badge per month, Wendy earns \\(3 \\times 1 \\text{ badge/month} = 3 \\text{ badges/month}\\). In a year, Wendy earns \\(3 \\text{ badges/month} \\times 12 \\text{ months/year} = 36 \\text{ badges/year}\\).\n\nTo find out how many more badges Wendy earns compared to Amber in a year, we subtract the number of badges Amber earns from the number of badges Wendy earns. This is \\(36 \\text{ badges/year} - 24 \\text{ badges/year} = 12 \\text{ badges/year}\\).\n\nTherefore, the number of more badges Wendy earns compared to Amber in a 1 year time frame is \\(\\boxed{12}\\)."
+   }
+  }
+ }
+}
