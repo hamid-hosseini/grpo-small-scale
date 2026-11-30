@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -100,3 +100,21 @@ kl-0.5b:
 # Step 6: the same three seeded test problems across baseline, main and ablation.
 examples-0.5b:
 > $(RUN) -m src.analysis examples --evals results/baseline.json results/grpo_0.5b.json results/ablation_no_kl.json --out results/runs/examples_0.5b.json
+
+# Step 6 replicates: both recipes with training seed 1.
+train-0.5b-seed1:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/seed1.yaml --run grpo_0.5b_seed1 --output-root $(PROJECT)/runs
+train-ablation-seed1:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/ablation_no_kl.yaml config/seed1.yaml --run ablation_no_kl_seed1 --output-root $(PROJECT)/runs
+eval-seed1:
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/grpo_0.5b_seed1/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/grpo_0.5b_seed1/test.json
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/ablation_no_kl_seed1/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/ablation_no_kl_seed1/test.json
+compare-seed1:
+> $(RUN) -m src.analysis compare --before results/baseline.json --after results/runs/grpo_0.5b_seed1/test.json --out results/runs/compare_seed1_main_vs_baseline.json
+> $(RUN) -m src.analysis compare --before results/baseline.json --after results/runs/ablation_no_kl_seed1/test.json --out results/runs/compare_seed1_ablation_vs_baseline.json
+> $(RUN) -m src.analysis compare --before results/runs/grpo_0.5b_seed1/test.json --after results/runs/ablation_no_kl_seed1/test.json --out results/runs/compare_seed1_ablation_vs_main.json
+generations-seed1:
+> $(RUN) -m src.analysis generations --runs grpo_0.5b_seed1 ablation_no_kl_seed1 --output-root $(PROJECT)/runs --out results/runs/generations_0.5b_seed1.json
+kl-seed1:
+> $(RUN) -m src.analysis kl-from-base --run grpo_0.5b_seed1 --output-root $(PROJECT)/runs --out results/runs/kl_from_base_grpo_0.5b_seed1.json
+> $(RUN) -m src.analysis kl-from-base --run ablation_no_kl_seed1 --output-root $(PROJECT)/runs --out results/runs/kl_from_base_ablation_no_kl_seed1.json

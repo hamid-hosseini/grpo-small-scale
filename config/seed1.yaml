@@ -1,0 +1,3 @@
+# Training-seed replicate (step 6): identical to the run it is layered on, except the seed.
+# TRL fixes vLLM sampling seed at 0 regardless; the seed changes data order and trainer randomness.
+seed: 1
