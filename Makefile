@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -75,3 +75,28 @@ compare-0.5b-val:
 # Step 6: the KL ablation, identical to train-0.5b except beta = 0.
 train-ablation:
 > $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/ablation_no_kl.yaml --run ablation_no_kl --output-root $(PROJECT)/runs
+
+# Step 6: the KL ablation on the held-out test split, twice.
+eval-ablation:
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/ablation_no_kl/checkpoints/final --merge-dir $(PROJECT)/merged --out results/ablation_no_kl.json
+eval-ablation-repeat:
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/ablation_no_kl/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/ablation_no_kl/test_repeat.json
+
+# Step 6 comparisons: against the baseline, against the main run, and against its repeat.
+compare-ablation:
+> $(RUN) -m src.analysis compare --before results/baseline.json --after results/ablation_no_kl.json --out results/runs/compare_ablation_vs_baseline.json
+> $(RUN) -m src.analysis compare --before results/grpo_0.5b.json --after results/ablation_no_kl.json --out results/runs/compare_ablation_vs_main.json
+> $(RUN) -m src.analysis compare --before results/ablation_no_kl.json --after results/runs/ablation_no_kl/test_repeat.json --out results/runs/compare_ablation_repeat.json
+
+# Step 6 degeneracy measures (fixed in commit 949b249), both runs side by side.
+generations-0.5b:
+> $(RUN) -m src.analysis generations --runs grpo_0.5b ablation_no_kl --output-root $(PROJECT)/runs --out results/runs/generations_0.5b.json
+
+# Step 6: KL(final || base) for each run, estimated from its last completions.
+kl-0.5b:
+> $(RUN) -m src.analysis kl-from-base --run grpo_0.5b --output-root $(PROJECT)/runs --out results/runs/kl_from_base_grpo_0.5b.json
+> $(RUN) -m src.analysis kl-from-base --run ablation_no_kl --output-root $(PROJECT)/runs --out results/runs/kl_from_base_ablation_no_kl.json
+
+# Step 6: the same three seeded test problems across baseline, main and ablation.
+examples-0.5b:
+> $(RUN) -m src.analysis examples --evals results/baseline.json results/grpo_0.5b.json results/ablation_no_kl.json --out results/runs/examples_0.5b.json
