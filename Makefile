@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -49,3 +49,11 @@ logprob-check:
 # Step 5: the main 0.5B GRPO run (one pass over the training pool).
 train-0.5b:
 > $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml --run grpo_0.5b --output-root $(PROJECT)/runs
+
+# Step 5 result: the trained 0.5B model on the held-out test split.
+eval-0.5b:
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/grpo_0.5b/checkpoints/final --merge-dir $(PROJECT)/merged --out results/grpo_0.5b.json
+
+# The same evaluation again, for its run-to-run variation.
+eval-0.5b-repeat:
+> $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/grpo_0.5b/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/grpo_0.5b/test_repeat.json
