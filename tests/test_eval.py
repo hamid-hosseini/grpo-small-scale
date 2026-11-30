@@ -129,3 +129,13 @@ def test_boxed_correct_and_gold_anywhere():
     assert not boxed_correct(e("72, no box"))
     assert gold_anywhere(e("48 + 24 = 72 clips, then 5"))
     assert not gold_anywhere(e("the answer is 71"))
+
+
+
+def test_degeneracy_measures():
+    from src.analysis import distinct_4gram_ratio, has_repeated_line
+    assert distinct_4gram_ratio("a b c d e") == 1.0
+    assert distinct_4gram_ratio("a b c d a b c d a b c d") == pytest.approx(4 / 9)
+    assert distinct_4gram_ratio("too short") == 1.0
+    assert has_repeated_line("x\nsame line\nsame line\nsame line\n")
+    assert not has_repeated_line("same\nsame\nother")

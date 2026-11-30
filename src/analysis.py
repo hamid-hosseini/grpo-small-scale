@@ -12,6 +12,7 @@ correctness signal at the first training step.
 """
 
 import argparse
+from collections import Counter
 import json
 import os
 import random
@@ -176,6 +177,148 @@ def compare(args):
     print(f"lenient gains: {result['lenient_gains']}, of which gold already present: "
           f"{result['lenient_gains_with_gold_already_present']}; identical completions: "
           f"{result['identical_completions']} of {result['n']}; written to {out}")
+
+
+WINDOW = 50
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
+def distinct_4gram_ratio(text):
+    """Distinct word 4-grams divided by all word 4-grams; lower means more repetitive."""
+    words = text.split()
+    grams = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
+    return len(set(grams)) / len(grams) if grams else 1.0
+
+
+def has_repeated_line(text, times=3):
+    """Some non-empty line appears at least `times` times."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return any(c >= times for c in Counter(lines).values())
+
+
+def generation_measures(rows):
+    """The approved degeneracy measures over a list of logged completions."""
+    n = len(rows)
+    texts = [r["completion"] for r in rows]
+
+    def mean(values):
+        return sum(values) / n
+
+    return {
+        "completions": n,
+        "mean_tokens": mean([r["tokens"] for r in rows]),
+        "under_20_tokens": mean([r["tokens"] < 20 for r in rows]),
+        "distinct_4gram_ratio": mean([distinct_4gram_ratio(t) for t in texts]),
+        "repeated_line": mean([has_repeated_line(t) for t in texts]),
+        "cjk": mean([CJK.search(t) is not None for t in texts]),
+        "non_ascii_over_5pct": mean([sum(ord(c) > 127 for c in t) > 0.05 * max(len(t), 1)
+                                     for t in texts]),
+        "boxed": mean(["\\boxed" in t for t in texts]),
+        "answer_tag": mean(["<answer>" in t for t in texts]),
+        "think_tag": mean(["<think>" in t for t in texts]),
+        "correctness_reward": mean([r["correctness"] for r in rows]),
+        "format_reward": mean([r["format"] for r in rows]),
+    }
+
+
+def generations(args):
+    """Degeneracy measures per window of WINDOW updates, for each run. Truncation comes
+    from TRL's exact per-step clipped ratio, not from re-tokenized lengths."""
+    result = {"window_updates": WINDOW, "runs": {}}
+    for run in args.runs:
+        rows = [json.loads(line) for line in open(Path(args.output_root) / run / "completions.jsonl")]
+        log = json.loads((REPO / "results" / "runs" / run / "train_log.json").read_text())
+        steps = [x for x in log["log_history"] if "loss" in x]
+        last = max(r["step"] for r in rows) + 1
+        windows = []
+        for a in range(0, last, WINDOW):
+            e = min(a + WINDOW, last)
+            w = generation_measures([r for r in rows if a <= r["step"] < e])
+            w["clipped_ratio"] = sum(x["completions/clipped_ratio"] for x in steps[a:e]) / (e - a)
+            windows.append({"updates": [a, e - 1], **w})
+        result["runs"][run] = windows
+    out = REPO / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    for run, windows in result["runs"].items():
+        for w in windows:
+            print(f"{run} {w['updates'][0]:>3}-{w['updates'][1]:>3} | tokens {w['mean_tokens']:.0f} "
+                  f"| clipped {w['clipped_ratio']:.4f} | <20 {w['under_20_tokens']:.4f} "
+                  f"| distinct4 {w['distinct_4gram_ratio']:.3f} | rep-line {w['repeated_line']:.4f} "
+                  f"| cjk {w['cjk']:.4f} | non-ascii {w['non_ascii_over_5pct']:.4f} "
+                  f"| boxed {w['boxed']:.3f} | answer {w['answer_tag']:.4f} "
+                  f"| think {w['think_tag']:.4f} | correct {w['correctness_reward']:.3f}")
+    print(f"written to {out}")
+
+
+def kl_from_base(args):
+    """Estimate KL(final policy || base) per token from the completions of the run's last
+    two updates: the mean of log pi_final - log pi_base over their tokens. Those
+    completions were sampled from the policy at most two updates before the final one,
+    and are re-tokenized from their text."""
+    import torch
+    from huggingface_hub import snapshot_download
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    check_environment()
+    cfg = load_config(*(REPO / c for c in args.config))
+    run_dir = Path(args.output_root) / args.run
+    rows = [json.loads(line) for line in open(run_dir / "completions.jsonl")]
+    last = max(r["step"] for r in rows)
+    rows = [r for r in rows if r["step"] >= last - 1]
+    splits = load_splits(cfg["dataset_revision"], cfg["val_size"], cfg["split_seed"])
+    questions = {r["id"]: r["question"] for r in splits["train"]}
+    base_path = snapshot_download(cfg["model"], revision=cfg["model_revision"], local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(base_path)
+    model = AutoModelForCausalLM.from_pretrained(base_path, torch_dtype=torch.float32).cuda()
+    model = PeftModel.from_pretrained(model, str(run_dir / "checkpoints" / "final")).eval()
+
+    def token_logprobs(x, n_prompt):
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = model(input_ids=x).logits[0, n_prompt - 1:-1].float()
+        return torch.log_softmax(logits, dim=-1).gather(1, x[0, n_prompt:, None]).squeeze(1).cpu()
+
+    diffs = []
+    for r in rows:
+        prompt = tokenizer.apply_chat_template(
+            build_messages(questions[r["id"]], cfg["system_prompt"]), add_generation_prompt=True)
+        completion = tokenizer(r["completion"], add_special_tokens=False).input_ids
+        if not completion:
+            continue
+        x = torch.tensor([prompt + completion], device="cuda")
+        final_lp = token_logprobs(x, len(prompt))
+        with model.disable_adapter():
+            base_lp = token_logprobs(x, len(prompt))
+        diffs.append(final_lp - base_lp)
+    d = torch.cat(diffs)
+    result = {"run": args.run, "from_generation_steps": [last - 1, last],
+              "completions": len(diffs), "tokens": d.numel(),
+              "kl_per_token_estimate": d.mean().item(),
+              "kl_per_completion_estimate": sum(x.sum().item() for x in diffs) / len(diffs)}
+    out = REPO / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps(result))
+
+
+def examples(args):
+    """The same k test problems, chosen with random.Random(seed) before looking, across
+    several evaluations."""
+    evals = {f: json.loads((REPO / f).read_text())["examples"] for f in args.evals}
+    ids = [x["id"] for x in next(iter(evals.values()))]
+    chosen = random.Random(args.seed).sample(ids, args.k)
+    result = {"seed": args.seed, "ids": chosen, "completions": {
+        f: {x["id"]: {"gold": x["gold"], "lenient_correct": x["lenient_correct"],
+                      "completion": x["completion"]} for x in ex if x["id"] in chosen}
+        for f, ex in evals.items()}}
+    out = REPO / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    print(f"chosen test problems: {chosen}; written to {out}")
+
+
+
 def main():
     parser = argparse.ArgumentParser(description="Measurements that inform or explain results.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -186,11 +329,23 @@ def main():
     cmp_.add_argument("--before", required=True, help="evaluation JSON, relative to the repository")
     cmp_.add_argument("--after", required=True, help="evaluation JSON, relative to the repository")
     cmp_.add_argument("--out", required=True, help="output JSON path, relative to the repository")
+    gen = commands.add_parser("generations", help="degeneracy measures per window of updates")
+    gen.add_argument("--runs", nargs="+", required=True)
+    gen.add_argument("--output-root", required=True)
+    gen.add_argument("--out", required=True)
+    kl = commands.add_parser("kl-from-base", help="KL(final || base) from a run's last completions")
+    kl.add_argument("--config", nargs="+", default=["config/base.yaml"])
+    kl.add_argument("--run", required=True)
+    kl.add_argument("--output-root", required=True)
+    kl.add_argument("--out", required=True)
+    ex = commands.add_parser("examples", help="the same seeded test problems across evaluations")
+    ex.add_argument("--evals", nargs="+", required=True)
+    ex.add_argument("--k", type=int, default=3)
+    ex.add_argument("--seed", type=int, default=0)
+    ex.add_argument("--out", required=True)
     args = parser.parse_args()
-    if args.command == "format-probe":
-        format_probe(args)
-    elif args.command == "compare":
-        compare(args)
+    {"format-probe": format_probe, "compare": compare, "generations": generations,
+     "kl-from-base": kl_from_base, "examples": examples}[args.command](args)
 
 if __name__ == "__main__":
     main()
