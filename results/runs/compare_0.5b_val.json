@@ -1,0 +1,65 @@
+{
+ "before": "results/runs/grpo_0.5b/val/checkpoint-0.json",
+ "after": "results/runs/grpo_0.5b/val/final.json",
+ "n": 500,
+ "measures": {
+  "lenient_correct": {
+   "before": 0.526,
+   "after": 0.618,
+   "difference": 0.092,
+   "paired_ci95": [
+    0.05,
+    0.134
+   ],
+   "became_true": 85,
+   "became_false": 39
+  },
+  "strict_correct": {
+   "before": 0.0,
+   "after": 0.0,
+   "difference": 0.0,
+   "paired_ci95": [
+    0.0,
+    0.0
+   ],
+   "became_true": 0,
+   "became_false": 0
+  },
+  "boxed_correct": {
+   "before": 0.284,
+   "after": 0.536,
+   "difference": 0.252,
+   "paired_ci95": [
+    0.206,
+    0.298
+   ],
+   "became_true": 150,
+   "became_false": 24
+  },
+  "boxed_used": {
+   "before": 0.526,
+   "after": 0.842,
+   "difference": 0.316,
+   "paired_ci95": [
+    0.272,
+    0.36
+   ],
+   "became_true": 167,
+   "became_false": 9
+  },
+  "gold_anywhere": {
+   "before": 0.642,
+   "after": 0.69,
+   "difference": 0.048,
+   "paired_ci95": [
+    0.01,
+    0.088
+   ],
+   "became_true": 63,
+   "became_false": 39
+  }
+ },
+ "lenient_gains": 85,
+ "lenient_gains_with_gold_already_present": 26,
+ "identical_completions": 5
+}

@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -67,3 +67,7 @@ compare-0.5b:
 val-curve-0.5b:
 > $(RUN) -m src.evaluate --split val --out results/runs/grpo_0.5b/val/checkpoint-0.json
 > for c in $(PROJECT)/runs/grpo_0.5b/checkpoints/checkpoint-* $(PROJECT)/runs/grpo_0.5b/checkpoints/final; do $(RUN) -m src.evaluate --split val --adapter $$c --merge-dir $(PROJECT)/merged --out results/runs/grpo_0.5b/val/$$(basename $$c).json || exit 1; done
+
+# Step 5 curve check: base vs final adapter on the validation split, paired.
+compare-0.5b-val:
+> $(RUN) -m src.analysis compare --before results/runs/grpo_0.5b/val/checkpoint-0.json --after results/runs/grpo_0.5b/val/final.json --out results/runs/compare_0.5b_val.json

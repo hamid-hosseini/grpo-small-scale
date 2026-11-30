@@ -192,3 +192,69 @@ counted as allocated time (wall time x number of GPUs), failures included.
 - **Correction:** the launch command ended in `| tail -n 5`, which holds back all output
   until the run ends, so no progress bar appeared on screen as I had said it would.
   Progress was read from the console log written by `tee` instead.
+
+  
+## 2026-11-29 (step 5)
+
+- **Format probe:** `make format-probe`, 1 min 35 s; 200 training prompts x 16 samples at
+  temperature 1.0. Answer tag 4.3%, strict parse 2.6%, think block 1.8%, `\boxed` 18.6%,
+  lenient correct 39.0%. Share of prompts whose group varies (groups of 4 / 8 / 16):
+  strict parse 9.5% / 16.0% / 34.5%; lenient correctness 59.5% / 79.5% / 86.5%.
+- **Rewards (approved):** correctness uses lenient extraction; format is binary (one
+  non-empty think block, then one strictly parseable answer block, whitespace only around
+  them); weights 1.0 / 1.0; strict correctness logged with weight 0.
+- **Training settings (approved):** 8 completions per prompt, 16 prompts per update, one
+  pass over the training pool, learning rate 1e-5 constant, LoRA r=16 / alpha=32 on all
+  seven projections, beta 0.04, bnpo loss, fp32 base with bf16 autocast. LoRA rate and
+  rank follow "LoRA Without Regret" (Schulman et al., 2025); its summary also reports that
+  LoRA can tolerate large batches worse than full fine-tuning, so 128 completions per
+  update is recorded as a limitation.
+- **Trial:** `make trial`, 10 updates in 143.4 s; peak GPU memory 52.1 GB; longest
+  training prompt 309 tokens. Only 3 of 1,280 completions had the full format.
+- **Format near-misses:** of 4,480 completions (trial and probe), 241 contain any tag;
+  215 of those lack exactly one of each tag; 26 have exactly one of each, and 7 pass.
+  The full format's rate under sampling is about 0.16%.
+- **Correction:** the step-99 reason for "no partial credit" treated separately measured
+  rates as the full format's rate. Decision after the evidence, before the main run: keep
+  the binary format reward.
+- **vLLM 0.8.5 log-probs** come from the raw logits, before temperature scaling; at
+  temperature 1.0 with no top-p or top-k they equal the sampling distribution.
+- **Log-prob and weight-sync check:** `make logprob-check`, 3 min 56 s, 64 prompts. Before
+  training: trainer minus vLLM per token mean -0.00046 (per-token KL about 4.6e-4),
+  standard deviation 0.032, mean absolute 0.0126, maximum 0.45; sequence probability ratio
+  trainer/vLLM median 0.88, 5th to 95th percentile 0.38 to 2.21. After 10 updates: vLLM's
+  and the trainer's movement from the base correlate at 0.81 (about 0.86 expected for exact
+  tracking plus the measured noise). The weight sync works.
+- **Main run:** `make train-0.5b`, 435 updates in 5,760.8 s of training (97 min 50 s in
+  total), 13.2 s per update, peak GPU memory 53.0 GB. Correction: the launch command ended
+  in `| tail -n 5`, which held back all output, so progress was read from the console log.
+- **Training curves** (windows of 50 updates, 6,400 completions each): correctness reward
+  0.433 in the first window, 0.50 to 0.55 from update 50 on. Format reward 0.0002 in the
+  first two windows and exactly 0 from update 100: the format was not learned. Think tags
+  fell from 1.03% of completions to about 0.2%; answer tags stayed at 1 to 2%.
+- **KL spikes:** median KL 0.0094, but update 189 had KL 1,223 (gradient norm 21,449
+  before clipping at 1.0; loss 48.9, nearly all KL penalty) and update 344 had KL 4.8
+  (gradient norm 70.5). Hypothesis that sampled Chinese tokens caused them: ruled out for
+  update 189 (no CJK text in its 128 completions), weakly suggestive for 344. Cause open.
+- **Base-weight drift** after 435 syncs: at most 5.66e-07 in 168 tensors, close to the
+  random-walk prediction from 10 syncs (8.94e-08 x sqrt(43.5), about 5.9e-07).
+- **Test evaluation** (`make eval-0.5b`, `make eval-0.5b-repeat`, `make compare-0.5b`):
+  lenient accuracy 0.4579 -> 0.5102, difference +0.0523, paired 95% CI [+0.0273, +0.0773],
+  175 problems wrong->right and 106 right->wrong. Strict accuracy 0.0000 -> 0.0008. Repeat
+  of the trained model: 0.5072; every measure moved by at most 0.3 points, all intervals
+  including zero.
+- **Where the gain comes from (measured):** `\boxed` used 47.0% -> 82.9% (+35.9 [+32.9,
+  +38.7]); boxed answer correct 22.7% -> 45.0%; correct number anywhere 57.3% -> 59.9%
+  (+2.6 [+0.2, +5.0]); of the 175 gains, 54 baseline completions already contained the
+  correct number. Only 16 of 1,319 completions are unchanged.
+- **Where the gain comes from (believed, not measured):** roughly half of the net lenient
+  gain is answer placement that last-number extraction rewards, roughly half is the right
+  number newly appearing. The model converged on its own `\boxed` habit, which nothing
+  rewards directly, because a final boxed answer makes the last number the answer.
+
+  - **Validation curve:** `make val-curve-0.5b`, 23 min 22 s, 11 evaluations. Lenient
+  accuracy on the 500 validation problems at updates 0 / 50 / 100 / 150 / 200 / 250 /
+  300 / 350 / 400 / 435: 0.526 / 0.544 / 0.560 / 0.562 / 0.560 / 0.578 / 0.586 / 0.622 /
+  0.610 / 0.618, each with a 95% interval of about +/-0.044. The final adapter equals
+  checkpoint-435 (0.618). Validation accuracy kept rising until about update 350, while
+  the sampled training reward levelled off by about update 200. No checkpoint is selected.
