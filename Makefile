@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -57,3 +57,8 @@ eval-0.5b:
 # The same evaluation again, for its run-to-run variation.
 eval-0.5b-repeat:
 > $(RUN) -m src.evaluate --split test --adapter $(PROJECT)/runs/grpo_0.5b/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/grpo_0.5b/test_repeat.json
+
+# Step 5 comparison: baseline vs trained, and trained vs its repeat, on the same problems.
+compare-0.5b:
+> $(RUN) -m src.analysis compare --before results/baseline.json --after results/grpo_0.5b.json --out results/runs/compare_0.5b.json
+> $(RUN) -m src.analysis compare --before results/grpo_0.5b.json --after results/runs/grpo_0.5b/test_repeat.json --out results/runs/compare_0.5b_repeat.json

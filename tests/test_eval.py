@@ -117,3 +117,15 @@ def test_score_and_summarize():
 def test_score_requires_matching_lengths():
     with pytest.raises(ValueError):
         score([{"id": "t-0", "gold": 1}], [])
+
+
+
+def test_boxed_correct_and_gold_anywhere():
+    from src.analysis import boxed_correct, gold_anywhere
+    e = lambda text, gold=72: {"completion": text, "gold": gold}
+    assert boxed_correct(e(r"so \boxed{72}."))
+    assert boxed_correct(e(r"\boxed{70} wait, \boxed{\$72}"))      # the last box counts
+    assert not boxed_correct(e(r"\boxed{48 + 24 = 72}"))           # several numbers
+    assert not boxed_correct(e("72, no box"))
+    assert gold_anywhere(e("48 + 24 = 72 clips, then 5"))
+    assert not gold_anywhere(e("the answer is 71"))
