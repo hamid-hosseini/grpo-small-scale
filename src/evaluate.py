@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import socket
 import subprocess
 import time
@@ -101,7 +102,29 @@ def summarize(records):
         summary[name] = {"value": sum(values) / len(values), "ci95": bootstrap_ci(values)}
     return summary
 
+def merge_adapter(base_name, base_revision, adapter, merge_root):
+    """Merge a LoRA adapter into the base model in fp32, as TRL does before each vLLM
+    sync, and save the result in bf16, the dtype vLLM ran during training. Returns
+    the folder of the merged copy, which the caller deletes after evaluation."""
+    import tempfile
 
+    import torch
+    from huggingface_hub import snapshot_download
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    base_path = snapshot_download(base_name, revision=base_revision, local_files_only=True)
+    base = AutoModelForCausalLM.from_pretrained(base_path, torch_dtype=torch.float32)
+    merged = PeftModel.from_pretrained(base, adapter).merge_and_unload()
+    merge_root.mkdir(parents=True, exist_ok=True)
+    out = Path(tempfile.mkdtemp(dir=merge_root))
+    merged.to(torch.bfloat16).save_pretrained(out, safe_serialization=True)
+    AutoTokenizer.from_pretrained(base_path).save_pretrained(out)
+    saved_dtype = json.loads((out / "config.json").read_text()).get("torch_dtype")
+    if saved_dtype != "bfloat16":
+        raise RuntimeError(f"merged model saved as {saved_dtype}, expected bfloat16")
+    return out
+    
 def git(*args):
     return subprocess.run(["git", "-C", str(REPO), *args],
                           capture_output=True, text=True).stdout.strip()
@@ -112,8 +135,13 @@ def main():
     parser.add_argument("--config", nargs="+", default=["config/base.yaml"])
     parser.add_argument("--split", choices=["val", "test"], default="test")
     parser.add_argument("--model", help="local model path; default: the config's model and revision")
+    parser.add_argument("--adapter", help="LoRA adapter folder, merged into the config's base model "
+                                          "for evaluation; the merged copy is deleted afterwards")
+    parser.add_argument("--merge-dir", help="folder for the temporary merged model (with --adapter)")
     parser.add_argument("--out", required=True, help="output JSON path, relative to the repository")
     args = parser.parse_args()
+    if args.adapter and (args.model or not args.merge_dir):
+        parser.error("--adapter needs --merge-dir and cannot be combined with --model")
 
     versions = check_environment()
     started = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -124,26 +152,39 @@ def main():
     rows = splits[args.split]
     conversations = [build_messages(r["question"], cfg["system_prompt"]) for r in rows]
 
-    from vllm import LLM, SamplingParams
+    merged_dir = None
+    if args.adapter:
+        merged_dir = merge_adapter(cfg["model"], cfg["model_revision"], args.adapter,
+                                   Path(args.merge_dir))
+        model, revision = str(merged_dir), None
+    try:
+        from vllm import LLM, SamplingParams
 
-    llm = LLM(model=model, revision=revision, max_model_len=MAX_MODEL_LEN,
-              gpu_memory_utilization=GPU_MEMORY_UTILIZATION, seed=VLLM_SEED)
-    tokenizer = llm.get_tokenizer()
-    prompt_tokens = max(len(tokenizer.apply_chat_template(c, add_generation_prompt=True))
-                        for c in conversations)
-    if prompt_tokens + MAX_NEW_TOKENS > MAX_MODEL_LEN:
-        raise RuntimeError(f"longest prompt ({prompt_tokens} tokens) plus {MAX_NEW_TOKENS} "
-                           f"new tokens exceeds max_model_len {MAX_MODEL_LEN}")
-    start = time.perf_counter()
-    outputs = llm.chat(conversations, SamplingParams(temperature=0.0, max_tokens=MAX_NEW_TOKENS))
-    seconds = time.perf_counter() - start
+        llm = LLM(model=model, revision=revision, max_model_len=MAX_MODEL_LEN,
+                  gpu_memory_utilization=GPU_MEMORY_UTILIZATION, seed=VLLM_SEED)
+        tokenizer = llm.get_tokenizer()
+        prompt_tokens = max(len(tokenizer.apply_chat_template(c, add_generation_prompt=True))
+                            for c in conversations)
+        if prompt_tokens + MAX_NEW_TOKENS > MAX_MODEL_LEN:
+            raise RuntimeError(f"longest prompt ({prompt_tokens} tokens) plus {MAX_NEW_TOKENS} "
+                               f"new tokens exceeds max_model_len {MAX_MODEL_LEN}")
+        start = time.perf_counter()
+        outputs = llm.chat(conversations,
+                           SamplingParams(temperature=0.0, max_tokens=MAX_NEW_TOKENS))
+        seconds = time.perf_counter() - start
+    finally:
+        if merged_dir is not None:
+            shutil.rmtree(merged_dir)
     completions = [{"text": o.outputs[0].text, "finish_reason": o.outputs[0].finish_reason,
                     "completion_tokens": len(o.outputs[0].token_ids)} for o in outputs]
     records = score(rows, completions)
 
     result = {
         "settings": {
-            "model": model, "revision": revision, "split": args.split, "config": args.config,
+            "model": cfg["model"] if args.adapter else model,
+            "revision": cfg["model_revision"] if args.adapter else revision,
+            "adapter": args.adapter, "merge": "fp32 merge, saved as bf16" if args.adapter else None,
+            "split": args.split, "config": args.config,
             "system_prompt": cfg["system_prompt"], "data_fingerprint": fingerprint(splits),
             "temperature": 0.0, "max_new_tokens": MAX_NEW_TOKENS,
             "max_model_len": MAX_MODEL_LEN, "longest_prompt_tokens": prompt_tokens,
