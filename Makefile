@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -71,3 +71,7 @@ val-curve-0.5b:
 # Step 5 curve check: base vs final adapter on the validation split, paired.
 compare-0.5b-val:
 > $(RUN) -m src.analysis compare --before results/runs/grpo_0.5b/val/checkpoint-0.json --after results/runs/grpo_0.5b/val/final.json --out results/runs/compare_0.5b_val.json
+
+# Step 6: the KL ablation, identical to train-0.5b except beta = 0.
+train-ablation:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/ablation_no_kl.yaml --run ablation_no_kl --output-root $(PROJECT)/runs

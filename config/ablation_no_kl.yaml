@@ -1,0 +1,2 @@
+# KL ablation (step 6): identical to config/grpo.yaml except that the KL penalty is removed.
+beta: 0.0
