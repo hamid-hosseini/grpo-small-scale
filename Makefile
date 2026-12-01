@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -122,3 +122,19 @@ kl-seed1:
 # Step 7: reward components over training, the hacking detector, and the figure.
 hacking-0.5b:
 > $(RUN) -m src.analysis hacking --runs grpo_0.5b grpo_0.5b_seed1 ablation_no_kl ablation_no_kl_seed1 --out results/runs/hacking_0.5b.json --figure results/figures/rewards_0.5b.png
+
+# Step 8: the untrained 1.5B model on the held-out test split, twice.
+baseline-1.5b:
+> $(RUN) -m src.evaluate --config config/base.yaml config/grpo_1.5b.yaml --split test --out results/baseline_1.5b.json
+baseline-1.5b-repeat:
+> $(RUN) -m src.evaluate --config config/base.yaml config/grpo_1.5b.yaml --split test --out results/runs/baseline_1.5b_repeat.json
+compare-1.5b-baseline-repeat:
+> $(RUN) -m src.analysis compare --before results/baseline_1.5b.json --after results/runs/baseline_1.5b_repeat.json --out results/runs/compare_baseline_1.5b_repeat.json
+
+# Step 8 diagnostic: format and signal rates of the 1.5B model under training-time sampling.
+format-probe-1.5b:
+> $(RUN) -m src.analysis format-probe --config config/base.yaml config/grpo_1.5b.yaml --out results/runs/format_probe_1.5b.json
+
+# Step 8 trial: 10 updates of the 1.5B run, to measure time and memory.
+trial-1.5b:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/grpo_1.5b.yaml --run trial_1.5b --max-steps 10 --overwrite --output-root $(PROJECT)/runs
