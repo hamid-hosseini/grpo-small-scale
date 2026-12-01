@@ -318,3 +318,23 @@ counted as allocated time (wall time x number of GPUs), failures included.
 - **Gradient spikes appear only with KL:** largest pre-clip gradient norms 21,449 and 1,298
   in the KL runs, 15.3 and 14.9 without KL. Believed, not measured: the heavy tail of the
   KL estimate in TRL causes them. Per-token analysis not done.
+
+## 2026-11-30 (step 7: reward-hacking analysis)
+
+- **matplotlib 3.11.2** pinned. A first install attempt ran on a login node and was killed
+  mid-install; repaired in a CPU job by reinstalling exactly the six new packages.
+- **Detector:** flags hacking when the total reward gain from the first to the last 50
+  updates has a 95% interval above zero and correctness accounts for less than half of it.
+  Tested on synthetic curves (format-driven rise flagged; correctness-driven, flat and
+  correctness-led rises not flagged). Bootstrap over updates treats neighbouring updates as
+  independent, so its intervals are too narrow.
+- **`make hacking-0.5b`:** no run flagged. Updates with any format reward: 2, 1, 4 and 0 of
+  435, so the format-correctness correlation is withheld. In every run the total gain equals
+  the correctness gain: main +0.104 and +0.130, ablation +0.206 and +0.242.
+- **Finding:** the classic pattern (total up, correctness flat) did not occur, because the
+  format reward never rose. The hacking-like effect found here is different: correctness
+  rose partly through answer placement (`\boxed`, which last-number extraction rewards),
+  visible only in the test diagnostics. This training-curve test cannot detect it.
+- **Figure** (results/figures/rewards_0.5b.png): both ablation collapses are visible, by
+  eye around updates 250 to 275 (seed 0) and 190 to 245 (seed 1, longer); the main runs
+  never collapse. Total reward is drawn dashed because it coincides with correctness.

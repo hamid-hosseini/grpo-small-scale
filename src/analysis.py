@@ -382,6 +382,10 @@ def hacking(args):
             "detector": detect_hacking(series["total reward"], series["correctness"])}
         x = range(1, len(log) + 1)
         for name, values in series.items():
+            if name == "total reward":  # dashed and on top: it coincides with correctness here
+                ax.plot(x, moving_average(values, SMOOTHING), label=name, linewidth=1.5,
+                        color="black", linestyle="--", zorder=3)
+                continue
             line, = ax.plot(x, moving_average(values, SMOOTHING), label=name, linewidth=1.5)
             ax.plot(x, values, color=line.get_color(), alpha=0.15, linewidth=0.5)
         ax.set_title(run)
@@ -392,10 +396,10 @@ def hacking(args):
     for ax in axes[:, 0]:
         ax.set_ylabel("mean reward per update")
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4)
+    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0))
     fig.suptitle(f"Reward components during training (trailing {SMOOTHING}-update mean; "
                  "raw values faint)", y=0.995)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
     figure = REPO / args.figure
     figure.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(figure, dpi=150)
