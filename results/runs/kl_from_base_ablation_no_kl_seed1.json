@@ -1,0 +1,11 @@
+{
+ "run": "ablation_no_kl_seed1",
+ "from_generation_steps": [
+  433,
+  434
+ ],
+ "completions": 256,
+ "tokens": 74248,
+ "kl_per_token_estimate": 0.07955925166606903,
+ "kl_per_completion_estimate": 23.074667373672128
+}

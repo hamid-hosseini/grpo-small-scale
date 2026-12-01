@@ -294,3 +294,27 @@ counted as allocated time (wall time x number of GPUs), failures included.
 - **Limitation:** one training run per setting. Paired intervals cover the choice of test
   problems, not training randomness, so the +2.9-point difference from the main run cannot
   be attributed to beta without training-seed replicates.
+
+## 2026-11-30 (step 6: training-seed replicates)
+
+- **Reading rule fixed first** (commit be0eb69): the beta effect is reported per seed pair;
+  the direction counts as consistent only if both differences share a sign; no pooled test.
+- **Runs:** `make train-0.5b-seed1`, 435 updates in 5,684.5 s; `make train-ablation-seed1`,
+  435 updates in 4,852.3 s. Each differs from its seed-0 run only in the seed (asserted).
+- **Test, lenient accuracy:** main seed 1 0.5095 [0.4829, 0.5360] (seed 0: 0.5102);
+  ablation seed 1 0.5163 [0.4898, 0.5428] (seed 0: 0.5390). Against the baseline: main
+  seed 1 +0.0516 [+0.0265, +0.0766]; ablation seed 1 +0.0584 [+0.0311, +0.0857].
+- **Beta effect per seed pair** (ablation minus main): seed 0 +0.0288 [+0.0038, +0.0546];
+  seed 1 +0.0068 [-0.0182, +0.0311]. Same sign, so consistent in direction by the rule,
+  but only the seed-0 interval excludes zero: no reliable accuracy difference between KL
+  and no KL. The main recipe reproduced closely across seeds; the ablation varied more.
+- **Consistent across both seeds:** without KL, `\boxed` on 99.4% and 99.9% of test
+  completions (with KL: 82.9%, 80.2%); "correct number anywhere" not distinguishable between
+  KL and no KL (seed 0 +1.3 [-1.1, +3.7], seed 1 +0.3 [-2.1, +2.7]); KL(final || base) per
+  token 0.0089 and 0.0089 with KL, 0.113 and 0.080 without.
+- **The collapse recurred:** the worst window of the seed-1 ablation had correctness 0.172,
+  CJK text in 15.4% of completions, very short completions in 4.7%, and 16 zero-gradient
+  updates (seed 0: 8). Neither KL run had a collapse or any zero-gradient update.
+- **Gradient spikes appear only with KL:** largest pre-clip gradient norms 21,449 and 1,298
+  in the KL runs, 15.3 and 14.9 without KL. Believed, not measured: the heavy tail of the
+  KL estimate in TRL causes them. Per-token analysis not done.
