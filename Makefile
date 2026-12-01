@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b train-1.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -138,3 +138,7 @@ format-probe-1.5b:
 # Step 8 trial: 10 updates of the 1.5B run, to measure time and memory.
 trial-1.5b:
 > $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/grpo_1.5b.yaml --run trial_1.5b --max-steps 10 --overwrite --output-root $(PROJECT)/runs
+
+# Step 8: the main 1.5B run, the same recipe as train-0.5b.
+train-1.5b:
+> $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/grpo_1.5b.yaml --run grpo_1.5b --output-root $(PROJECT)/runs
