@@ -370,7 +370,8 @@ def hacking(args):
     result = {"window_updates": HACKING_WINDOW, "smoothing_updates": SMOOTHING, "runs": {}}
     cols = 2 if len(args.runs) > 1 else 1
     rows = -(-len(args.runs) // cols)
-    fig, axes = plt.subplots(rows, cols, figsize=(6 * cols, 4 * rows), sharex=True,
+    width, height = max(6 * cols, 9), 4 * rows  
+    fig, axes = plt.subplots(rows, cols, figsize=(width, height), sharex=True,
                              sharey=True, squeeze=False)
     for ax in axes.flat[len(args.runs):]:
         ax.set_visible(False)
@@ -406,7 +407,7 @@ def hacking(args):
     fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0))
     fig.suptitle(f"Reward components during training (trailing {SMOOTHING}-update mean; "
                  "raw values faint)", y=0.995)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.45 / height, 1, 1 - 0.4 / height))
     figure = REPO / args.figure
     figure.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(figure, dpi=150)
