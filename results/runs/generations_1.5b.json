@@ -1,0 +1,178 @@
+{
+ "window_updates": 50,
+ "runs": {
+  "grpo_1.5b": [
+   {
+    "updates": [
+     0,
+     49
+    ],
+    "completions": 6400,
+    "mean_tokens": 129.59125,
+    "under_20_tokens": 0.000625,
+    "distinct_4gram_ratio": 0.9775982570905322,
+    "repeated_line": 0.00328125,
+    "cjk": 0.00203125,
+    "non_ascii_over_5pct": 0.00078125,
+    "boxed": 0.0009375,
+    "answer_tag": 0.97328125,
+    "think_tag": 0.98890625,
+    "correctness_reward": 0.49484375,
+    "format_reward": 0.7215625,
+    "clipped_ratio": 0.00015625
+   },
+   {
+    "updates": [
+     50,
+     99
+    ],
+    "completions": 6400,
+    "mean_tokens": 126.57921875,
+    "under_20_tokens": 0.000625,
+    "distinct_4gram_ratio": 0.9777251651454351,
+    "repeated_line": 0.00078125,
+    "cjk": 0.00078125,
+    "non_ascii_over_5pct": 0.00015625,
+    "boxed": 0.0,
+    "answer_tag": 0.99609375,
+    "think_tag": 0.9978125,
+    "correctness_reward": 0.56359375,
+    "format_reward": 0.91109375,
+    "clipped_ratio": 0.0
+   },
+   {
+    "updates": [
+     100,
+     149
+    ],
+    "completions": 6400,
+    "mean_tokens": 132.00375,
+    "under_20_tokens": 0.00171875,
+    "distinct_4gram_ratio": 0.9777990584341059,
+    "repeated_line": 0.0015625,
+    "cjk": 0.0009375,
+    "non_ascii_over_5pct": 0.00046875,
+    "boxed": 0.00046875,
+    "answer_tag": 0.99296875,
+    "think_tag": 0.99671875,
+    "correctness_reward": 0.60390625,
+    "format_reward": 0.91171875,
+    "clipped_ratio": 0.00015625
+   },
+   {
+    "updates": [
+     150,
+     199
+    ],
+    "completions": 6400,
+    "mean_tokens": 142.67921875,
+    "under_20_tokens": 0.0,
+    "distinct_4gram_ratio": 0.9747698283057544,
+    "repeated_line": 0.001875,
+    "cjk": 0.000625,
+    "non_ascii_over_5pct": 0.000625,
+    "boxed": 0.00046875,
+    "answer_tag": 0.99359375,
+    "think_tag": 0.9978125,
+    "correctness_reward": 0.61265625,
+    "format_reward": 0.93453125,
+    "clipped_ratio": 0.00015625
+   },
+   {
+    "updates": [
+     200,
+     249
+    ],
+    "completions": 6400,
+    "mean_tokens": 142.99125,
+    "under_20_tokens": 0.0015625,
+    "distinct_4gram_ratio": 0.9741010516661245,
+    "repeated_line": 0.00140625,
+    "cjk": 0.00046875,
+    "non_ascii_over_5pct": 0.00015625,
+    "boxed": 0.000625,
+    "answer_tag": 0.9946875,
+    "think_tag": 0.99765625,
+    "correctness_reward": 0.651875,
+    "format_reward": 0.9475,
+    "clipped_ratio": 0.00078125
+   },
+   {
+    "updates": [
+     250,
+     299
+    ],
+    "completions": 6400,
+    "mean_tokens": 135.96046875,
+    "under_20_tokens": 0.000625,
+    "distinct_4gram_ratio": 0.9764668956329022,
+    "repeated_line": 0.00125,
+    "cjk": 0.0003125,
+    "non_ascii_over_5pct": 0.0003125,
+    "boxed": 0.0003125,
+    "answer_tag": 0.99140625,
+    "think_tag": 0.99828125,
+    "correctness_reward": 0.66328125,
+    "format_reward": 0.94515625,
+    "clipped_ratio": 0.0
+   },
+   {
+    "updates": [
+     300,
+     349
+    ],
+    "completions": 6400,
+    "mean_tokens": 139.76671875,
+    "under_20_tokens": 0.0003125,
+    "distinct_4gram_ratio": 0.9742847030221768,
+    "repeated_line": 0.00234375,
+    "cjk": 0.000625,
+    "non_ascii_over_5pct": 0.00015625,
+    "boxed": 0.00046875,
+    "answer_tag": 0.99,
+    "think_tag": 0.99796875,
+    "correctness_reward": 0.64390625,
+    "format_reward": 0.94859375,
+    "clipped_ratio": 0.0003125
+   },
+   {
+    "updates": [
+     350,
+     399
+    ],
+    "completions": 6400,
+    "mean_tokens": 142.72734375,
+    "under_20_tokens": 0.0009375,
+    "distinct_4gram_ratio": 0.9742777066118403,
+    "repeated_line": 0.00171875,
+    "cjk": 0.00078125,
+    "non_ascii_over_5pct": 0.000625,
+    "boxed": 0.00015625,
+    "answer_tag": 0.99671875,
+    "think_tag": 0.99890625,
+    "correctness_reward": 0.65140625,
+    "format_reward": 0.9665625,
+    "clipped_ratio": 0.00015625
+   },
+   {
+    "updates": [
+     400,
+     434
+    ],
+    "completions": 4480,
+    "mean_tokens": 146.871875,
+    "under_20_tokens": 0.0,
+    "distinct_4gram_ratio": 0.9729556137775663,
+    "repeated_line": 0.0017857142857142857,
+    "cjk": 0.0013392857142857143,
+    "non_ascii_over_5pct": 0.0008928571428571428,
+    "boxed": 0.0004464285714285714,
+    "answer_tag": 0.9955357142857143,
+    "think_tag": 0.9982142857142857,
+    "correctness_reward": 0.6758928571428572,
+    "format_reward": 0.9544642857142858,
+    "clipped_ratio": 0.0
+   }
+  ]
+ }
+}

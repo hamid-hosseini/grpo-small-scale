@@ -1,0 +1,65 @@
+{
+ "before": "results/baseline.json",
+ "after": "results/baseline_1.5b.json",
+ "n": 1319,
+ "measures": {
+  "lenient_correct": {
+   "before": 0.4579226686884003,
+   "after": 0.5845337376800607,
+   "difference": 0.12661106899166036,
+   "paired_ci95": [
+    0.09628506444275967,
+    0.15769522365428354
+   ],
+   "became_true": 303,
+   "became_false": 136
+  },
+  "strict_correct": {
+   "before": 0.0,
+   "after": 0.25928733889310085,
+   "difference": 0.25928733889310085,
+   "paired_ci95": [
+    0.2357846853677028,
+    0.28278999241849884
+   ],
+   "became_true": 342,
+   "became_false": 0
+  },
+  "boxed_correct": {
+   "before": 0.2266868840030326,
+   "after": 0.0,
+   "difference": -0.2266868840030326,
+   "paired_ci95": [
+    -0.2494313874147081,
+    -0.2047005307050796
+   ],
+   "became_true": 0,
+   "became_false": 299
+  },
+  "boxed_used": {
+   "before": 0.4700530705079606,
+   "after": 0.0,
+   "difference": -0.4700530705079606,
+   "paired_ci95": [
+    -0.4973464746019712,
+    -0.44275966641395
+   ],
+   "became_true": 0,
+   "became_false": 620
+  },
+  "gold_anywhere": {
+   "before": 0.5731614859742229,
+   "after": 0.6322971948445792,
+   "difference": 0.05913570887035633,
+   "paired_ci95": [
+    0.029567854435178165,
+    0.0887035633055345
+   ],
+   "became_true": 236,
+   "became_false": 158
+  }
+ },
+ "lenient_gains": 303,
+ "lenient_gains_with_gold_already_present": 81,
+ "identical_completions": 0
+}

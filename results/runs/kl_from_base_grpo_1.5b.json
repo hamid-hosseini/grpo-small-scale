@@ -1,0 +1,11 @@
+{
+ "run": "grpo_1.5b",
+ "from_generation_steps": [
+  433,
+  434
+ ],
+ "completions": 256,
+ "tokens": 36754,
+ "kl_per_token_estimate": 0.012882359325885773,
+ "kl_per_completion_estimate": 1.8495243849174585
+}

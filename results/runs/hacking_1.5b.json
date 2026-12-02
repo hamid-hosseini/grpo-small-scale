@@ -1,0 +1,24 @@
+{
+ "window_updates": 50,
+ "smoothing_updates": 25,
+ "runs": {
+  "grpo_1.5b": {
+   "updates": 435,
+   "updates_with_any_format_reward": 435,
+   "corr_format_correctness": 0.5144184941839247,
+   "detector": {
+    "total_gain": 0.41046875000000016,
+    "total_gain_ci95": [
+     0.34296875000000004,
+     0.4828125000000001
+    ],
+    "correctness_gain": 0.17390624999999993,
+    "correctness_gain_ci95": [
+     0.13953125,
+     0.20765625
+    ],
+    "flagged": true
+   }
+  }
+ }
+}
