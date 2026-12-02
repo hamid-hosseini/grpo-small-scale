@@ -338,3 +338,42 @@ counted as allocated time (wall time x number of GPUs), failures included.
 - **Figure** (results/figures/rewards_0.5b.png): both ablation collapses are visible, by
   eye around updates 250 to 275 (seed 0) and 190 to 245 (seed 1, longer); the main runs
   never collapse. Total reward is drawn dashed because it coincides with correctness.
+
+## 2026-12-02 (step 8: 1.5B comparison)
+
+- **Model:** Qwen/Qwen2.5-1.5B-Instruct pinned at 989aa7980e4cf806f80c7fef2b1adb7bc71aa306;
+  config/grpo_1.5b.yaml differs from the 0.5B recipe only in model and model_revision (asserted).
+- **Baseline:** strict 0.2593 [0.2358, 0.2828]; lenient 0.5845 [0.5580, 0.6118]; strict parse
+  0.4215; boxed 0%. The 1.5B model follows format A natively. Repeat: lenient 0.5861, 541
+  completions differ, 90 flips, difference +0.0015 [-0.0121, +0.0152]: evaluation noise about
+  five times the 0.5B level.
+- **Probe:** answer tag 93.0%, strict parse 48.7%, think block 96.1%, boxed 0.3%, lenient
+  correct 45.3%. With groups of 8, strict parse varies in 98.0% of prompts, correctness in 87.0%.
+- **Trial:** 10 updates in 149.7 s (15.0 s per update), peak GPU 57.5 GB, mean length 135
+  tokens. No recipe change needed. That session had 128 GB of CPU memory (64 requested).
+- **Main run:** `make train-1.5b`, 435 updates in 5,930 s (13.6 s per update), peak GPU 70.0 GB.
+  Logged KL median 0.0367, maximum 29.3 at update 321; largest pre-clip gradient norm 858.8;
+  no zero-gradient update. Base drift: 196 tensors, at most 1.73e-06.
+- **Correction:** the first evaluation attempt ran in a session without a GPU. The guard
+  `nvidia-smi -L` exits successfully when it finds no GPU, so the chain continued until the
+  evaluation failed; the merged copy was cleaned up. The guard now checks for a GPU line.
+- **Test:** strict 0.7331 [0.7089, 0.7566], lenient 0.7377 [0.7134, 0.7612], strict parse
+  0.9826, truncation 0.0076. Repeat 0.7324 / 0.7354, 65 flips.
+- **Against the 1.5B baseline:** lenient +0.1531 [+0.1274, +0.1789]; strict +0.4738 [+0.4450,
+  +0.5019]; correct number anywhere +0.1357 [+0.1107, +0.1600], about 89% of the lenient gain
+  (0.5B: about half); of 267 gains, 40 already contained the correct number.
+- **Across scales:** untrained 1.5B over untrained 0.5B, lenient +0.1266 [+0.0963, +0.1577];
+  trained over trained +0.2274 [+0.1986, +0.2563]. The training gain is about three times
+  larger at 1.5B (+15.3 against +5.2 points), with one training seed at 1.5B.
+- **Degeneracy** (measures of 949b249): none. Final window 147 tokens, no truncation, repeated
+  lines 0.18%, CJK 0.13%, answer and think tags in over 99% of completions.
+- **KL(final || base)** per token 0.0129 (0.5B: 0.0089). The logged and end-of-run KL
+  estimates agree at 0.5B (0.0094, 0.0089) but not at 1.5B (0.0367, 0.0129); not investigated.
+- **Hacking detector** (rule fixed in step 7): flagged. Format reward active in all 435 updates;
+  corr(format, correctness) 0.51; total gain +0.410 [0.343, 0.483]; correctness gain +0.174
+  [0.140, 0.208], 42% of the total, under the 50% threshold.
+- **Believed, not measured:** format learning, not hacking. Correctness was not flat (its
+  interval excludes zero) and rose on test; format and correctness rose together. The literal
+  criterion of the specification (correctness flat) is not met. The rule is not changed after
+  the fact; its flag is reported with this reading. A reward-curve rule cannot tell learning the
+  requested format from gaming the format reward; held-out correctness can.
