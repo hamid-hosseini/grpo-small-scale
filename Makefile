@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b train-1.5b
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b train-1.5b eval-1.5b eval-1.5b-repeat compare-1.5b generations-1.5b kl-1.5b hacking-1.5b
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -142,3 +142,24 @@ trial-1.5b:
 # Step 8: the main 1.5B run, the same recipe as train-0.5b.
 train-1.5b:
 > $(RUN) -m src.train_grpo --config config/base.yaml config/grpo.yaml config/grpo_1.5b.yaml --run grpo_1.5b --output-root $(PROJECT)/runs
+
+# Step 8: the trained 1.5B model on the held-out test split, twice.
+eval-1.5b:
+> $(RUN) -m src.evaluate --config config/base.yaml config/grpo_1.5b.yaml --split test --adapter $(PROJECT)/runs/grpo_1.5b/checkpoints/final --merge-dir $(PROJECT)/merged --out results/grpo_1.5b.json
+eval-1.5b-repeat:
+> $(RUN) -m src.evaluate --config config/base.yaml config/grpo_1.5b.yaml --split test --adapter $(PROJECT)/runs/grpo_1.5b/checkpoints/final --merge-dir $(PROJECT)/merged --out results/runs/grpo_1.5b/test_repeat.json
+
+# Step 8 comparisons: 1.5B trained vs its baseline and its repeat; across scales, trained and untrained.
+compare-1.5b:
+> $(RUN) -m src.analysis compare --before results/baseline_1.5b.json --after results/grpo_1.5b.json --out results/runs/compare_1.5b.json
+> $(RUN) -m src.analysis compare --before results/grpo_1.5b.json --after results/runs/grpo_1.5b/test_repeat.json --out results/runs/compare_1.5b_repeat.json
+> $(RUN) -m src.analysis compare --before results/grpo_0.5b.json --after results/grpo_1.5b.json --out results/runs/compare_trained_0.5b_vs_1.5b.json
+> $(RUN) -m src.analysis compare --before results/baseline.json --after results/baseline_1.5b.json --out results/runs/compare_baselines_0.5b_vs_1.5b.json
+
+# Step 8: degeneracy measures, KL from the base, and the reward-hacking analysis for 1.5B.
+generations-1.5b:
+> $(RUN) -m src.analysis generations --runs grpo_1.5b --output-root $(PROJECT)/runs --out results/runs/generations_1.5b.json
+kl-1.5b:
+> $(RUN) -m src.analysis kl-from-base --config config/base.yaml config/grpo_1.5b.yaml --run grpo_1.5b --output-root $(PROJECT)/runs --out results/runs/kl_from_base_grpo_1.5b.json
+hacking-1.5b:
+> $(RUN) -m src.analysis hacking --runs grpo_1.5b --out results/runs/hacking_1.5b.json --figure results/figures/rewards_1.5b.png

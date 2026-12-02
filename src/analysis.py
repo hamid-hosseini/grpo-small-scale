@@ -368,7 +368,13 @@ def hacking(args):
               "format": "rewards/format_reward/mean",
               "strict correctness (weight 0)": "rewards/strict_correctness_reward/mean"}
     result = {"window_updates": HACKING_WINDOW, "smoothing_updates": SMOOTHING, "runs": {}}
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True, sharey=True)
+    cols = 2 if len(args.runs) > 1 else 1
+    rows = -(-len(args.runs) // cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(6 * cols, 4 * rows), sharex=True,
+                             sharey=True, squeeze=False)
+    for ax in axes.flat[len(args.runs):]:
+        ax.set_visible(False)
+    ymax = 1.0
     for ax, run in zip(axes.flat, args.runs):
         log = [x for x in json.loads((REPO / "results" / "runs" / run / "train_log.json")
                                      .read_text())["log_history"] if "loss" in x]
@@ -389,9 +395,10 @@ def hacking(args):
             line, = ax.plot(x, moving_average(values, SMOOTHING), label=name, linewidth=1.5)
             ax.plot(x, values, color=line.get_color(), alpha=0.15, linewidth=0.5)
         ax.set_title(run)
-        ax.set_ylim(0, max(1.0, max(series["total reward"])))
+        ymax = max(ymax, max(series["total reward"]))
         ax.grid(alpha=0.3)
-    for ax in axes[1]:
+    axes.flat[0].set_ylim(0, ymax)  # the axes are shared, so this sets all panels
+    for ax in axes[-1]:
         ax.set_xlabel("update")
     for ax in axes[:, 0]:
         ax.set_ylabel("mean reward per update")
