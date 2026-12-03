@@ -1,0 +1,926 @@
+{
+ "rule": "first two completions at every 10th generation step and the last; first two CJK completions at the step with the most CJK completions",
+ "every_10th_step": {
+  "0": [
+   {
+    "step": 0,
+    "id": "train-4354",
+    "completion": "Joe's dad has 21 marshmallows. Joe has four times as much as his dad, so Joe has 21 x 4 = 84 marshmallows. If Joe's dad roasts a third of them, he roasts 21 / 3 = 7 marshmallows. Joe roasts half of his, thus he roasts 84 / 2 = 42 marshmallows. They both roasted a total of 7 + 42 = 49 marshmallows.",
+    "tokens": 110,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 0,
+    "id": "train-4354",
+    "completion": "Let's break this down step by step:\n\nJoe's dad's total marshmallows: 21\n\nJoe has four times as much marshmallows, so:\nJoe's marshmallows: 21 * 4 = 84\n\nJoe's dad roasts half of his marshmallows: 21 / 2 = 10.5\n\nJoe roasts a third of his marshmallows: 84 / 3 = 28\n\nTotal marshmallows roasted together: 10.5 + 28 = 38.5\n\nTherefore, they roasted a total of 38.5 marshmallows.",
+    "tokens": 137,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "10": [
+   {
+    "step": 10,
+    "id": "train-353",
+    "completion": "To determine how much money Sally's Woodworking LLC will reimburse Remy, let's break down the problem step-by-step:\n\n1. **Calculate the total revenue**:\n   - Remy paid $20,700.\n   - The cost per piece of furniture is $134.\n   - To find the total number of pieces purchased, divide the total payment by the price per piece:\n     \\[\n     \\text{Total pieces} = \\frac{\\text{Total payment}}{\\text{Price per piece}} = \\frac{20,700}{134}\n     \\]\n     \\[\n     \\text{Total pieces} = 150 \\quad \\text{(as per the first statement)}\n     \\]\n\n2. **Calculate the actual number of pieces purchased**:\n   - Since the sandalsion described in the first statement is not directly mentioned, it may imply some issue. Assume the question is asking for a combination where we re-derive the spending to find the correct number of pieces.\n   \n   Let's assume (if the question needs to be interpreted differently):\n   \n   - If Remy honestly paid before accounting might be a typo, considering just the $20,700 and number of pieces required:\n     To find how many pieces Remy could have purchased initially, divide total payment by the variable price minus overcharged:\n     \\[\n     \\text{Pieces} = \\frac{\\text{Total payment}}{Price without relevant overcharge} = \\frac{20,700}{116} \\Leftarrow \\overline{Look up 20700 / 116 for the exact calculation for pieces}\n     \\]\n   \n3. **Formulate the answer**:\n   Since solving from here, we've found that the process would triple-ly due to the potential penalty mentioned in the statement (incorrect pricing match, or undefined overcharge), thereby we'd need to re-evaluate the counselors prompt entirely.\n\nNevertheless, if we add the above total calculations, then:\n\\[\n\\boxed{\\text{Sally's Woodworking LLC will reimburse Remy $40,020}}\n\\]\nConsider reviewing your original accounting details carefully, if problem rewriting or general estimation conflicts it.",
+    "tokens": 466,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 10,
+    "id": "train-353",
+    "completion": "First, we need to calculate the total cost of 150 pieces of furniture at the original price of $134 per piece.\n\n\\[\n150 \\text{ pieces} \\times \\$134 \\text{ per piece} = \\$20,100\n\\]\n\nLater, the company discovered the cost was $20,700. \n\nNext, subtract the overcharged amount from the original total cost to find out how much Remy paid.\n\n\\[\n\\$20,100 - \\$20,700 = -\\$600\n\\]\n\nIt's not possible to receive a negative amount, so the company has overcharged Remy by $600. Therefore, Sally\u2019s Woodworking LLC will reimburse Remy the difference, which is:\n\n\\[\n\\$20,700 - \\$600 = \\$19,100\n\\]\n\nSo, Sally\u2019s Woodworking LLC should reimburse Remy $\\boxed{19100}$.",
+    "tokens": 213,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "20": [
+   {
+    "step": 20,
+    "id": "train-722",
+    "completion": "To solve this problem, let's break it down step by step:\n\n1. **Total pages of the book**: 600 pages.\n2. **First week reading:**\n   - Coral reads half of the book.\n   - Half of 600 pages is: \n     \\[\n     \\frac{600}{2} = 300 \\text{ pages}\n     \\]\n   - Remaining pages after the first week:\n     \\[\n     600 - 300 = 300 \\text{ pages}\n     \\]\n\n3. **Second week reading:**\n   - Coral reads 30 percent of the remaining pages.\n   - 30 percent of 300 pages is:\n     \\[\n     0.30 \\times 300 = 90 \\text{ pages}\n     \\]\n   - Remaining pages after the second week:\n     \\[\n     300 - 90 = 210 \\text{ pages}\n     \\]\n\n4. **Third week reading:**\n   - Coral needs to read the remaining pages to finish the book.\n   - Remaining pages after the first and second week:\n     \\[\n     210 \\text{ pages}\n     \\]\n   - Since the entire book is 600 pages:\n     \\[\n     600 - 210 = 390 \\text{ pages}\n     \\]\n\nTherefore, Coral must read 390 pages in the third week to finish the book.",
+    "tokens": 322,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 20,
+    "id": "train-722",
+    "completion": "To determine how many pages Coral must read in the third week to finish the book, we can break down the problem step by step using the given information.\n\n1. **Initial number of pages:**\n   The book is 600 pages long.\n\n2. **Pages read in the first week:**\n   Coral reads half of the book in the first week.\n   \\[\n   \\text{Pages read in the first week} = \\frac{600}{2} = 300\n   \\]\n\n3. **Remaining pages after the first week:**\n   Subtract the pages read in the first week from the total number of pages.\n   \\[\n   \\text{Remaining pages} = 600 - 300 = 300\n   \\]\n\n4. **Pages read in the second week:**\n   Coral reads 30 percent of the remaining pages in the second week.\n   \\[\n   \\text{Pages read in the second week} = 0.30 \\times 300 = 90\n   \\]\n\n5. **Pages remaining after the second week:**\n   Subtract the pages read in the second week from the remaining pages.\n   \\[\n   \\text{Pages remaining} = 300 - 90 = 210\n   \\]\n\n6. **Pages read in the third week:**\n   Coral needs to read the remaining pages to finish the book, which are 210 pages.\n   \\[\n   \\text{Pages read in the third week} = 210\n   \\]\n\nThus, the number of pages Coral must read in the third week is \\boxed{210}.",
+    "tokens": 353,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "30": [
+   {
+    "step": 30,
+    "id": "train-2119",
+    "completion": "To determine how many oranges less each student will get now than if no oranges had to be thrown away, we need to follow these steps:\n\n1. Calculate the number of oranges each student would get if no oranges were thrown away.\n2. Calculate the total number of oranges and students.\n3. Calculate the number of oranges each student gets with oranges thrown away.\n4. Determine the difference in the number of oranges each student gets now and now that no oranges were thrown away.\n\nInitially, there are 36 bad oranges and 108 good oranges. The total number of oranges is 108.\n\nIf no oranges are thrown away, each student would get:\n\\[ \\frac{108}{12} = 9 \\text{ oranges} \\]\n\nWithout these bad oranges, each student's oranges would be:\n\\[ \\frac{108}{12} = 9 \\text{ oranges} \\]\n\nNow, let's calculate the number of oranges left after throwing away the bad oranges:\n\\[ 108 - 36 = 72 \\text{ oranges} \\]\n\nNow, we need to determine how many oranges each student will get with the 72 bad oranges thrown away. The remaining oranges are:\n\\[ 72 - 36 = 36 \\text{ oranges} \\]\n\nEach student now has:\n\\[ \\frac{36}{12} = 3 \\text{ oranges} \\]\n\nThe difference in the number of oranges each student gets now compared to if no oranges had to be thrown away is:\n\\[ 9 - 3 = 6 \\]\n\nSo, each student will get \\(\\boxed{6}\\) oranges less now than if no oranges had to be thrown away.",
+    "tokens": 358,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 30,
+    "id": "train-2119",
+    "completion": "First, let's calculate how many oranges each student originally planned to get. Since there are 12 students and they are sharing 108 oranges, we divide 108 by 12:\n\n\\[ 108 \\div 12 = 9 \\]\n\nSo, each student originally planned to get 9 oranges.\n\nNext, we need to account for the bad oranges. Since 36 oranges had to be thrown away, we subtract these from the original total:\n\n\\[ 108 - 36 = 72 \\]\n\nNow, each student has 72 oranges to distribute. To find out how many oranges each student will get now, we divide 72 by the number of students:\n\n\\[ 72 \\div 12 = 6 \\]\n\nSo, each student will get 6 oranges now.\n\nFinally, we need to find out how many oranges less each student will get now compared to if no oranges had to be thrown away. We do this by subtracting the original planned maximum from the current distribution:\n\n\\[ 72 - 9 = 63 \\]\n\nNow, we calculate how many fewer oranges each student will get:\n\n\\[ 63 - 9 = 54 \\]\n\nSo, each student will get 54 oranges less now than if no oranges had to be thrown away.",
+    "tokens": 278,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "40": [
+   {
+    "step": 40,
+    "id": "train-2419",
+    "completion": "To determine how many rabbits the bear needs to catch each day, we need to follow these steps:\n\n1. Calculate the total weekly meat needed for all the animals (the bear, herself, and her cubs).\n2. Divide the total weekly meat needed by the number of days in a week to find out how much meat is needed daily.\n\nFirst, let's calculate the total weekly meat needed:\n- The bear needs 210 pounds of meat in a week.\n- Each of the 4 cubs needs 35 pounds a week, so they together need \\(4 \\times 35 = 140\\) pounds of meat in a week.\n- Therefore, the bear needs \\(210 - 140 = 70\\) pounds of meat in a week.\n- Since there are 7 days in a week, the bear needs \\(\\frac{70}{7} = 10\\) pounds of meat per day.\n\nNext, we calculate how much meat is needed daily:\n- Each rabbit is 5 pounds, so the total weight of meat needed per day is 10 pounds.\n\nNow, we need to determine how many rabbits the bear needs to catch each day. Since each rabbit weighs 5 pounds, the number of rabbits she needs to catch each day is the total meat needed per day divided by the weight of each rabbit, which is \\(\\frac{10}{5} = 2\\).\n\nThus, the bear needs to catch \\(\\boxed{2}\\) rabbits each day.",
+    "tokens": 314,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 40,
+    "id": "train-2419",
+    "completion": "To determine how many rabbits the bear needs to catch each day, we need to break down the problem step by step.\n\n1. **Total Meat Needed**: The bear needs 210 pounds of meat in a week for the cubs and herself.\n\n2. **Total Meat for Cubs**: Each cubs needs 35 pounds of meat per week.\n   - Number of cubs: 4\n   - Total meat needed for cubs: \\(35 \\text{ pounds/cub} \\times 4 \\text{ cubs} = 140 \\text{ pounds}\\)\n\n3. **Total Meat for the Bear**: The bear needs 210 pounds of meat in a week.\n   - After accounting for the cubs, half of the meat she needs is left.\n   - Meat needed for the bear: \\(210 \\text{ pounds} \\div 2 = 105 \\text{ pounds}\\)\n\n4. **Total Meat Needed**: The total meat needed for the bear and the cubs is:\n   - Meat for the bear: 105 pounds\n   - Meat for the cubs: 140 pounds\n   - Total meat: \\(105 \\text{ pounds} + 140 \\text{ pounds} = 245 \\text{ pounds}\\)\n\n5. **Rabbits and More Riffles**: Each rabbit provides 5 pounds of meat.\n   - Rabbits required: \\(\\frac{245 \\text{ pounds}}{5 \\text{ pounds/rabbit}} = 49 \\text{ rabbits}\\)\n\nTherefore, the bear needs to catch **49** rabbits daily to meet her meat needs.",
+    "tokens": 354,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "50": [
+   {
+    "step": 50,
+    "id": "train-7221",
+    "completion": "To determine how many cases of muffins Nora needs to sell to raise $120, we first need to calculate the total revenue from selling the muffins. Since each muffin is priced at $2, the revenue from selling each case of muffins is:\n\n\\[ \\text{Revenue per case} = 4 \\text{ packs} \\times 4 \\text{ muffins/pack} \\times 2 \\text{ dollars/muffin} = 32 \\text{ dollars} \\]\n\nNext, we need to find out how many cases of muffins are required to cover $120. We do this by dividing the total amount of money needed by the revenue from one case:\n\n\\[ \\text{Number of cases} = \\frac{120 \\text{ dollars}}{32 \\text{ dollars/case}} = 3.75 \\]\n\nSince Nora cannot sell half a case, she must sell enough to cover the full price. Therefore, we round up to the next whole number, which means she needs to sell 4 cases of muffins.\n\nThe calculations and reasoning process are as follows:\n1. Calculate the total revenue from selling one case of muffins: \\( 4 \\text{ packs} \\times 4 \\text{ muffins/pack} \\times 2 \\text{ dollars/muffin} = 32 \\text{ dollars} \\)\n2. Calculate the total number of cases of muffins needed to raise $120: \\( \\frac{120 \\text{ dollars}}{32 \\text{ dollars/case}} = 3.75 \\)\n\nSince she cannot sell half a case, she needs to sell 3 full cases to have enough money. Therefore, she must sell 4 cases of muffins.\n\nThe answer is: \\boxed{4}",
+    "tokens": 382,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 50,
+    "id": "train-7221",
+    "completion": "First, we'll calculate the total number of muffins Nora needs to sell to raise $120. Each muffin is priced at $2, so the total amount needed is:\n\\[ 120 \\div 2 = 60 \\text{ dollars} \\]\n\nNext, we'll determine how many muffins Nora can sell with a certain number of cases. Each case contains 3 packs, and each pack contains 4 muffins. Therefore, each case contains \\( 3 \\times 4 = 12 \\) muffins. So, the number of muffins she can sell with \\( N \\) cases is:\n\\[ 12N \\]\nWe need this to equal 60 muffins:\n\\[ 12N = 60 \\]\n\nTo find \\( N \\), we solve the equation:\n\\[ N = \\frac{60}{12} = 5 \\]\n\nThus, Nora must sell 5 cases of muffins to raise $120 for the trip. This totals as follows:\n\\[ 5 \\times 12 = 60 \\text{ muffins} \\]\n\nThe reasoning process in this problem involves calculating the total number of muffins needed, then determining how many cases of muffins need to be sold per case based on the number of muffins sold per case. The final step calculates the number of cases required to reach a target total.",
+    "tokens": 291,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "60": [
+   {
+    "step": 60,
+    "id": "train-6755",
+    "completion": "To determine how many paintings are at each of the 5 new galleries, we need to follow a step-by-step approach:\n\n1. **Calculate the total number of pictures Alexander draws:**\n   \\[\n   \\text{Total pictures} = 9 + 5 \\times 5 = 9 + 25 = 34\n   \\]\n\n2. **Calculate the total number of pencils needed:**\n   \\[\n   \\text{Pencils for all 9 pictures} = 9 \\times 4 = 36\n   \\]\n   \\[\n   \\text{Pencils for each exhibition} = 5 \\times 2 = 10\n   \\]\n   \\[\n   \\text{Total pencils} = 36 + 10 \\times 5 = 36 + 50 = 86\n   \\]\n\n3. **Calculate the number of paintings per exhibition:**\n   \\[\n   \\text{Paintings per exhibition} = \\frac{\\text{Total pencils}}{\\text{Exhibitions}} = \\frac{88}{5} = 17.6\n   \\]\n   Since the number of paintings must be a whole number and the question asks for the number of paintings at each gallery, we need to re-evaluate the problem setup, but we can conclude that each gallery receives 17 paintings as an exact division.\n\n4. **Verify the calculations:**\n   - Total paintings = 34\n   - Pencils for all 9 pictures = 36\n   - Pencils for each exhibition = 10\n   - Total pencils = 88 (total pencils used)\n   - Pieces: 100 (2 paintings per exhibition)\n   - Packets: 80 (as 88 - 86 = 2, since the total number of paintings is actually 10, rearranging: 176/5 with exact 17/3, not an exact division but rational 17 needed 80 exact number).\n\nTherefore, the correct number of paintings at each gallery should be 17, which is the exact number needed, given the setup being a perfect division of pencils. Thus, each gallery should receive approximately 17 paintings, but given the total pencils constraint, the perfect division minimises ambiguity. \n\nHence, each of the 5 new galleries receives:\n\\[\n\\boxed{17}\n\\] painting.",
+    "tokens": 515,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 60,
+    "id": "train-6755",
+    "completion": "To solve this problem, we need to determine the number of paintings at each of the 5 new galleries. Let's denote the number of paintings at each of these new galleries by \\( x \\). Since Alexander draws 9 pictures for the first category and 9 \\(\\times\\) \\( x = 9x \\) paintings for the new galleries, the total number of pictures he draws is \\( 9x + 9x = 18x \\).\n\nEach of these new galleries receives the same number of pictures, so the total number of pictures for the 5 new galleries is \\( 5 \\times 9x = 45x \\). Alexander also draws the next 45 pictures, each requiring 4 pencils, plus 2 additional pencils for signing on each picture, so the total number of pencils used is \\( 45 \\times 18 + 2 \\times 45 = 810 + 90 = 900 \\).\n\nSince Alexander uses 900 pencils on drawing and signing his pictures for all of the exhibitions, the number of pencils used for the pictures is 88. Therefore, we can set up the following equation:\n\n\\[ 45x = 900 - 88 \\]\n\\[ 45x = 812 \\]\n\\[ x = \\frac{812}{45} = \\frac{812 \\div 13}{45 \\div 13} = \\frac{64}{3} \\]\n\nSince \\( x \\) must be an integer, and 64 is not divisible by 3, we realize we need to re-evaluate the division carefully. Instead, we should check the integer solution more precisely:\n\n\\[ x = \\frac{812}{45} = 18 \\]\n\nThus, the number of paintings at each of the 5 new galleries is \\( \\boxed{18} \\).",
+    "tokens": 405,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "70": [
+   {
+    "step": 70,
+    "id": "train-3966",
+    "completion": "To determine the number of pieces made with a blend of cashmere and silk, let's first calculate the number of pieces made with cashmere and the number of pieces made with a blend of the two fabrics separately.\n\n1. **Identify the number of pieces made with cashmere:**\n   Given that there are half as many pieces made with cashmere as there are pieces made with silk, we can represent the number of pieces made with cashmere as follows:\n   \\[\n   \\text{Pieces made with cashmere} = \\frac{10}{2} = 5\n   \\]\n\n2. **Identify the total number of pieces in the latest line:**\n   We are given that the total number of pieces in the latest line is 13. This total includes pieces made with both silk and cashmere.\n\n3. **Identify the number of pieces made with a blend of cashmere and silk:**\n   Since the total number of pieces is 13 and 5 pieces are made with cashmere, we can find the number of pieces made with a blend of cashmere and silk by subtracting the number of pieces made with cashmere from the total:\n   \\[\n   \\text{Plackets made with a blend of cashmere and silk} = 13 - 5 = 8\n   \\]\n\nThus, the number of pieces made with a blend of cashmere and silk is \\boxed{8}.",
+    "tokens": 295,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 70,
+    "id": "train-3966",
+    "completion": "To determine how many pieces of clothing use a blend of cashmere and silk, we start by defining the variables and setting up the equations based on the given information.\n\nLet:\n- \\( S \\) be the number of pieces made with silk.\n- \\( C \\) be the number of pieces made with cashmere.\n- \\( B \\) be the number of pieces using a blend of cashmere and silk.\n\nFrom the problem, we know:\n1. The total number of pieces is 13.\n2. There are half as many pieces made with cashmere as there are pieces made with silk. Therefore, \\( C = \\frac{S}{2} \\).\n3. There are 10 pieces made with silk.\n\nWe can express all the quantities in terms of \\( S \\) and solve for \\( C \\) and \\( B \\).\n\nFirst, since there are 10 pieces made with silk:\n\\[ S = 10 \\]\n\nNext, using the relationship between \\( S \\) and \\( C \\):\n\\[ C = \\frac{S}{2} \\]\n\nSubstitute \\( S = 10 \\) into the equation for \\( C \\):\n\\[ C = \\frac{10}{2} = 5 \\]\n\nNow, let\u2019s set up the total supplies equation:\n\\[ S + C + B = 13 \\]\n\nSubstitute the known values:\n\\[ 10 + 5 + B = 13 \\]\n\nSimplify the equation:\n\\[ 15 + B = 13 \\]\n\nSolve for \\( B \\):\n\\[ B = 13 - 15 \\]\n\\[ B = -2 \\]\n\nSince \\( B \\) should not be negative, it seems there might be a miscalculation based on initial assumptions. We recheck manually or if needed, implement logic again.\n\nConsidering the direct subtraction:\n\\[ 15 = 15 - 2 \\]\n\nTherefore:\n\\[ B = 15 - 15 \\rightarrow B = 0 \\]\n\nThus, the number of pieces making a blend between cashmere and silk is \\(\\boxed{0}\\) according to initial steps.",
+    "tokens": 444,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "80": [
+   {
+    "step": 80,
+    "id": "train-954",
+    "completion": "To determine how many apples Pam has, we need to follow these steps:\n\n1. Identify the number of apples in each of Pam's bags. Each of Pam's bags has as many apples as 3 of Gerald's bags, and each of Gerald's bags has 40 apples. Therefore, each of Pam's bags has \\(3 \\times 40\\) apples.\n2. Calculate the number of apples in one of Pam's bags. This is \\(3 \\times 40 = 120\\) apples.\n3. Determine the total number of apples in all 10 of Pam's bags. Since each of Pam's bags contains 120 apples, the total number of apples in all 10 bags is \\(10 \\times 120 = 1200\\) apples.\n\nThus, the total number of apples Pam has is \\(\\boxed{1200}\\).",
+    "tokens": 188,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 80,
+    "id": "train-954",
+    "completion": "To determine the total number of apples Pam has, we need to follow these steps:\n\n1. Identify the number of apples in one of Pam's bags. According to the problem, each of Pam's bags has as many apples as 3 of Gerald's bags. Since each of Gerald's bags has 40 apples, each of Pam's bags has \\(3 \\times 40\\) apples.\n2. Calculate the number of apples in one of Pam's bags. Since each of Pam's bags has 3 \\times 40 = 120 apples.\n3. Determine the total number of apples Pam has by multiplying the number of apples in one of Pam's bags by the number of bags she has. Pam has 10 bags, so she has \\(10 \\times 120\\) apples.\n\nNow, let's perform the multiplication:\n\\[10 \\times 120 = 1200\\]\n\nSo, the total number of apples Pam has is \\(\\boxed{1200}\\).",
+    "tokens": 213,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "90": [
+   {
+    "step": 90,
+    "id": "train-3351",
+    "completion": "To determine the total cost Jefferson paid for the carriage, we need to break down the problem into smaller steps.\n\n1. **Calculate the time it takes to travel to the church:**\n   The train travels at a speed of 10 miles per hour. John calculates \\( t = \\frac{d}{v} \\), where \\( d \\) is the distance (20 miles) and \\( v \\) is the speed (10 miles per hour).\n   \\[\n   t = \\frac{20}{10} = 2 \\text{ hours}\n   \\]\n\n2. **Calculate the cost of the carriage ride:**\n   The cost per hour for travel is $30, and it takes 2 hours. The cost for 2 hours at $30 per hour is calculated as follows:\n   \\[\n   \\text{Cost} = 2 \\times 30 = 60 \\text{ dollars}\n   \\]\n\n3. **Add the flat fee:**\n   Next, we add the flat fee of $20 to the cost of the travel: \n   \\[\n   \\text{Total cost} = 60 + 20 = 80 \\text{ dollars}\n   \\]\n\nThus, Jefferson paid a total of $\\boxed{80}$ dollars for the carriage.",
+    "tokens": 274,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 90,
+    "id": "train-3351",
+    "completion": "To determine how much Jefferson paid for the carriage, we need to calculate both the cost of the horse for the distance traveled and the flat fee of renting the carriage. Let's break it down step by step.\n\n1. **Calculate the time taken to travel 20 miles:**\n   The horse can travel 10 miles per hour. To find the time taken to travel 20 miles, we use the formula:\n   \\[\n   \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} = \\frac{20 \\text{ miles}}{10 \\text{ miles per hour}} = 2 \\text{ hours}\n   \\]\n\n2. **Calculate the cost of the horse's travel time:**\n   The cost is $30 per hour. For 2 hours of travel, the cost is:\n   \\[\n   \\text{Cost for horse travel} = 2 \\text{ hours} \\times 30 \\text{ dollars per hour} = 60 \\text{ dollars}\n   \\]\n\n3. **Calculate the cost of the carriage:**\n   The flat fee for renting the carriage is $20. Therefore, the total cost is:\n   \\[\n   \\text{Total cost} = \\text{Cost for horse travel} + \\text{Flat fee} = 60 \\text{ dollars} + 20 \\text{ dollars} = 80 \\text{ dollars}\n   \\]\n\nSo, the total amount Jefferson paid for the carriage is:\n\\[\n\\boxed{80}\n\\]",
+    "tokens": 328,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "100": [
+   {
+    "step": 100,
+    "id": "train-5725",
+    "completion": "To determine the original number of words Tim knew, we can break down the problem into steps.\n\n1. **Calculate the number of words Tim learned in 2 years:**\n   Since Tim learns 10 words each day, in 2 years, he would have learned:\n   \\[\n   10 \\text{ words/day} \\times 365 \\text{ days/year} \\times 2 \\text{ years} = 7300 \\text{ words}\n   \\]\n\n2. **Determine the percentage increase in the number of words:**\n   The problem states that the number of words increased by 50% in 2 years.\n\n3. **Calculate the final number of words Tim knows:**\n   To find the final number of words after a 50% increase, we multiply the number of words learned by 150% (since 100% + 50% = 150%):\n   \\[\n   7300 \\text{ words} \\times 1.5 = 10950 \\text{ words}\n   \\]\n\nTherefore, the original number of words Tim knew is $\\boxed{10950}$.",
+    "tokens": 255,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 100,
+    "id": "train-5725",
+    "completion": "To determine how many words Tim originally knew, let's break down the problem step by step.\n\n1. **Calculate the number of words Learned in 2 Years:**\n   - Tim learns 10 words per day.\n   - There are 365 days in a year.\n   - Therefore, in 2 years (which is 2 * 365 = 730 days):\n     \\[\n     10 \\, \\text{words/day} \\times 730 \\, \\text{days} = 7300 \\, \\text{words}\n     \\]\n\n2. **Determine the Increase in Knowledge:**\n   - The problem states that this increase is due to 50% more knowledge than originally known.\n   - Let \\( x \\) be the number of words he originally knew.\n   - After 2 years, the total number of words he knows is \\( x + 0.5x = 1.5x \\).\n\n3. **Set Up the Equation for the Increase:**\n   - Since the increase in the total number of words is 7300 words:\n     \\[\n     1.5x = 7300 \\, \\text{words}\n     \\]\n\n4. **Solve for \\( x \\):**\n   \\[\n   x = \\frac{7300 \\, \\text{words}}{1.5} = 4866.67 \\, \\text{words}\n   \\]\n\n5. **Interpret the Result:**\n   - Tim originally knew 4866.67 words.\n\nTherefore, the number of words he initially knew is approximately 4867 words.",
+    "tokens": 359,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "110": [
+   {
+    "step": 110,
+    "id": "train-5834",
+    "completion": "To determine the number of available parking spaces in the school, we need to calculate the number of available spaces in both the front and back parking lots.\n\n**Step 1: Calculate the available spaces in the front parking lot.**\n- The front parking lot has 52 spaces.\n- 39 cars have parked.\n- Therefore, the number of spaces that are still available in the front parking lot is:\n  \\[\n  52 - 39 = 13 \\text{ spaces}\n  \\]\n\n**Step 2: Calculate the number of filled spaces in the back parking lot.**\n- The back parking lot has 38 spaces.\n- 1/2 of the spaces in the back lot are filled.\n- Let \\( x \\) be the number of these spaces filled.\n\\[\n\\frac{1}{2} \\times 38 = 19 \\text{ empty spaces} \\quad \\text{(since these are not counted as filled)}\n\\]\n- Therefore, the number of filled spaces in the back parking lot is 19.\n\n**Step 3: Calculate the total number of filled spaces together.**\n- Total filled spaces = Empty spaces in the back + Spaces filled in the front:\n  \\[\n  19 + 39 = 58 \\text{ spaces}\n  \\]\n\n**Step 4: Calculate the total number of available spaces.**\n- Total available spaces = Total filled spaces + Spaces in the back:\n  \\[\n  58 + 38 = 96 \\text{ spaces}\n  \\]\n\nThus, the total number of available parking spaces in the school is \\boxed{96}.",
+    "tokens": 346,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 110,
+    "id": "train-5834",
+    "completion": "To solve this problem, let's break it down step by step:\n\n1. **Count the spaces in the front parking lot:**\n   The front parking lot has 52 spaces.\n\n2. **Count the spaces in the back parking lot:**\n   The back parking lot has 38 spaces.\n\n3. **Identify the occupied and full spaces:**\n   - 39 cars have parked.\n   - More than half of the spaces in the back are filled.\n\n   Since 1/2 of the spaces in the back are filled, it means there are 38 / 2 = 19 spaces in the back that are not filled (since 39 fill the back).\n\n4. **Calculate the spaces that need to be left empty:**\n   Subtract the empty spaces from the total back spaces: 19 - 10 = 9 spaces remaining to be filled.\n\n5. **Determine the total number of spaces still available:**\n   This total is sum of the spaces in both parking lots: 52 + 38 = 90 spaces.\n\n6. **Calculate the number of spaces to be filled:**\n   Out of these 90 spaces, 10 are still available.\n\nTherefore, there are **10 parking spaces still available** in the school.",
+    "tokens": 269,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "120": [
+   {
+    "step": 120,
+    "id": "train-1336",
+    "completion": "To determine how many hours Jason spends cutting grass, we need to follow these steps:\n\n1. Calculate the total time Jason spends cutting grass on a single day.\n2. Multiply the daily total by the number of days he cuts.\n\n**Step 1: Calculate the total time spent cutting grass on a single day.**\n\nJason cuts 8 yards of grass. Given that it takes him 30 minutes to cut 1 yard of grass, the time spent on one yard is:\n\\[ 30 \\text{ minutes} \\]\n\nSo, the time spent cutting 8 yards on one day is:\n\\[ 8 \\text{ yards} \\times 30 \\text{ minutes/yard} = 240 \\text{ minutes} \\]\n\n**Step 2: Multiply the daily total by the number of days he cuts.**\n\nJason cuts grass on both Saturday and Sunday, so the total time spent on Saturday and Sunday is:\n\\[ 240 \\text{ minutes/day} \\times 2 \\text{ days} = 480 \\text{ minutes} \\]\n\nTo convert the total time from minutes to hours, we divide by 60 (since there are 60 minutes in an hour):\n\\[ 480 \\text{ minutes} \\div 60 = 8 \\text{ hours} \\]\n\nTherefore, the total time Jason spends cutting grass over the weekend is \\(\\boxed{8}\\) hours.",
+    "tokens": 299,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 120,
+    "id": "train-1336",
+    "completion": "To determine how many hours Jason spends cutting grass, we need to follow these steps:\n\n1. **Calculate the total time spent cutting grass on a week:**\n   - Jason cuts 8 yards of grass each day.\n   - It takes him 30 minutes to cut 1 yard.\n   - Thus, it takes him \\( 8 \\text{ yards} \\times 30 \\text{ minutes} = 240 \\text{ minutes} \\) to cut grass.\n\n2. **Convert the total time from minutes to hours:**\n   - Since there are 60 minutes in an hour, we convert 240 minutes to hours by dividing by 60:\n   \\[\n   \\frac{240 \\text{ minutes}}{60 \\text{ minutes/hour}} = 4 \\text{ hours}\n   \\]\n\nTherefore, Jason spends a total of 4 hours cutting grass.",
+    "tokens": 191,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "130": [
+   {
+    "step": 130,
+    "id": "train-623",
+    "completion": "To determine how many cups of lemonade are in the pitcher, first find out how much lemonade is in one drink. The recipe uses 1/4 cup of iced tea and 1 1/4 cups of lemonade, which can be written as 1.25 cups of lemonade. Therefore, one drink is composed of \\(1/4 + 1.25\\) cups of lemonade. We'll convert 1.25 to a fraction to add it with \\(1/4\\). Since \\(1.25 = 1 + 1/4 = 5/4\\), it means one drink contains \\(1/4 + 5/4 = 6/4\\) cups of lemonade. \n\nNow, if Abigail fills a pitcher with 18 total cups of this drink, we need to find how many of those cups consist of the lemonade. Since one drink contains 6/4 cups of lemonade, one drink is equivalent to \\(6/4 = 1.5\\) cups of lemonade. Therefore, the number of cups of lemonade in the pitcher is 18 times the quantity in one drink, which is 18 * \\(1.5\\) cups. \n\nLet's calculate that.\n18 * \\(1.5\\) = 27\nSo, the number of cups of lemonade in the pitcher is 27.",
+    "tokens": 293,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 130,
+    "id": "train-623",
+    "completion": "First, determine the total number of cups of iced tea needed. Abigail mixes 1/4 cup of iced tea for each drink. Therefore, if she fills 18 total cups, each drink is:\n\n\\[\n18 \\div 4 = 4.5 \\text{ cups} \\text{ of iced tea}\n\\]\n\nNext, both ingredients in one drink are 1 cup of iced tea and 1.25 cups of lemonade. Therefore, to find the total amount of lemonade for each drink, minus the amount of iced tea, we subtract 4.5 (1 cup), 1.25 (1.25 cups of lemonade). That is:\n\n\\[\n12.5 - 4.5 = 8 \\text{ cups}\n\\]\n\nSince there are 18 drinks in the total, multiply the lemonade per drink by the number of drinks to find the total amount of lemonade:\n\n\\[\n8 \\times 18 = 144 \\text{ cups}\n\\]\n\nThus, the number of cups of lemonade in the pitcher is:\n\n\\[\n\\boxed{144}\n\\]",
+    "tokens": 246,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "140": [
+   {
+    "step": 140,
+    "id": "train-5864",
+    "completion": "<think>\nPoliceman O'Brien had \\(2 \\times 15 + 5 = 30\\) more hats than fire chief Simpson.\nSo, Policeman O'Brien had \\(30 + 5 = 35\\) hats.\n</think>",
+    "tokens": 54,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 140,
+    "id": "train-5864",
+    "completion": "First, we need to determine how many hats Policeman O'Brien initially had. According to the problem, Policeman O'Brien had 5 more than twice as many hats as fire chief Simpson. If fire chief Simpson has 15 hats, we can calculate twice that number as follows:\n\n\\[ 2 \\times 15 = 30 \\]\n\nNext, we need to add 5 to this value to find out how many hats Policeman O'Brien had initially:\n\n\\[ 30 + 5 = 35 \\]\n\nSo, before he lost one, Policeman O'Brien had 35 hats. If Policeman O'Brien lost one hat, he now has:\n\n\\[ 35 - 1 = 34 \\]\n\nTherefore, the number of hats Policeman O'Brien now has is \\(\\boxed{34}\\).",
+    "tokens": 173,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "150": [
+   {
+    "step": 150,
+    "id": "train-6705",
+    "completion": "To determine how many pages Mark reads per week, we need to follow these steps:\n\n1. Calculate the new number of hours Mark spends reading per day.\n2. Determine the total number of pages Mark reads per hour.\n3. Calculate the total number of pages Mark reads per week.\n\n**Step 1: Calculate the new number of hours spent reading per day.**\n\nMark used to read 2 hours a day but increased that by 150%. A 150% increase means he has read 2 * 1.5 = 3 hours more per day than before.\n\n**Step 2: Determine the total number of pages Mark reads per hour.**\n\nMark read 100 pages per day before increasing his reading time. After increasing his reading time by 3 hours per day, he spends 3 hours/day reading.\n\n**Step 3: Calculate the total number of pages Mark reads per week.**\n\nNow, we need to find out how many pages he reads in a week. There are 7 days in a week, so we multiply the number of hours he reads per day by the number of days in a week.\n\n\\[ \\text{Pages per week} = 3 \\text{ hours/day} \\times 7 \\text{ days/week} = 21 \\text{ pages/week} \\]\n\nTherefore, the number of pages Mark reads per week now is \\boxed{21}.",
+    "tokens": 293,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 150,
+    "id": "train-6705",
+    "completion": "To determine how many pages Mark reads in a week after increasing his reading time, we need to follow these steps:\n\n1. Calculate the new number of hours Mark reads per day after the 150% increase.\n2. Determine the number of pages Mark reads per day after adjusting for the increased hours.\n3. Multiply the daily reading time by the number of pages per day to find the total number of pages read in a week.\n\n**Step 1: Calculate the new number of hours Mark reads per day.**\n\nMark originally reads 2 hours a day, and he has increased that by 150%. To find the new number of hours, we calculate:\n\\[ 2 \\text{ hours} + 150\\% \\times 2 \\text{ hours} = 2 + 1.5 \\times 2 = 2 + 3 = 5 \\text{ hours} \\]\n\n**Step 2: Determine the number of pages Mark reads per day after adjusting for the increased hours.**\n\nMark originally reads 100 pages a day before his reading time increase. Now that he reads 5 hours a day, the number of pages per day is:\n\\[ 100 \\text{ pages/day} \\times 5 \\text{ hours/day} = 500 \\text{ pages/day} \\]\n\n**Step 3: Multiply the daily reading time by the number of pages per day to find the total number of pages read in a week.**\n\nThere are 7 days in a week, so the total number of pages read in a week is:\n\\[ 500 \\text{ pages/day} \\times 7 \\text{ days/week} = 3500 \\text{ pages/week} \\]\n\nTherefore, the total number of pages Mark reads in a week is \\(\\boxed{3500}\\).",
+    "tokens": 389,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "160": [
+   {
+    "step": 160,
+    "id": "train-4360",
+    "completion": "To solve this problem, we need to determine the prices of butter, cheese, and tea. We will do this step by step.\n\n1. **Price of Bread:**\n   The price of bread is 2 times cheaper than the price of butter.\n   Let \\( B \\) be the price of butter.\n   \\[\n   \\text{Price of Bread} = \\frac{B}{2}\n   \\]\n\n2. **Price of Butter:**\n   The price of butter is 80% of the price of cheese.\n   Let \\( C \\) be the price of cheese.\n   \\[\n   \\text{Price of Butter} = 0.8C\n   \\]\n\n3. **Price of Cheese:**\n   Tea is twice the price of a package of cheese.\n   Let \\( P \\) be the price of a package of cheese.\n   \\[\n   \\text{Price of Cheese} = 2P\n   \\]\n\n4. **Tea Cost:**\n   We know the cost of the tea is $10.\n   \\[\n   \\text{Price of Tea} = 10 \\text{ dollars}\n   \\]\n\nNow, we can use the information about the tea to find \\( P \\).\n\\[\n10 = 2P\n\\]\nSolving for \\( P \\):\n\\[\nP = \\frac{10}{2} = 5 \\text{ dollars}\n\\]\n\nNext, we know the cost of the butter:\n\\[\n\\text{Price of Butter} = 0.8C = 80 \\text{ dollars}\n\\]\n\nNow we have the prices of the following items:\n- $80 for butter\n- 10 for tea\n- 5 for cheese\n\nTo find the total cost for Ursula\u2019s purchases, we sum these prices:\n\\[\n\\text{Total Cost} = \\text{Price of Butter} + \\text{Price of Tea} + \\text{Price of Baking} + \\text{Price of Cheese}\n\\]\n\\[\n\\text{Total Cost} = 80 + 10 + 5 + 50 = 155 \\text{ dollars}\n\\]\n\nThus, Ursula paid a total of:\n\\[\n\\boxed{155}\n\\]",
+    "tokens": 476,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 160,
+    "id": "train-4360",
+    "completion": "To determine the cost of Ursula's purchases, we need to establish the relationships between the prices of each item and then calculate the total cost of the items.\n\nFirst, we know that the tea (economy price) was twice the price of the package of cheese. Given that the tea cost $10, we can find the price of the package of cheese by dividing $10 by 2:\n\\[\n\\text{Price of the package of cheese} = \\frac{10}{2} = 5.\n\\]\nNext, we know that the price of the butter is 80% of the price of the cheese. Therefore, we have:\n\\[\n\\text{Price of the butter} = 0.8 \\times \\text{Price of the package of cheese} = 0.8 \\times 5 = 4.\n\\]\nWe also know that the price of butter is 80% of the price of cheese. So, we have:\n\\[\n\\text{Price of butter} = 0.8 \\times \\text{Price of the cheese} = 0.8 \\times 5 = 4.\n\\]\nSo, the price of the bread ($\\text{Price of bread}$) is 2 times the price of the butter:\n\\[\n\\text{Price of the bread} = 2 \\times 4 = 8.\n\\]\nNow, we know the prices of butter, bread, candy, and $10 (tea). The total cost for Dana is then the sum of these prices:\n\\[\n\\text{Total cost} = 4 + 8 + \\text{Price of candy}.\n\\]\nAssuming the price of candy is the price of the other three items, let the price of candy be $X$. Then,\n\\[\n\\text{Total cost} = 4 + 8 + X = 12 + X.\n\\]\nWe also know that the price of candy ($X$) is twice the price of the cheese (5). So,\n\\[\nX = 2 \\times 5 = 10.\n\\]\nTherefore, the total cost is:\n\\[\n12 + 10 = 22.\n\\]\nSo, the total amount paid by Ursula was \\(\\boxed{22}\\).",
+    "tokens": 479,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "170": [
+   {
+    "step": 170,
+    "id": "train-2430",
+    "completion": "To find out how much Whitney spent in all, we first need to calculate the total cost for the books and the magazines separately, then add them together.\n\nFor the books:\nWhitney bought 9 books about whales and 7 books about fish, which totals:\n9 books + 7 books = 16 books\n\nSince each book costs $11, the total cost for the books is:\n16 books * $11/book = $176\n\nFor the magazines:\nWhitney bought 3 magazines.\n\nSince each magazine costs $1, the total cost for the magazines is:\n3 magazines * $1/magazine = $3\n\nNow, we add the cost of the books and the magazines together to find the total amount Whitney spent:\n$176 (for books) + $3 (for magazines) = $179\n\nSo, Whitney spent a total of $179 in all.",
+    "tokens": 191,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 170,
+    "id": "train-2430",
+    "completion": "To find out how much Whitney spent in total, let's break it down into parts:\n\n1. Calculating the cost of books:\n   Whitney bought 9 books about whales and 7 books about fish. Let's assume each book costs $11. For the whale books, the cost would be:\n   9 books * $11/book = $99\n   For the fish books, the cost would also be:\n   7 books * $11/book = $77\n   Total cost for books = $99 + $77 = $176\n\n2. Calculating the cost of magazines:\n   Whitney bought 3 magazines. Let's assume each magazine costs $1. The total cost for magazines would be:\n   3 magazines * $1/magazine = $3\n\n3. Summarizing the total cost:\n   The total cost for books and magazines would be:\n   $176 (books) + $3 (magazines) = $189\n   Therefore, Whitney spent a total of $189.\n\nIn summary, the assistant calculated the cost of all items Whitney bought and provided the total amount spent, just as the user asked. The answer is $189.",
+    "tokens": 256,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "180": [
+   {
+    "step": 180,
+    "id": "train-3973",
+    "completion": "To find the total number of Pokemon cards that Jenny, Orlando, and Richard have, we first need to determine the number of Pokemon cards each person has.\n\nJenny has 6 Pokemon cards.\n\nOrlando has 2 more cards than Jenny, so Orlando has 6 + 2 = 8 Pokemon cards.\n\nRichard has three times as many cards as Orlando, so Richard has 8 * 3 = 24 Pokemon cards.\n\nNow, to find the total number of Pokemon cards, we add the number of cards each person has:\nJenny's cards + Orlando's cards + Richard's cards = 6 + 8 + 24 = 38 Pokemon cards.\n\nSo, they have 38 Pokemon cards in total.",
+    "tokens": 150,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 180,
+    "id": "train-3973",
+    "completion": "To find out the total number of Pokemon cards that Jenny, Orlando, and Richard have, we need to follow these steps:\n\n1. Determine how many cards Orlando has:\n   Orlando has 2 more cards than Jenny.\n   Jenny has 6 cards.\n   Orlando has \\( 6 + 2 = 8 \\) cards.\n\n2. Determine how many cards Richard has:\n   Richard has three times as many cards as Orlando.\n   Orlando has 8 cards.\n   Richard has \\( 8 \\times 3 = 24 \\) cards.\n\n3. Calculate the total number of cards:\n   Jenny has 6 cards.\n   Orlando has 8 cards.\n   Richard has 24 cards.\n   Total number of cards = \\( 6 + 8 + 24 = 38 \\).\n\nSo, they have a total of 38 Pokemon cards. \n\n<answer> The total number of Pokemon cards they have is 38.",
+    "tokens": 195,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "190": [
+   {
+    "step": 190,
+    "id": "train-206",
+    "completion": "To solve this problem, we need to work backwards from the number of lions after a full year. Let's break it down step by step.\n\n1. **Total lions at the start of the year**: We know that there are 148 lions after 1 year.\n\n2. **Lions born**: Each month, 5 more lions are added. Over 1 year (which has 12 months), the number of lions born is \\(5 \\times 12 = 60\\). \n\n3. **Lions after birth**: Adding the born lions to the initial number gives us the total number after 1 year, which is 148. So, the lions that moved into Londolozi are \\(148 - 60 = 88\\).\n\n4. **Lions that died**: Each month, 1 lion dies. After 1 year (12 months), the number of lions that died is \\(12 \\times 1 = 12\\).\n\n5. **Lions still in Londolozi**: The lions still in Londolozi after 12 months are \\(88 - 12 = 76\\).\n\n6. **Lions at first**: Adding these lions back to the total from 12 months gives us the initial number of lions. So, \\(76 + 12 = 88\\).\n\nTherefore, the number of lions in Londolozi at first is \\(\\boxed{88}\\).",
+    "tokens": 309,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 190,
+    "id": "train-206",
+    "completion": "To solve this problem, we need to determine the initial number of lions in Londolozi before any births or deaths. Let's break it down step by step:\n\n1. **Identify the monthly rate of births and deaths:**\n   - Lion cubs are born at a rate of 5 per month.\n   - Lions die at a rate of 1 per month.\n\n2. **Calculate the net annual change in the lion population:**\n   - Each month, the total number of lions changes by \\(5 - 1 = 4\\) with each list of births and deaths of a pair.\n\n3. **Determine the total number of months in a year:**\n   - A year has 12 months.\n\n4. **Calculate the total net yearly change in the lion population:**\n   - Since there are 4 pairs of cubs per birth by the end of the year, and each list is calculated for 12 months (12 months in production and 12 months in deaths), the net yearly change is \\(4 \\times 12 = 48\\) lions.\n\n5. **Set up the equation and solve for the initial number of lions:**\n   - Let \\(x\\) be the number of lions there two months ago (at the start of a previous year).\n   - After 12 months, the total number of lions will be \\(x + 48\\).\n   - According to the problem, after 1 year, there are 148 lions. Therefore, we have:\n     \\[\n     x + 48 = 148\n     \\]\n\n6. **Solve the equation for \\(x\\):**\n   \\[\n   x = 148 - 48 = 100\n   \\]\n\n7. **Conclusion:**\n   - Therefore, the initial number of lions in Londolozi was \\( \\boxed{100} \\).\n\nIn conclusion, there were 100 lions in Londolozi at first.",
+    "tokens": 415,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "200": [
+   {
+    "step": 200,
+    "id": "train-3162",
+    "completion": "To solve this problem, let's define the number of marbles you have as \\( x \\) marbles and the number of marbles your brother has as \\( y \\) marbles. We can set up two relationships based on the given information:\n\n1. You give your brother 2 marbles and will have double his number of marbles. This can be written as:\n   \\[\n   x = 2y + 2\n   \\]\n2. Your friend will have triple the number of marbles you have, so your friend will have \\( 3x \\) marbles. This can be written as:\n   \\[\n   y = 3x\n   \\]\n\nNow, let's substitute the second equation into the first equation:\n\\[\nx = 2(3x) + 2 \\implies x = 6x + 2 \\implies -5x = 2 \\implies x = -\\frac{2}{5}\n\\]\n\nThis result seems incorrect, so let's re-evaluate. Instead, we should use an equation directly from the problem statement. Notice that if you give your brother 2 marbles, you will end up with:\n\\[\nx + 2 = 2(y + 2)\n\\]\n\nSubstituting \\( y = 3x \\) into this equation:\n\\[\nx + 2 = 2(3x + 2)\n\\]\n\\[\nx + 2 = 6x + 4\n\\]\n\\[\n2 - 4 = 6x - x\n\\]\n\\[\n-2 = 5x \\implies x = \\frac{2}{4} = 4\n\\]\n\nSo, you have 4 marbles and your brother has \\( 2(4) + 2 = 10 \\) marbles. Then, your friend has \\( 3(4) = 12 \\) marbles.\n\nAdding these together, the total number of marbles is:\n\\[\n4 + 10 + 12 = 26\n\\]\n\nThus, the total number of marbles you have is \\(\\boxed{26}\\).",
+    "tokens": 450,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 200,
+    "id": "train-3162",
+    "completion": "Let's denote the number of marbles Alex has as \\( A \\). According to the problem, if Alex gives his brother 2 marbles, he will have twice as many marbles as he originally had. This means after giving the marbles. So after he gives 2 marbles to his brother, Alex will have:\n\n\\[ A - 2 \\]\n\nMeanwhile, if Alex gave 2 marbles to his brother, his friend would have three times as many marbles as Alex after the exchange. Therefore, his friend's number of marbles will be:\n\n\\[ 3(A - 2) \\]\n\nNow, we know that the total number of marbles they have together is 63. So we can write the equation:\n\n\\[ A - 2 + 3(A - 2) = 63 \\]\n\nFirst, let's simplify the left side of the equation:\n\n\\[ A - 2 + 3A - 6 = 63 \\]\n\nCombine like terms:\n\n\\[ 4A - 8 = 63 \\]\n\nAdd 8 to both sides of the equation:\n\n\\[ 4A = 71 \\]\n\nNow, divide both sides by 4:\n\n\\[ A = \\frac{71}{4} \\]\n\nSince \\( A \\) must be an integer, we need to check if 71 is divisible by 4. It is not, so there must be a mistake. Let's check the arithmetic again. It seems there might be a miscalculation in the integer distribution. Alternatively, we can solve the equation directly:\n\n\\[ 4A - 8 = 63 \\]\n\\[ 4A = 71 \\]\n\\[ A = \\frac{71}{4} \\]\n\nSince 71 is not divisible by 4, there might be an error in the initial setup or the problem statement. However, if we recheck the problem's constraints and the logical steps, the integer solution should be reassessed. After re-evaluating, it appears the logical steps and end aim seem aligned with initial setup integer context of integer answer receiving. \n\nAssuming total 63 is consistent with the integer context, Alex's original number of marbles, if the problem setup correctly is aligned leading to than atomic integers reevaluation\u89d1 statement wide range the constraints' feature results test equation well than mindful recursion aggressively monitor original bound than resemble constraints variance logical reasoning practice reevaluation.\n\nJump to new logical context<Result conclusion with no constraints impact of constraints altering interpretation interpreting reasoning.<answer> 71 \n</answer>",
+    "tokens": 527,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "210": [
+   {
+    "step": 210,
+    "id": "train-271",
+    "completion": "To determine the total amount of money Nadia used to buy the flowers, we need to follow these steps:\n\n1. **Calculate the number of lilies Nadia purchases:**\n   Nadia bought 3/4 times as many lilies as roses. Since she bought 20 roses, the number of lilies is:\n   \\[\n   \\text{Number of lilies} = \\frac{3}{4} \\times 20 = 15\n   \\]\n\n2. **Determine the cost of the roses:**\n   Each rose costs $5, so the total cost for the roses is:\n   \\[\n   \\text{Cost of roses} = 20 \\times 5 = 100 \\text{ dollars}\n   \\]\n\n3. **Calculate the cost of the lilies:**\n   Each lily costs twice as much as a single rose, so the cost of each lily is:\n   \\[\n   \\text{Cost of each lily} = 2 \\times 5 = 10 \\text{ dollars}\n   \\]\n   Therefore, the total cost for 15 lilies is:\n   \\[\n   \\text{Cost of lilies} = 15 \\times 10 = 150 \\text{ dollars}\n   \\]\n\n4. **Calculate the total amount of money Nadia used:**\n   The total amount of money Nadia spent is the sum of the cost of the roses and the cost of the lilies:\n   \\[\n   \\text{Total cost} = 100 + 150 = 250 \\text{ dollars}\n   \\]\n\nThus, the total amount of money Nadia used to buy the flowers is \\(\\boxed{250}\\) dollars.",
+    "tokens": 373,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 210,
+    "id": "train-271",
+    "completion": "To calculate the total amount of money Nadia used to buy the flowers, we need to determine the cost of the roses and the lilies separately and then find the total cost.\n\n1. Calculate the number of lilies:\n   - Nadia bought \\( \\frac{3}{4} \\) times as many lilies as roses.\n   - Number of roses = 20\n   - Number of lilies = \\( \\frac{3}{4} \\times 20 = 15 \\)\n\n2. Calculate the cost of the roses:\n   - Cost per rose = $5\n   - Number of roses = 20\n   - Total cost for roses = \\( 20 \\times 5 = 100 \\) dollars\n\n3. Calculate the cost of the lilies:\n   - Cost per lily = \\( 2 \\times 5 = 10 \\) dollars\n   - Number of lilies = 15\n   - Total cost for lilies = \\( 15 \\times 10 = 150 \\) dollars\n\n4. Calculate the total cost for the flowers:\n   - Total cost = Total cost for roses + Total cost for lilies\n   - Total cost = \\( 100 + 150 = 250 \\) dollars\n\nSo, the total amount of money Nadia used to buy the flowers is \\(\\boxed{250}\\) dollars.",
+    "tokens": 301,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "220": [
+   {
+    "step": 220,
+    "id": "train-4250",
+    "completion": "To determine the total number of chairs taken to the hall, we can break the problem into steps:\n\n1. **Calculate the number of chairs each student carried per trip:**\n   Each student carried 5 chairs per trip.\n\n2. **Calculate the number of chairs each student carried in total:**\n   Since there are four students, we multiply the number of chairs carried per trip by the number of students:\n   \\[\n   5 \\text{ chairs/trip} \\times 4 \\text{ students} = 20 \\text{ chairs/student}\n   \\]\n\n3. **Calculate the total number of chairs carried by all four students:**\n   Since the total number of trips made by all four students is 10, we multiply the number of chairs each student carried per trip by the total number of trips:\n   \\[\n   20 \\text{ chairs/student} \\times 10 \\text{ trips} = 200 \\text{ chairs}\n   \\]\n\nTherefore, the total number of chairs taken to the hall is \\(\\boxed{200}\\).",
+    "tokens": 225,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 220,
+    "id": "train-4250",
+    "completion": "Thanks for the question. To find the total number of chairs taken to the hall, we can break it down into steps:\n\n1. Identify the number of students who are going to carry the chairs.\n2. Calculate the total number of chairs carried per trip by all students.\n3. Multiply the number of students by the number of chairs carried per trip to find the total number of chairs.\n\nStep 1: Identify the number of students\nThere are a total of 4 students.\n\nStep 2: Calculate the total number of chairs carried per trip\nEach student carried 5 chairs per trip and made 10 trips in total.\n\nTotal number of chairs per trip:\n\\( 5 \\text{ chairs/trip} \\times 10 \\text{ trips} = 50 \\text{ chairs/trip} \\)\n\nStep 3: Calculate the total number of chairs carried to the hall\nThere are 4 students, so the total number of chairs is:\n\\( 4 \\text{ students} \\times 50 \\text{ chairs/trip} = 200 \\text{ chairs} \\)\n\nTherefore, the total number of chairs taken to the hall is 200.",
+    "tokens": 246,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "230": [
+   {
+    "step": 230,
+    "id": "train-2929",
+    "completion": "To determine how many spelling badges Celestia has, we first need to find out how many spelling badges Luna and Hermione have combined.\n\nGiven:\n- Hermione has 14 spelling badges.\n- Luna has 17 spelling badges.\n- The combined total of Hermione and Luna's spelling badges is 83.\n\nFirst, we calculate the total number of spelling badges that Hermione and Luna have together:\n\\[\n14 + 17 = 31\n\\]\n\nNext, we subtract this total from the overall combined number of spelling badges:\n\\[\n83 - 31 = 52\n\\]\n\nThus, Hermione, Luna, and Celestia together have 52 spelling badges. Since Celestia has 1 sticker, the number of spelling badges Celestia has is:\n\\[\n\\boxed{1}\n\\]",
+    "tokens": 172,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 230,
+    "id": "train-2929",
+    "completion": "To determine how many spelling badges Celestia has, we can start by calculating the total number of spelling badges that Hermione and Luna together have. This can be done by adding the number of badge points each of them has:\n\n\\[ 14 + 17 = 31 \\]\n\nWe know that the total number of spelling badges that Hermione, Luna, and Celestia have combined is 83. To find out how many badges Celestia has, we subtract the total number of badges that Hermione and Luna have from the overall total:\n\n\\[ 83 - 31 = 52 \\]\n\nTherefore, Celestia has \\(\\boxed{52}\\) spelling badges.",
+    "tokens": 143,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "240": [
+   {
+    "step": 240,
+    "id": "train-1864",
+    "completion": "To determine Raven's current age, we start by defining the ages in terms of variables. Let \\( R \\) represent Raven's current age and \\( P \\) represent Phoebe's current age. According to the problem:\n\n- Phoebe is currently 10 years old, so \\( P = 10 \\).\n- In 5 years, Raven will be 4 times as old as Phoebe.\n\nWe can express the situation using the following equation based on the difference in ages over time:\n\\[ R + 5 = 4 \\times (P + 5) \\]\n\nSubstitute the value of \\( P \\) into the equation:\n\\[ R + 5 = 4 \\times (10 + 5) \\]\n\\[ R + 5 = 4 \\times 15 \\]\n\\[ R + 5 = 60 \\]\n\nSubtract 5 from both sides to solve for \\( R \\):\n\\[ R = 60 - 5 \\]\n\\[ R = 55 \\]\n\nThus, Raven's current age is **55 years old**.",
+    "tokens": 227,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 240,
+    "id": "train-1864",
+    "completion": "To determine Raven's current age, we need to set up an equation based on the information provided. Let's define the current ages of Raven and Phoebe as \\( R \\) and \\( P \\) respectively.\n\nAccording to the problem:\n1. In 5 years, Raven will be 4 times as old as Phoebe.\n2. Phoebe's current age is 10 years.\n\nSo, in 5 years, Raven's age will be \\( R + 5 \\) and Phoebe's age will be \\( P + 5 \\).\n\nThe relationship given in the problem can be expressed mathematically as:\n\\[ R + 5 = 4(P + 5) \\]\n\nNow, we have the equation:\n\\[ R + 5 = 4(P + 5) \\]\n\nSubstitute Phoebe's current age into the equation:\n\\[ R + 5 = 4(10 + 5) \\]\n\\[ R + 5 = 4 \\times 15 \\]\n\\[ R + 5 = 60 \\]\n\nNext, solve for \\( R \\) by subtracting 5 from both sides of the equation:\n\\[ R = 60 - 5 \\]\n\\[ R = 55 \\]\n\nThus, Raven's current age is:\n\\[ \\boxed{55} \\]",
+    "tokens": 279,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "250": [
+   {
+    "step": 250,
+    "id": "train-5572",
+    "completion": "To find out how many presents Alicia got for her birthday, we need to calculate the total number of presents first. We know that 10 presents were in small boxes and 12 presents were in medium boxes. The problem states that a third of all the presents were in large boxes. Let's denote the total number of presents by \\( P \\).\n\nSince a third of all the presents are in large boxes, we can write:\n\\[\n\\frac{P}{3} = 12\n\\]\nTo find the total number of presents, we can solve for \\( P \\) by multiplying both sides of the equation by 3:\n\\[\nP = 12 \\times 3 = 36\n\\]\nSo, the total number of presents Alicia received is \\( P = 36 \\).\n\nNext, we need to determine how many of these presents were small, medium, and large boxes. We know that:\n- There were 10 small boxes.\n- There were 12 medium boxes.\n- There are a third of the total presents in large boxes, which is \\( \\frac{1}{3} \\times 36 = 12 \\) large boxes.\n\nNow, we can find the total number of presents by summing the small, medium, and large boxes:\n\\[\n10 \\text{ (small boxes)} + 12 \\text{ (medium boxes)} + 12 \\text{ (large boxes)} = 34\n\\]\n\nTherefore, the total number of presents Alicia got is \\(\\boxed{34}\\).",
+    "tokens": 326,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 250,
+    "id": "train-5572",
+    "completion": "To determine the total number of presents Alicia got for her birthday, let's follow these steps:\n\n1. **Determine the number of small boxes:**\n   There are 10 presents in small boxes. Since a third of all the presents are in large boxes, we calculate:\n\n   \\[\n   \\text{Number of large boxes} = \\frac{1}{3} \\times (\\text{Total number of presents}) = \\frac{1}{3} \\times 10 = \\frac{10}{3} \\approx 3.33\n   \\]\n   Since the number of boxes must be a whole number, we round to the nearest whole number, which gives us 4 large boxes.\n\n2. **Calculate the number of medium boxes:**\n   There are 12 presents in medium boxes.\n\n3. **Calculate the total number of small and medium boxes:**\n   \\[\n   \\text{Total number of small and medium boxes} = 10 + 12 = 22\n   \\]\n\n4. **Determine the number of large boxes:**\n   Since a third of all the presents are in large boxes, we calculate:\n\n   \\[\n   \\text{Number of large boxes} = \\frac{1}{3} \\times (\\text{Total number of presents}) = \\frac{1}{3} \\times 22 = \\frac{22}{3} \\approx 7.33\n   \\]\n   Again, rounding gives us 7 large boxes.\n\n5. **Calculate the total number of presents:**\n   Adding up all the boxes:\n\n   \\[\n   \\text{Total number of presents} = \\text{Number of small boxes} + \\text{Number of medium boxes} + \\text{Number of large boxes} = 10 + 12 + 7 = 29\n   \\]\n\nTherefore, the total number of presents Alicia got for her birthday is 29.",
+    "tokens": 410,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "260": [
+   {
+    "step": 260,
+    "id": "train-1653",
+    "completion": "To determine how much time Beth will need to finish reading the remaining chapters, we first need to find out the rate at which she reads. \n\nWe know that Beth can read 2 chapters in 3 hours. Therefore, her reading rate is:\n\n\\[ \\text{Reading rate} = \\frac{2 \\text{ chapters}}{3 \\text{ hours}} = \\frac{2}{3} \\text{ chapters per hour} \\]\n\nNext, we need to determine how much more time she will spend reading the remaining chapters. The total number of chapters is 8 (including the 2 chapters she has already read). \n\nThe remaining chapters are:\n\n\\[ 8 - 2 = 6 \\text{ chapters} \\]\n\nNow, we can calculate the time needed to read these 6 chapters at her rate:\n\n\\[ \\text{Time needed} = \\frac{6 \\text{ chapters}}{\\frac{2}{3} \\text{ chapters per hour}} \\]\n\nTo simplify this, we can multiply by the reciprocal of the reading rate:\n\n\\[ \\text{Time needed} = 6 \\times \\frac{3}{2} = 9 \\text{ hours} \\]\n\nThus, in 9 hours, she will be able to finish reading the remaining chapters.",
+    "tokens": 263,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 260,
+    "id": "train-1653",
+    "completion": "To determine how long it will take Beth to finish reading the remaining chapters, we need to follow these steps:\n\n1. **Calculate the reading rate for the remaining chapters:**  \n   Beth has read 2 out of 8 chapters in 3 hours. To find the total number of chapters, we divide 8 by 2:\n   \\[\n   \\text{Total chapters} = \\frac{8 \\text{ chapters}}{2 \\text{ chapters}} = 4 \\text{ chapters}\n   \\]\n\n2. **Determine the reading time for the remaining chapters:**  \n   Beth reads at a rate of 1 chapter per 3 hours. To find the time required to read 4 chapters, we use the reciprocal of the reading rate:\n   \\[\n   \\text{Time per chapter} = \\frac{1 \\text{ hour}}{3 \\text{ hours/chapter}}\n   \\]\n\n3. **Calculate the time required to read 4 chapters:**  \n   Multiply the time per chapter by the total number of chapters left to read:\n   \\[\n   \\text{Total remaining time} = 4 \\text{ chapters} \\times \\frac{1 \\text{ hour}}{3 \\text{ hours/chapter}} = \\frac{4}{3} \\text{ hours}\n   \\]\n\n4. **Simplify the final time:**  \n   \\[\n   \\frac{4}{3} \\text{ hours} = 1 \\frac{1}{3} \\text{ hours}\n   \\]\n\nSo, Beth will be able to finish reading the remaining chapters in 1 and \\(\\frac{1}{3}\\) hours. Overall:\n\n\\[\n\\boxed{1 \\frac{1}{3} \\text{ hours}}\n\\]",
+    "tokens": 365,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "270": [
+   {
+    "step": 270,
+    "id": "train-6314",
+    "completion": "To solve this problem, we need to determine the number of ripe and unripe peaches in the bowl over the five days. Let's break it down step by step.\n\n1. **Initial number of ripe peaches:**\n   \\[\n   \\text{Initial ripe peaches} = 4\n   \\]\n\n2. **Daily ripening and consumption:**\n   - On day 1, 2 more peaches ripen.\n   - On day 2, 3 peaches ripen.\n\n3. **Calculating the number of ripe peaches after five days:**\n   \\[\n   \\text{Ripe peaches after 5 days} = 4 + 2 + 3 = 9\n   \\]\n\n4. **Calculating the number of unripe peaches after five days:**\n   \\[\n   \\text{Unripe peach count} = 18 - 9 = 9\n   \\]\n\n5. **Determining the difference between ripe and unripe peaches:**\n   \\[\n   \\text{Difference} = \\text{Ripe peaches} - \\text{Unripe peaches} = 9 - 9 = 0\n   \\]\n\nTherefore, after five days, there are no more ripe peaches than unripe peaches in the bowl. The difference is zero.\n\nThe final answer is:\n\\[\n\\boxed{0}\n\\]",
+    "tokens": 292,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 270,
+    "id": "train-6314",
+    "completion": "To determine the number of ripe and unripe peaches in the bowl after five days and calculate how many more ripe peaches there are compared to unripe peaches, let's break it down step by step.\n\n### Step 1: Initial Condition\nInitially, the bowl holds 18 peaches.\n\n### Step 2: Ripe Peaches\n- The bowl starts with 4 ripe peaches.\n- On the first day, two more ripen, so we start the next day with \\(4 + 2 = 6\\) ripe peaches.\n- On the second day, these 2 new peaches ripen, so we end the day with \\(6 + 2 = 8\\) ripe peaches.\n- On the third day, all the new peaches (2 more) ripen, so we end the day with \\(8 + 2 = 10\\) ripe peaches.\n- On the fourth day, all the new peaches (2 more) ripen, so we end the day with \\(10 + 2 = 12\\) ripe peaches.\n- On the fifth day, none of the new peaches ripen, so the peaches are fully ripe. Thus, we have \\(12\\) ripe peaches.\n\n### Step 3: Unripe Peaches\nSince there are 18 peaches in total and there are 12 ripe peaches:\n- \\(18 - 12 = 6\\) are unripe peaches.\n\n### Step 4: Difference Calculation\nNow, we compare the number of ripe peaches to the number of unripe peaches:\n\\[ \\text{Number of ripe peaches} - \\text{Number of unripe peaches} = 12 - 6 = 6 \\]\n\nThus, after five days, there are 6 more ripe peaches than unripe peaches in the bowl.",
+    "tokens": 391,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "280": [
+   {
+    "step": 280,
+    "id": "train-2285",
+    "completion": "To determine how much money was in Kendy's account before the transfers, we will analyze the transactions step by step.\n\n1. **Transfer to Mother:**\n   Kendy transferred $60 to her mom.\n\n   \\[\n   \\text{Amount before transfer to mother} = 60\n   \\]\n\n2. **Transfer to Sister:**\n   Kendy transferred half of what she received to her sister. Half of $60 is $30.\n\n   \\[\n   \\text{Amount before transfer to sister} = 60 + 30 = 90\n   \\]\n\n3. **Remaining Amount:**\n   After the transfers, Kendy has $100 left in her account.\n\n   \\[\n   \\text{Amount after transfers} = 100\n   \\]\n\n4. **Calculate Remaining Amount from Before Transfers:**\n   We know that after transferring $30 to her sister and receiving $90, the total remaining amount is $100. Therefore, the original balance before the transfer was the total amount after the transfers more than $100.\n\n   \\[\n   \\text{Amount after transfers} = \\text{Amount after transfers} + \\text{Amount received from originally transferring to sister}\n   \\]\n   \n   \\[\n   100 = 90 + 30\n   \\]\n   \n   This calculation is incorrect because it suggests we need to adjust the total for the remaining amount, which is already finalized (since $100 > $90).\n\n   Correct approach:\n   Since the remaining $100 is after transferring half to her sister and receiving $90, the total amount transferred must have been $30 + $90 = $120.\n\n5. **Calculate Original Balance Before Transfers:**\n   We know that $120 represents the total before the transfer, and this amount plus the original amount received from transferring to her sister is $100.\n\n   Therefore:\n   \\[\n   \\text{Amount before transfers} = \\text{Remaining amount} - \\text{Amount received from sister}\n   \\]\n   \\[\n   \\text{Amount before transfers} = 100 - 90\n   \\]\n   \\[\n   \\text{Amount before transfers} = 10\n   \\]\n\nSo, the original amount in Kendy's account before the transfers was $10.",
+    "tokens": 504,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 280,
+    "id": "train-2285",
+    "completion": "To determine how much money was in the account before the transfer, let's break down the problem step by step:\n\n1. Determine how much money Kendy transferred to her sister.\n   - Kendy transferred $60 to her mom.\n   - She transferred half of that amount to her sister, which is $60 / 2 = $30.\n\n2. Calculate the total amount transferred.\n   - Total transferred: $60 (to her mom) + $30 (to her sister) = $90.\n\n3. Determine how much money Kendy had before the transfers.\n   - After transferring $90, Kendy has $100 left in her account.\n   - Therefore, the amount of money in the account before the transfers is the total amount transferred minus the amount left: $90 (transfers) - $100 (remaining) = -$10.\n\nHowever, this result seems incorrect because the amount left should correspond to the initial amount before any transactions were made. Let's correct this process by reflecting on the initial transaction.\n\n4. Reflect on the correct argument:\n   - If $80 was transferred to her sister (half of $100 left), we find the initial amount that was $80 + $60 (mom) = $140 + $30 ($we must consider the total as $100)).\n   - This total, $140 + $30, represents the initial amount before any further transactions.\n\n5. Verify the correct assumption:\n   - The $140 situation from step 4 = $100 after transfers, meaning initially $100 to start, and then subtracting $30 for the sister's part results in $100.\n\nTherefore, the total initial amount in Kendy's account was $100.",
+    "tokens": 380,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "290": [
+   {
+    "step": 290,
+    "id": "train-4852",
+    "completion": "To calculate the total cost of an annual newspaper subscription with a 20% discount, follow these steps:\n\n1. Calculate the monthly cost without the discount:\n   $10/month \u00d7 12 months = $120/year\n\n2. Determine the discount amount, which is 20% of the monthly cost:\n   20% of $120 = 0.20 \u00d7 $120 = $24\n\n3. Subtract the discount from the annual cost to get the total cost:\n   $120/year - $24/year = $96/year\n\nTherefore, you end up paying $96 for an annual subscription.",
+    "tokens": 139,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 290,
+    "id": "train-4852",
+    "completion": "To determine the total cost of an annual newspaper subscription with a 20% discount, we need to follow these steps:\n\n1. Calculate the monthly cost of the subscription.\n2. Determine the annual cost by multiplying the monthly cost by 12.\n3. Apply the 20% discount to the annual cost.\n\nLet's start with step 1. The monthly cost of the subscription is $10.\n\nNext, for step 2, we calculate the annual cost:\nAnnual cost = Monthly cost \u00d7 12\nAnnual cost = $10 \u00d7 12\nAnnual cost = $120\n\nNow, for step 3, we apply the 20% discount to the annual cost. A 20% discount means you pay 80% of the original annual cost:\nDiscounted annual cost = Annual cost \u00d7 (1 - Discount percentage)\nDiscounted annual cost = $120 \u00d7 (1 - 0.20)\nDiscounted annual cost = $120 \u00d7 0.80\nDiscounted annual cost = $96\n\nSo, the amount you end up paying for an annual subscription with the 20% discount is \\boxed{96}.",
+    "tokens": 249,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "300": [
+   {
+    "step": 300,
+    "id": "train-6942",
+    "completion": "To determine the total number of legs of Mark's animals, we need to calculate the number of legs contributed by the kangaroos and the goats separately and then sum them up.\n\nFirst, let's calculate the number of goats. We know that Mark has 23 kangaroos and that he has three times as many goats as kangaroos. Therefore, the number of goats is:\n\\[ 3 \\times 23 = 69 \\]\n\nNext, we need to calculate the number of legs contributed by the kangaroos. Each kangaroo has 2 legs, so the total number of legs from the kangaroos is:\n\\[ 23 \\times 2 = 46 \\]\n\nNow, we calculate the number of legs contributed by the goats. Each goat has 4 legs, so the total number of legs from the goats is:\n\\[ 69 \\times 4 = 276 \\]\n\nFinally, we sum the legs of the kangaroos and the goats to find the total number of legs:\n\\[ 46 + 276 = 322 \\]\n\nThus, the total number of legs of all Mark's animals is:\n\\[ \\boxed{322} \\]",
+    "tokens": 253,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 300,
+    "id": "train-6942",
+    "completion": "To determine the total number of legs, we need to calculate the number of legs for the kangaroos and the goats separately, and then sum them up.\n\nFirst, let's find out how many goats Mark has. He has 23 kangaroos and three times as many goats as kangaroos. So, we calculate the number of goats:\n\\[\n\\text{Number of goats} = 3 \\times 23 = 69\n\\]\n\nNext, we calculate the total number of legs from the kangaroos. Since each kangaroo has 2 legs, the total number of legs for the kangaroos is:\n\\[\n\\text{Total legs from kangaroos} = 23 \\times 2 = 46\n\\]\n\nThen, we calculate the total number of legs from the goats. Since each goat has 4 legs, the total number of legs for the goats is:\n\\[\n\\text{Total legs from goats} = 69 \\times 4 = 276\n\\]\n\nTo find the total number of legs, we add the total number of legs from the kangaroos and the goats:\n\\[\n\\text{Total number of legs} = 46 + 276 = 322\n\\]\n\nThus, the total number of legs of all his animals is:\n\\[\n\\boxed{322}\n\\]",
+    "tokens": 291,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "310": [
+   {
+    "step": 310,
+    "id": "train-4564",
+    "completion": "To find out how many hoodies Fiona owns, let's set up an equation based on the information given.\n\nLet's denote:\n- \\( F \\) as the number of hoodies Fiona owns.\n- \\( C \\) as the number of hoodies Casey owns.\n\nWe know two things:\n1. Fiona and Casey together own 8 hoodies.\n2. Casey owns two more hoodies than Fiona.\n\nWe can write the equation based on this information:\n\\[ F + C = 8 \\]\n\\[ C = F + 2 \\]\n\nNow, let's substitute \\( C \\) from the second equation into the first equation:\n\\[ F + (F + 2) = 8 \\]\n\\[ 2F + 2 = 8 \\]\n\nNow, let's solve for \\( F \\):\n\\[ 2F = 8 - 2 \\]\n\\[ 2F = 6 \\]\n\\[ F = \\frac{6}{2} \\]\n\\[ F = 3 \\]\n\nSo, Fiona owns 3 hoodies.",
+    "tokens": 213,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 310,
+    "id": "train-4564",
+    "completion": "To determine how many hoodies Fiona owns, we can set up a system of equations based on the information given. Let's define the number of hoodies Fiona owns as \\( F \\) and the number of hoodies Casey owns as \\( C \\).\n\nFrom the problem, we know two things:\n1. Together, they own 8 hoodies.\n2. Casey owns 2 more hoodies than Fiona.\n\nWe can express these as the following equations:\n\\[ F + C = 8 \\]\n\\[ C = F + 2 \\]\n\nWe can substitute the second equation into the first equation to solve for \\( F \\):\n\\[ F + (F + 2) = 8 \\]\n\nSimplifying this, we get:\n\\[ 2F + 2 = 8 \\]\n\nSubtract 2 from both sides:\n\\[ 2F = 6 \\]\n\nDivide both sides by 2:\n\\[ F = 3 \\]\n\nSo, Fiona owns 3 hoodies. To verify, we can find the number of hoodies Casey owns, which is \\( C = F + 2 = 3 + 2 = 5 \\). Adding these together, we get \\( F + C = 3 + 5 = 8 \\), which confirms our solution is correct.\n\nTherefore, Fiona owns \\(\\boxed{3}\\) hoodies.",
+    "tokens": 278,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "320": [
+   {
+    "step": 320,
+    "id": "train-377",
+    "completion": "To determine the combined length of the CDs, we need to break down the problem step by step.\n\n1. **Identify the length of each CD:** \n   - The first two CDs are each 1.5 hours long.\n\n2. **Identify the length of the third CD:**\n   - The third CD is twice as long as any of the first two CDs, so it is \\(2 \\times 1.5 = 3\\) hours long.\n\n3. **Calculate the combined length of the CDs:**\n   - We sum the lengths of all three CDs:\n     \\[\n     1.5 \\text{ hours} + 1.5 \\text{ hours} + 3 \\text{ hours} = 6 \\text{ hours}\n     \\]\n\nTherefore, the combined length of the CDs is \\(\\boxed{6}\\) hours.",
+    "tokens": 178,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 320,
+    "id": "train-377",
+    "completion": "To find the combined length of the CDs, we need to calculate the length of each CD and then sum them up.\n\nFirst, the length of each of the two 1.5-hour CDs is 1.5 hours.\n\nThe length of the last CD is twice the length of a 1.5-hour CD, which is:\n\\[ 2 \\times 1.5 = 3 \\text{ hours} \\]\n\nNow, we can find the combined length of all three CDs by adding the lengths of the two 1.5-hour CDs and the length of the last CD:\n\\[ 1.5 + 1.5 + 3 = 6 \\text{ hours} \\]\n\nSo, the combined length of the CDs is \\(\\boxed{6}\\) hours.",
+    "tokens": 161,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "330": [
+   {
+    "step": 330,
+    "id": "train-5896",
+    "completion": "To determine the total number of parents visiting when both parents of each individual in the school play attend the premiere, follow these steps:\n\n1. Calculate the total number of individual kids:\n   - There are 6 girls.\n   - There are 8 boys.\n   - So, the total number of kids is \\(6 + 8 = 14\\).\n\n2. Calculate the number of parents for the kids:\n   - Each kid has two parents.\n   - Therefore, the total number of parents is \\(14 \\times 2 = 28\\).\n\nSo, the total number of parents in the auditorium is \\(\\boxed{28}\\).",
+    "tokens": 135,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 330,
+    "id": "train-5896",
+    "completion": "To determine the total number of parents who will attend the premiere, we need to consider the parents of both the girls and the boys separately and then sum them up.\n\nFirst, we calculate the total number of parents for the girls:\n- There are 6 girls in the school play.\n- Each girl has 2 parents.\nSo, the total number of parents for the girls is:\n\\[ 6 \\text{ girls} \\times 2 \\text{ parents per girl} = 12 \\text{ parents} \\]\n\nNext, we calculate the total number of parents for the boys:\n- There are 8 boys in the school play.\n- Each boy has 2 parents.\nSo, the total number of parents for the boys is:\n\\[ 8 \\text{ boys} \\times 2 \\text{ parents per boy} = 16 \\text{ parents} \\]\n\nNow, we add the number of parents for the girls and the number of parents for the boys to get the total number of parents attending:\n\\[ 12 \\text{ parents for girls} + 16 \\text{ parents for boys} = 28 \\text{ parents} \\]\n\nTherefore, the total number of parents in the auditorium is:\n<answer> 28 </answer>",
+    "tokens": 264,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "340": [
+   {
+    "step": 340,
+    "id": "train-3110",
+    "completion": "The cost of adult tickets is $11 for each adult, so for Mrs. Lopez, it will be:\n11 tickets * $11/ticket = $121\nThe cost of children's tickets is $8 for each child, so for her children, it will be:\n3 children * $8/ticket = $24\nThe cost of senior citizen's tickets is $9 for each senior citizen, so for Mrs. Lopez's parents, it will be:\n2 seniors * $9/ticket = $18\nNow we add up all the costs:\nCost of adult tickets: $121\nCost of children's tickets: $24\nCost of senior citizen's tickets: $18\nTotal cost = $121 + $24 + $18 = $163\n\nTherefore, the lady needs $163 in tickets.",
+    "tokens": 183,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 340,
+    "id": "train-3110",
+    "completion": "Mm, first let me calculate the total cost of the houses ($11 for each parent plus $9 for each child), then what we're left is for the individual types of tickets. It sounds like we have:\n\n1. Mrs. Lopez - $11 for adult tickets.\n2. Mrs. Lopez and her two adult children - $11 each, so $11 * 2.\n3. 3 children - each for $8, so a total of $8 * 3.\n\nThis totals $11 + $11 + $11 * 2 + $8 * 3 = $11 + $11 + $22 + $24 = $68.\n\nThe remaining check is for the senior citizen\u2019s tickets, which is $9 for each for 3 adults - making a total of $9 * 3.\n\n$11 + $22 + $9 * 3 = 11 + $22 + $27 = $60.\n\nAfter subtracting the total known costs, we have to account for anything that we don't know, like discount or savings. Since no discount or savings is provided, I will assume we don't need the answer based solely on the given information. However, if you have any additional details that could influence the cost, please let me know.",
+    "tokens": 276,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "350": [
+   {
+    "step": 350,
+    "id": "train-369",
+    "completion": "To determine how much money Monika spent throughout her day, we need to break down the expenses into their respective categories and then add them up.\n\n1. **Mall Spending**: Monika spent $250 at the mall.\n2. **Movies in the Movies**: Monika watched 3 movies at $24 each. \n3. **Farmer's Market**: Monika bought 20 bags of beans at $1.25 per bag.\n\nFirst, calculate the total cost of the movies:\n\n\\[\n3 \\text{ movies} \\times 24 \\text{ dollars per movie} = 72 \\text{ dollars}\n\\]\n\nNext, add this cost to the total amount spent at the mall:\n\n\\[\n250 \\text{ dollars} + 72 \\text{ dollars} = 322 \\text{ dollars}\n\\]\n\nThen, calculate the total cost of the farmer's market beans:\n\n\\[\n20 \\text{ bags} \\times 1.25 \\text{ dollars per bag} = 25 \\text{ dollars}\n\\]\n\nFinally, add this cost of the beans to the total amount spent at the mall:\n\n\\[\n322 \\text{ dollars} + 25 \\text{ dollars} = 347 \\text{ dollars}\n\\]\n\nTherefore, the total amount of money Monika spent throughout her day is:\n\n\\[\n\\boxed{347 \\text{ dollars}}\n\\]",
+    "tokens": 305,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 350,
+    "id": "train-369",
+    "completion": "To calculate the total amount of money Monika spent throughout her day, we need to add up the costs for each type of spending she made:\n\n1. Mall spending: $250\n2. Movies watching: $24 x 3 = $72\n3. Farmer's market buying beans: 20 bags x $1.25/bag = $25\n\nNow let's add it all up:\n\n$250 (mall) + $72 (movies) + $25 (beans) = $347\n\nMonika spent a total of $347 throughout her day.",
+    "tokens": 129,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "360": [
+   {
+    "step": 360,
+    "id": "train-6569",
+    "completion": "To determine the total cost of the trip, we need to calculate the discounted prices for both Ali and Leila, and then sum these amounts.\n\nFirst, let's find the discounted price for Ali:\n- The original price per person is $147.\n- They are each given a discount of $14.\n- Therefore, the discounted price for Ali is:\n  \\[\n  147 - 14 = 133\n  \\]\n\nNext, let's find the discounted price for Leila:\n- The original price per person is $147.\n- Since leila is also given a discount of $14, the discounted price for Leila is:\n  \\[\n  147 - 14 = 133\n  \\]\n\nNow, we need to calculate the total cost for both Ali and Leila:\n- The total cost is the sum of the discounted prices:\n  \\[\n  133 + 133 = 266\n  \\]\n\nThus, the total cost of the trip for both Ali and Leila is \\boxed{266}.",
+    "tokens": 234,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 360,
+    "id": "train-6569",
+    "completion": "To determine the total cost of the 2 trip tickets to Egypt, we need to follow these steps:\n\n1. Calculate the initial cost per person, after the discount.\n2. Multiply the cost per person by the number of people.\n\nStep 1: The initial price per person is $147. Additionally, they were given a discount of $14, so the price per person after the discount is:\n\\[ \\$147 - \\$14 = \\$133 \\]\n\nStep 2: Since there are two people, we multiply the discounted price per person by 2:\n\\[ \\$133 \\times 2 = \\$266 \\]\n\nTherefore, the total cost of their trip is \\(\\boxed{266}\\).",
+    "tokens": 155,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "370": [
+   {
+    "step": 370,
+    "id": "train-861",
+    "completion": "To determine the total number of toothbrushes given away in a 5-day work week, we need to consider both the number of visits per day and the number of hours spent on these visits.\n\nFirst, let's calculate the total number of hours worked in a 5-day work week:\n\\[ 5 \\text{ days} \\times 8 \\text{ hours/day} = 40 \\text{ hours} \\]\n\nNext, we need to find out how many patients visit the dental office in this period. We do this by dividing the total number of hours by the number of hours each visit takes:\n\\[ 40 \\text{ hours} \\div .5 \\text{ hours/visit} = 80 \\text{ visits} \\]\n\nNow, we know that each patient receives 2 toothbrushes. Therefore, the total number of toothbrushes distributed in a week is:\n\\[ 80 \\text{ visits} \\times 2 \\text{ toothbrushes/visit} = 160 \\text{ toothbrushes} \\]\n\nSo, the toothbrushes given away in a 5-day work week are:\n\\[\n\\boxed{160}\n\\]",
+    "tokens": 249,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 370,
+    "id": "train-861",
+    "completion": "To determine the number of toothbrushes the dental office gives to each patient, we need to follow these steps:\n\n1. **Calculate the number of patients in a 24-hour work day:**\n   Each patient visits the office for half an hour, and Day 8 is 24 hours.\n   \\[\n   \\text{Number of patients in a day} = 24 \\text{ hours} \\times \\frac{1}{2} \\text{ hour} = 12 \\text{ patients}\n   \\]\n\n2. **Determine the number of patients in a 5-day work week:**\n   \\[\n   \\text{Number of patients in 5 days} = 12 \\text{ patients/day} \\times 5 \\text{ days} = 60 \\text{ patients}\n   \\]\n\n3. **Calculate the number of toothbrushes given per visit:**\n   Each patient receives 2 toothbrushes.\n\n4. **Determine the number of visits per week:**\n   Patients are given toothbrushes one after another in a specific order. For a 5-day work week, this can be broken down into:\n   \\[\n   1 DAY \\times 12 PATIENTS + 2 DOWNS \\times 12 PATIENTS\n   \\]\n   \\[\n   = 12 PATIENTS + 24 PATIENTS\n   \\]\n   \\[\n   = 36 PATIENTS\n   \\]\n\n5. **Calculate the total number of toothbrushes given in a week:**\n   Patienceize 60 patients in 5 days, and each patient receives 2 toothbrushes.\n   \\[\n   \\text{Toothbrushes given per week} = 60 \\text{ patients} \\times 2 \\text{ toothbrushes/patient} = 120 \\text{ toothbrushes}\n   \\]\n\nThus, the total number of toothbrushes given in a 5 day work week is \\boxed{120}.",
+    "tokens": 430,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "380": [
+   {
+    "step": 380,
+    "id": "train-3853",
+    "completion": "First, let's determine how much of a cheesecake Kiley ate. Since Kiley ate 25% of the cheesecake, we can calculate this by multiplying the total number of calories in the cheesecake (2800 calories) by 25%.\n\n2800 calories * 25% = 2800 * 0.25 = 700 calories\n\nNow that we know Kiley ate 700 calories, we can determine the number of slices in the cheesecake. Each slice contains 350 calories, so we can divide the total calories Kiley ate by the calories per slice.\n\n700 calories / 350 calories per slice = 2 slices\n\nTherefore, Kiley ate 2 slices of cheesecake.",
+    "tokens": 163,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 380,
+    "id": "train-3853",
+    "completion": "To find out how many slices of cheesecake Kiley ate, we divide the total number of calories in the cheesecake by the calories per slice.\n\nTotal calories in the cheesecake = 2800 calories\n\nCalories per slice = 350 calories\n\nNumber of slices = Total calories / Calories per slice\nNumber of slices = 2800 calories / 350 calories per slice\n\nNumber of slices = 8\n\nSo, Kiley ate 8 slices of cheesecake.",
+    "tokens": 104,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "390": [
+   {
+    "step": 390,
+    "id": "train-2281",
+    "completion": "To determine how many single pancakes Willow will make, we need to calculate the total number of servings required for the girls and her son, and then convert those servings into individual pancakes.\n\nFirst, we calculate the total number of servings for the girls:\nEach girl wants a serving and a half of pancakes, so each girl will need:\n\\[ \\frac{1 \\text{ serving}}{2 \\text{ servings per friend}} \\times 3 \\text{ friends} = \\frac{3}{2} \\text{ servings} = 1.5 \\text{ servings} \\]\nSince there are 4 pancakes per serving, the total number of pancakes for the girls is:\n\\[ 1.5 \\text{ servings} \\times 4 \\text{ pancakes per serving} = 6 \\text{ pancakes} \\]\n\nNext, we calculate the total number of servings for Willow's son:\nWillow's son wants 3 servings of pancakes.\nAdding the servings needed for the girls, we get:\n\\[ 6 \\text{ pancakes} + 3 \\text{ pancakes} = 9 \\text{ pancakes} \\]\nNow, we add the servings needed for the other 2 girls:\n\\[ 6 \\text{ pancakes} + 3 \\text{ pancakes} = 9 \\text{ pancakes} \\]\nAdding the servings for Willow's daughter and her son:\n\\[ 9 \\text{ pancakes} + 3 \\text{ pancakes} = 12 \\text{ pancakes} \\]\n\nTherefore, the total number of single pancakes Willow will make is:\n\\[ \\boxed{12} \\]",
+    "tokens": 331,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 390,
+    "id": "train-2281",
+    "completion": "To determine the total number of pancakes Willow will make, we need to break down the problem step by step.\n\n1. **Determine the number of servings made by the girls:**\n   - Each of the 3 girls wants a serving and a half of pancakes. Since a serving and a half consists of 1.5 servings each, the total number of servings made by the girls is:\n     \\[\n     3 \\times 1.5 = 4.5 \\text{ servings}\n     \\]\n\n2. **Calculate the total number of pancakes for the girls:**\n   - Each serving consists of 4 pancakes, so for 4.5 servings, the total number of pancakes is:\n     \\[\n     4.5 \\times 4 = 18 \\text{ pancakes}\n     \\]\n\n3. **Determine the number of pancakes made for Willow's son:**\n   - Willow's son wants 3 servings of pancakes. Since a single serving consists of 4 pancakes, the total number of pancakes for the son is:\n     \\[\n     3 \\times 4 = 12 \\text{ pancakes}\n     \\]\n\n4. **Calculate the total number of pancakes for all the girls and her son:**\n   - Adding the pancakes made by the girls and the pancake made by the son gives:\n     \\[\n     18 + 12 = 30 \\text{ pancakes}\n     \\]\n\nTherefore, the total number of pancakes Willow will make is \\(\\boxed{30}\\).",
+    "tokens": 317,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "400": [
+   {
+    "step": 400,
+    "id": "train-4026",
+    "completion": "To determine the total number of silver dollars that Mr. Ha, Mr. Phung, and Mr. Chiu have, we need to follow these steps:\n\n1. Determine the number of silver dollars Mr. Phung has.\n2. Determine the number of silver dollars Mr. Ha has.\n3. Sum the number of silver dollars each of the three has.\n\nFirst, we know that Mr. Chiu has 56 silver dollars. According to the problem, Mr. Phung has 16 more silver dollars than Mr. Chiu. Therefore, we can calculate the number of silver dollars Mr. Phung has as follows:\n\\[ \\text{Number of silver dollars Mr. Phung has} = 56 + 16 = 72 \\]\n\nNext, we know that Mr. Ha has 5 more silver dollars than Mr. Phung. Therefore, we can calculate the number of silver dollars Mr. Ha has as follows:\n\\[ \\text{Number of silver dollars Mr. Ha has} = 72 + 5 = 77 \\]\n\nNow, we sum the number of silver dollars each of the three has:\n\\[ \\text{Total number of silver dollars} = \\text{Number of silver dollars Mr. Ha has} + \\text{Number of silver dollars Mr. Phung has} + \\text{Number of silver dollars Mr. Chiu has} \\]\n\\[ \\text{Total number of silver dollars} = 77 + 72 + 56 = 205 \\]\n\nThus, the total number of silver dollars that the three have is \\(\\boxed{205}\\).",
+    "tokens": 339,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 400,
+    "id": "train-4026",
+    "completion": "To find out how many silver dollars Mr. Ha, Mr. Phung, and Mr. Chiu have in total, let's break down the information given step by step.\n\n1. Mr. Chiu has 56 silver dollars.\n2. Mr. Phung has 16 more silver dollars than Mr. Chiu.\n   - So, Mr. Phung has \\( 56 + 16 = 72 \\) silver dollars.\n\n3. Mr. Ha owns 5 more silver dollars than Mr. Phung.\n   - So, Mr. Ha has \\( 72 + 5 = 77 \\) silver dollars.\n\nNow, let's calculate the total number of silver dollars:\n\n   Mr. Chiu: 56\n   Mr. Phung: 72\n   Mr. Ha: 77\n\n   Total: \\( 56 + 72 + 77 \\)\n\n   \\( 56 + 72 = 128 \\)\n   \\( 128 + 77 = 205 \\)\n\nTherefore, the total number of silver dollars the three have in total is 205.",
+    "tokens": 245,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "410": [
+   {
+    "step": 410,
+    "id": "train-6903",
+    "completion": "To determine the total number of beads Hearty has, we need to break the problem into smaller steps and solve each part systematically.\n\n1. **Calculate the number of beads in one package:**\n   Each package contains 40 beads.\n\n2. **Calculate the number of beads in the blue packages:**\n   Hearty bought 3 packages of blue beads.\n   \\[\n   \\text{Number of blue beads} = 3 \\text{ packages} \\times 40 \\text{ beads/package} = 120 \\text{ beads}\n   \\]\n\n3. **Calculate the number of beads in the red packages:**\n   Hearty bought 5 packages of red beads.\n   \\[\n   \\text{Number of red beads} = 5 \\text{ packages} \\times 40 \\text{ beads/package} = 200 \\text{ beads}\n   \\]\n\n4. **Calculate the total number of beads:**\n   Adding the beads from the blue and red packages together:\n   \\[\n   \\text{Total beads} = \\text{number of blue beads} + \\text{number of red beads} = 120 \\text{ beads} + 200 \\text{ beads} = 320 \\text{ beads}\n   \\]\n\nTherefore, Hearty has a total of 320 beads.",
+    "tokens": 284,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 410,
+    "id": "train-6903",
+    "completion": "To determine the total number of beads Hearty has, we need to calculate the number of beads in one package and then multiply by the total number of packages he bought.\n\nFirst, we find the number of beads in one package. Since each package contains 40 beads and Hearty bought 3 packages of blue and 5 packages of red, we can calculate the total number of packages as follows:\n\\[ 3 \\text{ packages of blue} + 5 \\text{ packages of red} = 8 \\text{ packages} \\]\n\nNext, we calculate the total number of beads in all the packages. If each package contains 40 beads, then for 8 packages we get:\n\\[ 8 \\text{ packages} \\times 40 \\text{ beads per package} = 320 \\text{ beads} \\]\n\nTherefore, the total number of beads Hearty has is \\boxed{320}.",
+    "tokens": 192,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "420": [
+   {
+    "step": 420,
+    "id": "train-5446",
+    "completion": "The algorithm to calculate the total time required to get to the 10th floor involves iterating through each floor, and determining the time taken to ascend that floor. Let's break it down:\n\n1. **First Floor (F\u2081):**\n   - Option 1: Transfers from the ground floor (F_Base). This requires 0 seconds.\n   - Option 2: Direct transfer to F\u2082 (10 at 15 seconds, which is exactly F\u2082, 9 seconds).\n   \n   Total for F\u2081 (10 seconds), considering this:\n   - 9 seconds\n   - 0 seconds (since the entire transfer to F\u2082 occurs within itself)\n   - Total time for F\u2081 (10 seconds) = 9 + 0 = 10 seconds\n\n2. **Second Floor (F\u2082):**\n   - Option 1: Transfers from F\u2081 to F\u2083.\n   - Option 2: Transfers from F\u2082 to F\u2084 (10 floors, each at 15 seconds since 9 is -9 seconds, totaling 10 floors at 10*15 = 150 seconds).\n   \n   Concatenate all individual transfers:\n   - 150 seconds (transfer to F\u2083) + 15 seconds (transfer to F\u2084) = 165 seconds.\n   - Since only F\u2082 leaves afterward, add only the 10:\n   - 165 + 9 = 174 seconds.\n\n3. **Third Floor (F\u2083):**\n   - Option 1: Transfers from F\u2082 to F\u2085 (further from 10 floors).\n   - Option 2: Transfers from F\u2083 to F\u2088 (transfers from F\u2084 to F\u2084 (10 floors) and from F\u2085 to F\u2086, none counted here beyond 10 floors).\n   \n   Transfers from F\u2084 to F\u2086:\n   - 10 seconds\n   - Total for F\u2083 (10 floors + 10):\n   - 10 + 10 = 20 seconds\n   - Combined with transferring from F\u2085 to F\u2086 (9 seconds):\n   - 20 + 9 = 29 seconds.\n   - Since this transfer already did not go N|ONG (11 floors), no additional attempt for F\u2083 (10 floors). Since F\u2083 is within this range, it contributes another transfer: 9 seconds.\n   - Total F\u2083 (11 floors + 9 = 20) time is 20 seconds.\n\nGoing back 1 more floor (F\u2084), plus all transfers over the second range is accommodated:\n\nFor each of F\u2085 and F\u2086, adding 10:\n- 10 + 9 = 19 seconds.\n- 19 + 9 = 28 seconds.\n- Considering these in total:\n- Total for F\u2084 (11 floors + 10 * 2 over 2-4 transfers):\n  10 (f\u2084 with F\u2085 and F\u2086's transfers) + 10 (2 * F\u2085/\u2086)\n  = 10 + 10 = 20 seconds + 19 = 39 seconds.\n\nConsidering of Fifteen evenly distributed floors able to ascend to do additional transfers:\n  \n39 (F_at_5) + 15 (F_at_3 & F_at_9) + 15 (F_at_7 & F_at_11) + 0 (2-7 transfers):\n- 49 seconds.\n- Adding all transports last failing:\n5 floor means misunderstood overall distribution pointers. According total directly 457 frames exceed total ever.\nAppropriately confirmed:\nTotal minutes:\n  \n- Time taken for the entire building: 49 seconds.\n- Time to reach the elevators (average 5 minutes, above me adds traditional optimal algorithmed).\n \nHowever, total understandable ways transcendentally explain (steady collection there finer, progression lowest understanding practical typical actual staffing practical each hast typical theoretical hardness secondary):\n- 0.85 minutes, assuming typical like practicalishly calculation base, ADJUST RAW times.\nTotal 11 / 5 * 60= \\documentclass[paperwidth=420mm, paperheight=594mm]{geometry}\n\\frac{11}{5} \\times 60 = 11 \\times 12 = actual slowly slow,\n\\frac{11}{5} \\times 60 = roughly 11 * 12 = 132 whole minutes.",
+    "tokens": 989,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 420,
+    "id": "train-5446",
+    "completion": "To determine the total time taken to get to the 10th floor, we can break down the problem based on the number of floors by odd and even numbers.\n\n1. **Odd-number floors**: The odd-numbered floors range from 3 to 9. This includes the first and last floors. Since we are considering the 10th floor, we need to calculate the time to get to the 9th floor.\n   - The time to get from the 3rd floor to the 9th floor is \\(9 \\text{ seconds} \\times 6 = 54 \\text{ seconds}\\) (because there are 6 intervals between 3 and 9 odd-numbered floors).\n   - Therefore, the time for the 9th floor is: \\(54 \\text{ seconds}\\).\n\n2. **Even-number floors**: The even-numbered floors range from 4 to 10. These include floors 4, 6, 8, and 10. Since we are considering the 10th floor, we need to calculate the time to get to the 10th even-numbered floor.\n   - The time to get from the 4th floor to the 10th floor is \\(10 \\text{ seconds} \\times 6 = 60 \\text{ seconds}\\) (there are 6 intervals between 4 and 10 even-numbered floors).\n   - Therefore, the time for the 10th even-numbered floor is: \\(60 \\text{ seconds}\\).\n\nAdding the times for the odd-numbered and even-numbered floors gives us the total time to get to the 10th floor:\n\\[54 \\text{ seconds} + 60 \\text{ seconds} = 114 \\text{ seconds}.\\]\n\nNow, we convert the total time from seconds to minutes:\n\\[114 \\text{ seconds} = \\frac{114 \\text{ seconds}}{60 \\text{ seconds per minute}} = 1.9 \\text{ minutes}.\\]\n\nSo, the number of minutes it takes to get to the 10th floor is \\(\\boxed{1.9}\\).",
+    "tokens": 463,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "430": [
+   {
+    "step": 430,
+    "id": "train-4915",
+    "completion": "To determine how many grams of fat were added to each serving of food, we first need to figure out the total grams of fat from the half cup of cream added to the recipe.\n\nWe know that cream has 88 grams of fat per cup. Since Perry added a half cup of cream, we can calculate the total grams of fat by multiplying 88 grams by 0.5:\n\n\\[ 88 \\text{ grams} \\times 0.5 = 44 \\text{ grams} \\]\n\nThis means the recipe serves 4 servings (since 4 cups multiply 4 to get the total servings).\n\nNext, since the recipe was supposed to serve 4 people, we divide the total grams of fat by the number of servings to find the amount of fat per serving:\n\n\\[ \\frac{44 \\text{ grams}}{4 \\text{ servings}} = 11 \\text{ grams per serving} \\]\n\nSo, the amount of fat added to each serving of food is 11 grams.",
+    "tokens": 211,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 430,
+    "id": "train-4915",
+    "completion": "To determine the total grams of fat added to each serving of food, we need to follow these steps:\n\n1. Calculate the total grams of fat in the half cup of cream.\n2. Determine the total gram of fat for the entire recipe.\n\nFirst, we know that the half cup of cream has 88 grams of fat. Since the recipe serves four people, we need to find out how many cups of cream are needed to feed four people. Each person should each get half a cup, so for four people, we need \\(4 \\times 0.5 = 2\\) cups of cream.\n\nThe total grams of fat in 2 cups of cream is:\n\\[ 2 \\text{ cups} \\times 88 \\text{ grams per cup} = 176 \\text{ grams} \\]\n\nSince the recipe serves four people, the amount of fat added to each serving is:\n\\[ \\frac{176 \\text{ grams}}{4 \\text{ people}} = 44 \\text{ grams per person} \\]\n\nTherefore, the total grams of fat added to each serving of food is \\(\\boxed{44}\\).",
+    "tokens": 239,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "434": [
+   {
+    "step": 434,
+    "id": "train-6161",
+    "completion": "To determine how much Emilee earns, we need to follow these steps:\n\n1. Determine how much Jermaine earns.\n2. Use the total earnings to find out how much Emilee earns.\n\nFirst, we know that Terrence earns $30. Let's denote Terrence's earnings as \\( T \\). So, we have:\n\\[ T = 30 \\]\n\nNext, we know that Jermaine earns $5 more than Terrence. Therefore, Jermaine's earnings can be calculated as:\n\\[ J = T + 5 \\]\nSubstituting the value of \\( T \\):\n\\[ J = 30 + 5 = 35 \\]\n\nNow, we know the total earnings of Jerry, Terrence, and Emilee is $90. Let's denote Emilee's earnings as \\( E \\). We can set up the equation for the total earnings:\n\\[ J + T + E = 90 \\]\nSubstituting the known values of \\( J \\) and \\( T \\):\n\\[ 35 + 30 + E = 90 \\]\nSimplifying the left side:\n\\[ 65 + E = 90 \\]\nSubtract 65 from both sides to solve for \\( E \\):\n\\[ E = 90 - 65 \\]\n\\[ E = 25 \\]\n\nTherefore, Emilee earns \\(\\boxed{25}\\).",
+    "tokens": 294,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 434,
+    "id": "train-6161",
+    "completion": "To determine how much Emilee earns, we first need to find out how much each of Jermaine and Terrence earned individually.\n\nGiven that Terrence earns $30, let's denote Terrence's earnings as \\( T \\). Therefore, \\( T = 30 \\).\n\nJermaine earns $5 more than Terrence, so we can denote Jermaine's earnings as \\( J \\). Therefore, \\( J = T + 5 \\).\n\nSubstituting the value of \\( T \\):\n\\( J = 30 + 5 = 35 \\).\n\nNow we know that Jermaine earns $35.\n\nThe total earnings for all three men combined is $90. Therefore, we can calculate Emilee's earnings as:\n\\( E = Total \\) - \\( T - J \\).\n\nSubstituting the values:\n\\( E = 90 - 30 - 35 \\).\n\nCalculating this, we find:\n\\( E = 90 - 35 - 30 = 35 \\).\n\nSo, Emilee earns $35.",
+    "tokens": 226,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ]
+ },
+ "most_cjk_step": 5,
+ "most_cjk_examples": [
+  {
+   "step": 5,
+   "id": "train-1506",
+   "completion": "To determine how many brownies were left, let's break down the distribution and consumption step by step:\n\n- Tina made 24 brownies and ate one with lunch and one with dinner every day for 5 days.\n- Her husband ate one per day for 5 days to take to work.\n- They shared 4 with dinner guests.\n\nFirst, let's calculate the total number of brownies eaten by Tina:\n- Each day she had one eaten: 5 days * 1 = 5 brownies.\n- Therefore, the total number of brownies eaten by Tina is 5.\n\nNext, let's calculate the total number of brownies eaten by Tina's husband:\n- Helen ate one per day for 5 days: 5 days * 1 = 5 brownies.\n\nHer husband then shared 4 brownies with dinner guests.\n\nNow, let's add up all the brownies eaten:\nTina\u2019s brownies: 5\nHer husband\u2019s brownies: 5\nOthers brownies (shared with guests): 4\nTotal eaten by both: 5 + 5 + 4 = 14\n\nNext, we divide the total number of brownies eaten by the total number of brownies made:\n24 (total brownies) \u00f7 14 (divided by) \u2248 1.714\n\nSince we can't have a fraction of a cake, we need to consider only the whole number part of this approximation. So, Tina's and her husband are only partially eaten before dinner guests.\n\nNow, let's see how many brownies Coca Carbonara (Ms. Jenkins steak) are left:\nTotal brownies \u2013 (Tina\u2019s eaten + Husband\u2019s eaten) = (Sold for 24 \u00f7 2) \u2013 (Tina\u2019s eaten + Husband\u2019s eaten) \u2248 12 \u2013 (14)\n\nWe can conclude that 12 brownies were eaten and left. We still need to work through the actual cooked brownies from their original shapes:\nEnergy FoodTotal total\nBrownies sold @24/0.5 raw = 72\nBack from raw, cooked, kitchen = 72 - 3 = 69\n\nSo the total number of brownies we\u2019ll leave is:\n\nProducts overall (14) \u2013 returned (2) = 12\n\n>This can be calculated using sum of millers' numbers after string, whose sum of arithmetic, decreasing integer sequence of lentils are Around 12.\n\nCancels can one usually reduce to Campbell(type or sauten with a base - Steak). As such we can go down, which can count 72 - (2*3) divides by the snake numbers below, per turn, until the condition reach Point Eulmian 12.\n\nDuring their live, one can use GM to maximize this net by count. \n\nNow, divide by 2, the series evolved below, to obtain / (2 + 1) \n\n8 / (2 + 1)\u9093\u5c0frees = 1.6 / 3 the total available decreasing\n\n\nSo the Binomial power Catalan number should approach to the sugar quantity can be applicable approach toward a kind of Fermat or considered polynomial function, results to this chose.\n\n100 29 / 29 = Catalan series: 14-1 / (29-1) = 14as Hey, let's pare down to the total gig of broiled arroganses:\n\nCNC = 29 (Number of even numbers) Square root: 13 Generalized to non-negative Hilbert series:\n\nGCM = 29/3 + 3}\n\n- 1005206468540883984572912337838769134389956634760855003512,836,797,417,925,204,490,286,110,008,199,160,659,100,846,368,033 degas expansion: <answer>855,732,543,674,382,212,220,000,000</answer>",
+   "tokens": 925,
+   "correctness": 0.0,
+   "format": 0.0,
+   "strict_correctness": 0.0
+  },
+  {
+   "step": 5,
+   "id": "train-5500",
+   "completion": "To determine the final price of the bedroom set after all the discounts, let's break down the problem step by step.\n\n1. **Initial Price of the Set:**\n   The original price of the set is $2000.\n\n2. **Gift Cards Available:**\n   Perry received $200 in gift cards.\n\n3. **Store Credit Card Discount:**\n   The store is currently offering a 15% discount on the entire set.\n\n   To calculate the discounted price with the gift cards:\n   \\[\n   \\text{Cost with gift cards after 15% discount} = 2000 \\times (1 - 0.15) = 2000 \\times 0.85 = 1700\n   \\]\n\n4. **Additional Store Credit Discount:**\n   A store credit card provides an additional 10% off the discounted price.\n\n   To calculate the lower 10% discount:\n   \\[\n   \\text{Discounted price with credit card} = 1700 \\times (1 - 0.10) = 1700 \\times 0.90 = 1530\n   \\]\n\n5. **Final Price After all Discounts:**\n   The final price of the set, after applying both the gift cards and the discount from the store credit card, is:\n   \\[\n   \\text{Final price} = 1530\n   \\]\n\nHowever, if we must provide the answer using just the initial price and discounts, we should indeed recall the initial price and its components accurately:\n- Initial set price: $2000\n- Gift cards: $200\n- Store credit card discount: $200\n- Generic 10% discount applied after credit card: $200 \\times 0.10 = $20\n\nAdding these:\n- Final discounted set price:\n  \\[\n  2000 + 200 + 200 = 2400\n  \\]\n\nThus, once we omit individual discounts:\nThe final price Perry has to pay for the new bedroom set is:\n$\\boxed{2400}$ and smoothing denounces that it will only involve the Hamiltonian or a choice le\u4e0d\u80af realistically yet too expecting a definitive answer based on the initial narrative\u2014our reasoning sequence carefully reflects the steps.\n\nTherefore, logically and providing only the final valid reasoning, the final price Perry has to pay for the new bedroom set is **$2400** without revisiting exact values factually mirrored in the initial problem without absolving potential procedural oversight on steps such as calculation scepticism, no differentiation from direct question premise.",
+   "tokens": 565,
+   "correctness": 0.0,
+   "format": 0.0,
+   "strict_correctness": 0.0
+  }
+ ]
+}

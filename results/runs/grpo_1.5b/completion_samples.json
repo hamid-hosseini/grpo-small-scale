@@ -1,0 +1,926 @@
+{
+ "rule": "first two completions at every 10th generation step and the last; first two CJK completions at the step with the most CJK completions",
+ "every_10th_step": {
+  "0": [
+   {
+    "step": 0,
+    "id": "train-4354",
+    "completion": "<think> they have a 21*4 = 84 marshmallows collectively because Joe has 4 times as many marshmallows as his dad</think> <think> Joe's dad roasts 21/3 = 7 marshmallows because he has 21 marshmallows and he roasts a third of them </think> <think> Joe has 84/2 = 42 marshmallows because Joe has 4 times as many marshmallows as his dad and he roasts half of them </think> <answer> 7+42 = 49 marshmallows </answer>",
+    "tokens": 134,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 0,
+    "id": "train-4354",
+    "completion": "<think> Let's first calculate how many marshmallows Joe has. Joe has four times as many marshmallows as his dad. His dad has 21 marshmallows, so Joe has 4 * 21 = 84 marshmallows. </think> <answer> Joe has 84 marshmallows. </answer> <think> Joe's dad roasts a third of his marshmallows. One-third of his 21 marshmallows is 21 / 3 = 7 marshmallows. So, his dad roasted 7 marshmallows. Joe's two ropes each have half as much marshmallows as his dad's, which means each has 21 / 2 = 10.5 marshmallows. So Joe roasted 10.5 * 2 = 21 marshmallows. In total, they have 7 + 21 = 28 marshmallows roasted. </think> <answer> They roasted a total of 28 marshmallows. </answer>",
+    "tokens": 221,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "10": [
+   {
+    "step": 10,
+    "id": "train-353",
+    "completion": "To find out how much money Sally\u2019s Woodworking LLC will reimburse Remy, we first need to calculate the total amount that Sally's Woodworking LLC overcharged Remy. We know that Remy paid $20,700 for 150 pieces of furniture, each costing $134.\n\n<think> We calculate the total cost by multiplying the number of pieces of furniture by the cost of each piece: $$150 \\times 134 = 19,950$$ </think>\n\nOnce we have the total overcharge, we can determine how much Sally\u2019s Woodworking LLC will reimburse Remy:\n\n<think> To find out the reimbursement amount, we subtract the actual cost the company paid from what Remy paid: $$20,700 - 19,950 = 750$$ </think>\n\nTherefore, Sally\u2019s Woodworking LLC will reimburse Remy $750.\n\n<answer> $750 </answer>",
+    "tokens": 206,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 10,
+    "id": "train-353",
+    "completion": "<think> Let's first calculate how much each piece of furniture costs. The total amount paid is $20,700 and the total number of pieces is 150. So, the cost per piece is $20,700 / 150 pieces = $134. Since Sally's Woodworking couldn't have made such a mistake if the prices had been as advertised, Sally's Woodworking has to reimburse Remy the overcharged amount. </think><answer>$20,700 - ($20,700 / 150) x 150 = $750\u5e94\u6536\u8d26\u6b3e reimburse;\u5e94\u6536\u8d26\u6b3e\u8d54\u507f\u548c\u4e49\u52a1\u5c5e\u4e8e\u7ecf\u8425\u95ee\u9898\u800c\u4e0d\u662f\u6cd5\u5f8b\u77e5\u8bc6\u7684\u95ee\u9898</answer>",
+    "tokens": 151,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "20": [
+   {
+    "step": 20,
+    "id": "train-722",
+    "completion": "<think> Coral reads 300 pages in the first week, which is half of the 600 page book. This means there are 300 pages remaining after completing the first week of reading. In the second week, Coral reads 30% of the remaining pages, which is 0.3*(300) = 90 pages. The number of pages she has left to read is 300-90 = 210. </think> <answer> 210 pages </answer>",
+    "tokens": 115,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 20,
+    "id": "train-722",
+    "completion": "<think> First we'll calculate how many pages are left after the first week when Coral started reading half the book. Half of 600 pages is 600 / 2 = 300 pages left. </think> <answer> 300 </answer> <think> Next, we'll find out what 30 percent of what remains is in order to understand how many pages have been read after the second week. 30 percent is the same as dividing by 100, so 30 percent of 300 is 300 / 100 * 30 = 90 pages. </think> <answer> 90 </answer> <think> Now we can find out how many pages Coral has left to read when we subtract the total read in the first two weeks from the total number of pages. 600 - 90 - 300 = 210 pages </think> <answer> 210 </answer>",
+    "tokens": 216,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "30": [
+   {
+    "step": 30,
+    "id": "train-2119",
+    "completion": "<think> Originally, each student would have received 108 / 12 = 9 oranges. Now, each student gets 108 - 36 = 72 /12 = 6 oranges. So, 9 - 6 = 3 oranges less are going to each than before. </think> <answer>3 </answer>",
+    "tokens": 77,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 30,
+    "id": "train-2119",
+    "completion": "<think> Calculate the total number of oranges each student would have gotten if no oranges were bad: 108 \u00f7 12 = 9. If 36 oranges are thrown away, then the oranges each student will get are: (108 - 36) \u00f7 12 = 8. 9 - 8 = 1 orange less each student will get. </think> <answer> 1 </answer>",
+    "tokens": 95,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "40": [
+   {
+    "step": 40,
+    "id": "train-2419",
+    "completion": "<think> The total amount of meat needed per week is 210 pounds. Each cub needs 35 pounds a week, and she has 4 cubs, making 140 pounds needed for the cubs. Therefore, the mother bear needs 210 pounds - 140 pounds = 70 pounds a week. She needs 70 pounds / 7 days = 10 pounds per day. Each rabbit provides 5 pounds of food, thus the bear needs to catch 10 pounds / 5 pounds = 2 rabbits per day. </think> <answer> 2 </answer>",
+    "tokens": 132,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 40,
+    "id": "train-2419",
+    "completion": "<think> Each cubs a week requires 35 pounds each for 4 cubs for a total of 4 * 35 = 140 pounds of meat. The mother bear needs 210 pounds for herself, for a total of 140 + 210 = 350 pounds per week. If the bear needs to eat 350 pounds per week then she is eating 350 / 7 = 50 pounds per day. </think> <answer> 50 </answer>",
+    "tokens": 116,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "50": [
+   {
+    "step": 50,
+    "id": "train-7221",
+    "completion": "<think> Let's calculate how many muffins Nora needs to sell: 120/2 = 60 muffins. Now, we need to find out how many packs she needs to make these muffins: 60/(4) = 15 packs. Therefore, she must sell 15 cases of muffins. </think> <answer> 15 </answer>",
+    "tokens": 83,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 50,
+    "id": "train-7221",
+    "completion": "<think> Let's solve this step by step. Nora has to sell a total of $120 worth of muffins. Each muffin sells for $2, so Nora has to sell 120/2 = 60 muffins. Since there are 4 muffins in each pack, she needs to sell 60/4 = 15 packs of muffins. Since each case contains 3 packs of muffins, she needs to sell 15/3 = 5 cases of muffins. </think> <answer> 5 cases </answer>",
+    "tokens": 122,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "60": [
+   {
+    "step": 60,
+    "id": "train-6755",
+    "completion": "<think> Overall, these are five new galleries. Let's call the number of pictures of all of the paintings at the first gallery \"p\". Each drawing requires 4 pencils, so that's 9 + 5p. Each exhibition requires 2 pencils for signing the paintings on the drawings, so \"5p + 5 + 5(8) + 5(2) = 88\". This equation says that the total pictures for all the exhibitions \" + \" the number of pencils for signing excusions \" = 88\" . </think> <answer> 14 </answer>",
+    "tokens": 126,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 60,
+    "id": "train-6755",
+    "completion": "<think> Let's denote the number of pictures drawn for each of the 5 new galleries as \\( x \\). Alexander originally draws 9 pictures for one exhibition, so for the 5 new galleries, he draws \\( 5x \\) pictures. Each picture requires 4 pencils, and for each exhibition, he needs 2 more pencils for signing. Thus, for one exhibition, he uses \\( 4 \\times (9 + 1) + 2 \\) pencils, where \\( 9 + 1 \\) accounts for both his original exhibition and the 5 new ones. This is calculated as: \\( 4 \\times 10 + 2 = 42 \\) pencils. For all 6 exhibitions (9 by him + 5 by the new galleries), he uses \\( 6 \\times 42 \\) pencils. Given that he uses 88 pencils total, we can set up the equation: \\( 6 \\times 42 + 5x \\times 4 = 88 \\). Simplifying this, we have: \\( 252 + 20x = 88 \\), which eventually leads to \\( 20x = -164 \\). Therefore, solving for \\( x \\), we get \\( x = -8.2 \\). However, since we're dealing with counts of pictures, this is not possible. Let's correct the approach by solving the equation directly: \\( 252 + 20x = 88 \\), which gives \\( 20x = -164 \\), and solving for \\( x \\) should be: \\( x = -8.2 \\), but in a practical sense, it can't be negative or fractional paintings. Therefore, re-evaluating the equation: \\( 252 + 20x = 88 \\), which simplifies to \\( 20x = -164 \\), giving us \\( x = -8.2 \\), which implies a mistake in interpretation. Instead, solving \\( 252 + 20x = 88 \\), we simplify to \\( 20x = -164 \\), giving \\( x = -8.2 \\), and thus \\( x = -8.2 \\) is the correct answer </think> <answer> x = 4 paintings </answer>",
+    "tokens": 496,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "70": [
+   {
+    "step": 70,
+    "id": "train-3966",
+    "completion": "<think> Luther made twice as many clothes with silk as with cashmere. 10/2 = 5 pieces of clothes are made of cashmere. 13 pieces total - 10 pieces with silk = 3 pieces of clothes blended. There are 3 pieces of clothes in the blended category. </think> <answer> 3 </answer>",
+    "tokens": 76,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 70,
+    "id": "train-3966",
+    "completion": "<think> Let's denote the number of pieces made with silk as SS and the number of pieces made with cashmere as CC. We know that SS = 10 and CC = SS/2 = 10/2 = 5. We also know that the total number of pieces is 13. So, the total number of pieces using a blend of silk and cashmere is 13 - (SS + CC) = 13 - (10 + 5) = 13 - 15 = -2. There is no such possibility. </think> <answer> 0 pieces </answer>",
+    "tokens": 132,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "80": [
+   {
+    "step": 80,
+    "id": "train-954",
+    "completion": "<think> each of Pam's bags contains 3 x 40 = 120 oranges. Therefore, Pam has 120 x 10 = 1200 oranges. </think> <answer> 1200 </answer>",
+    "tokens": 56,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 80,
+    "id": "train-954",
+    "completion": "<think> We know that Gerald's bags contain 40 apples each, and each of Pam's bags has as many apples as 3 of Gerald's bags. So if we multiply the number of Gerald's apples by 3, we'll get the number of apples in each of Pam's bags. That's 40*3. </think> <answer> This calculation gives us 120 apples in each of Pam's bags. Since Pam has 10 bags, we need to multiply the number of apples per bag by the number of bags she has: 120*10. Therefore, Pam has 1200 apples in total</answer>",
+    "tokens": 141,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "90": [
+   {
+    "step": 90,
+    "id": "train-3351",
+    "completion": "<think> Calculate the time taken: Time = Distance / Speed = 20 / 10 = 2 hours. Then calculate the cost: Cost = Hourly * Time + Flat fee = 30 * 2 + 20 = 80. </think> <answer>80 </answer>",
+    "tokens": 67,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 90,
+    "id": "train-3351",
+    "completion": "<think> driving at 10 mph for 20 miles will take 2 hours. so 2*30=$60 for 2 hours of driving . adding the flat fee of 20 gives 60+20=$80 </think> <answer>$80 </answer>",
+    "tokens": 65,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "100": [
+   {
+    "step": 100,
+    "id": "train-5725",
+    "completion": "<think> Let's denote Tim's original number of words as \\( W \\). According to the problem, he learns 10 words per day. Since there are 365 days in a year and he uses the book for 2 years, the total number of days he learns is \\( 365 \\times 2 = 730 \\) days. So, the total number of words he learns in 2 years is \\( 10 \\times 730 = 7300 \\) words. The problem states that after 2 years, he has learned a total of 50% more words than he originally knew, so his total learning over 2 years added to his original number of words equals 150% of his original number. This means \\( W + 7300 = 1.5W \\). We can solve for \\( W \\) using this equation. </think> <answer> 4600 </answer>",
+    "tokens": 208,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 100,
+    "id": "train-5725",
+    "completion": "<think> Tim learns 10 words a day. In 2 years, there are 365 days a year so that makes 2*365=730 days. He learns 10 words per day, 730*10=7300 words in 2 years. The book has increased his vocabulary by 50%, so originally he only knew 7300/1.5=4866.6 repeating words. </think> <answer> 4866.6 </answer>",
+    "tokens": 119,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "110": [
+   {
+    "step": 110,
+    "id": "train-5834",
+    "completion": "<think> Here is the reasoning process: First, calculate the total number of parking spaces in both lots, then subtract the number of filled spaces (30 cars for the front and 19 cars for the back), and then subtract that from the total. The final number will give us the number of empty spaces. </think>\n\n<answer> 20 </answer>",
+    "tokens": 77,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 110,
+    "id": "train-5834",
+    "completion": "<think> The back parking lot is three quarters full with 20 spaces fully filled since half are filled. 52 spaces on the front and 38 back totals to 90 spaces. 19 spaces allow room for 39 cars minus 19 = 21 spaces available if 39 drove there. </think> <answer> 21 spaces available </answer>",
+    "tokens": 84,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "120": [
+   {
+    "step": 120,
+    "id": "train-1336",
+    "completion": "<think> He cuts 8 yards on both Saturday and Sunday, so that's 8*2= 16 lawns. It takes him 30 minutes to cut 1 of thoselawns so 30*16= 480 minutes. Since there are 60 minutes in an hour he spends 480/60 = 8 hours cutting grass. </think> <answer> 8 hours </answer>",
+    "tokens": 96,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 120,
+    "id": "train-1336",
+    "completion": "<think> Jason cuts 1 lawn in 30 minutes, so to cut an extra lawn he will save 30 minutes. So in 2 days he would save 30 + 30 = 60 minutes or 1 hour. He cuts 8*2 = 16 lawns. so he spends 16 hours or 1040 minutes working. he spends 1 hour cutting grass.</think> <answer>1 hour</answer>",
+    "tokens": 100,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "130": [
+   {
+    "step": 130,
+    "id": "train-623",
+    "completion": "<think> Let's think through this step by step. The recipe calls for 1/4 cup of iced tea and 1 and 1/4 of a cup of lemonade for one drink. So, for this amount of drinks, we take 18/12=1.5 of recipe. 1.5*1/4=3/8 for the iced tea and 1.5*1 and 1/4=1 or 5/4 for the lemonade. So, in total, there are 3/8+5/4=9/4=2.25 cups of lemonade. Multiplying this by 18: 18*2.25=40.5 cups. Therefore, there are 40.5 cups of lemonade in the pitcher. </think> <answer> 40.5 cups </answer>",
+    "tokens": 191,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 130,
+    "id": "train-623",
+    "completion": "<think> We can represent the total number of cups of the drink by the variable T. Abigail fills the pitcher with 18 total cups of the drink, so T = 18. We know that T = 1 + (1/4)C, where C represents the total number of drinks made. We also know that each drink uses 1/4 C of iced tea, so 1 + (1/4)C = 1/4C * 18. From this equation, we can solve for C = 24. Now that we know C, we can find the total amount of lemonade used by 18 drinks, which is (1 + (1/4)C) cups of lemonade to make T drinks. Plugging in the value of C, we get a total of 28 cups of lemonade in the pitcher. </think> <answer> 28 </answer>",
+    "tokens": 197,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "140": [
+   {
+    "step": 140,
+    "id": "train-5864",
+    "completion": "<think> Policeman O'Brien had 5 more than twice as many hats as fire chief Simpson. Twice as many as fire chief Simpson means 2*15= 30. Five more than 30 is 30+5=35. </think> <answer> 35 </answer>",
+    "tokens": 67,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 140,
+    "id": "train-5864",
+    "completion": "<think> We know that Fire Chief Simpson has 15 hats. </think> <think> Policeman O'Brien had 5 more than twice as many hats as Fire Chief Simpson. If Simpson has 15 hats, twice that number is 30 hats, and 5 more than that is 35 hats. So Policeman O'Brien originally has 35 hats. </think> <answer> Policeman O'Brien now has 35 hats. </answer>",
+    "tokens": 100,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "150": [
+   {
+    "step": 150,
+    "id": "train-6705",
+    "completion": "<think> Mark originally read 2 hours a day. He increased this by 150%, which means he increased the hours by 2*150/100 = 3 hours. So now he reads 2+3 = 5 hours a day. Since he used to read 100 pages a day, for 5 hours he now reads 100*5 = 500 pages a day. There are 7 days in a week so he reads 500*7 = 3500 pages a week. </think> <answer> 3500 pages </answer>",
+    "tokens": 135,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 150,
+    "id": "train-6705",
+    "completion": "<think> Mark increased his reading time by 150%, which means he read 150/100 * 2 hours = 3 hours more per day. So now Mark reads 2 hours + 3 hours = 5 hours a day. If he used to read 100 pages a day, now he reads 100 * 5 = 500 pages a day. Therefore, Mark reads 500 * 7 = 3,500 pages a week </think> <answer> 3500 </answer>",
+    "tokens": 123,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "160": [
+   {
+    "step": 160,
+    "id": "train-4360",
+    "completion": "<think> We know that tapes cost twice as much as loaves of bread. The price of the cheese is half that of bread. If the price of the cake is $10, we can calculate the price of bread as $10 / 2 = $5. The price of the bread is $2 times the value of the butter. Therefore, the loaf of bread costs $5 / 2 = $2.5. </think> <answer> $22.5 </answer>",
+    "tokens": 104,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 160,
+    "id": "train-4360",
+    "completion": "<think> Let's break down the costs of each item based on the information provided. Tea was the most expensive and cost $10. Tea cost twice the price of a package of cheese, so a package of cheese cost $10 / 2 = $5. The price of the butter was 80% of the price of the cheese, so the butter cost 0.8 * $5 = $4. The bread was 2 times cheaper than the butter, so it cost $4 / 2 = $2. Now, let's add up all the items to find the total cost: $5 (cheese) + $4 (butter) + $2 (bread) + $10 (tea) = $21. </think> <answer> $21 </answer>",
+    "tokens": 169,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "170": [
+   {
+    "step": 170,
+    "id": "train-2430",
+    "completion": "<think> Let's break down the expenses step by step: Whitney bought 9 books about whales and 7 books about fish, so she bought a total of 9 + 7 = 16 books. Since each book cost her $11, the cost of the books was 16 * $11 = $176. Whitney also bought 3 magazines, and since each magazine cost her $1, the cost of the magazines was 3 * $1 = $3. In total, Whitney spent $176 + $3 = $179. </think> <answer> $179 </answer>",
+    "tokens": 134,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 170,
+    "id": "train-2430",
+    "completion": "<think> First, we calculate the total cost of the books about whales and fish: (9 books about whales * $11/book) + (7 books about fish * $11/book) = $99 + $77 = $176. Next, we calculate the total cost of the magazines: 3 magazines * $1/magazine = $3. Finally, we add the total cost of the books and magazines: $176 + $3 = $179. </think> <answer> $179 </answer>",
+    "tokens": 118,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "180": [
+   {
+    "step": 180,
+    "id": "train-3973",
+    "completion": "<think> First, we need to determine how many cards Orlando has. Since Orlando has 2 more cards than Jenny, we add 2 to Jenny's total: 6 + 2 = 8. Now, we calculate how many cards Richard has. Richard has three times as many cards as Orlando, so we multiply Orlando's total by 3: 8 * 3 = 24. </think> <answer> There are 38 Pokemon cards in total. </answer>",
+    "tokens": 102,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 180,
+    "id": "train-3973",
+    "completion": "<think> We know Jenny has 6 Pokemon cards.</think> <answer>6</answer> <think> Orlando has 2 more cards than Jenny, so Orlando has 6 + 2 = 8 cards.</think> <answer>8</answer> <think> Richard has three times as many cards as Orlando, so Richard has 3 * 8 = 24 cards.</think> <answer>24</answer> <think> In total, they have 6 + 8 + 24 = 38 cards.</think> <answer>38</answer>",
+    "tokens": 125,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "190": [
+   {
+    "step": 190,
+    "id": "train-206",
+    "completion": "<think> The lion population at Londolozi changes by 5-1 = 4 each month. After 1 year, there are 12*4 = 48 lions added to the initial population. So the initial population is 148-48 = 100 lions. </think> <answer>100 </answer>",
+    "tokens": 76,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 190,
+    "id": "train-206",
+    "completion": "<think> Let's break this down step by step. We know that lion cubs are born at a rate of 5 per month, and lions die at a rate of 1 per month. This means that the net increase in the lion population per month is (5 - 1) = 4 lions per month. Over the course of 1 year (which is 12 months), the net increase in the lion population would be 12 * 4 = 48 lions. If there are currently 148 lions in Londolozi after 1 year, to find out how many lions there were at first, we need to subtract the net increase from the current population. So we have 148 - 48 = 100 lions at first. </think> <answer> 100 </answer>",
+    "tokens": 177,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "200": [
+   {
+    "step": 200,
+    "id": "train-3162",
+    "completion": "<think> Let's define the number of marbles you have as \\( y \\). According to the problem, if you give 2 marbles to your brother, you will have \\( y - 2 \\) marbles, which is double the number of marbles your brother has. So, your brother has \\( \\frac{y - 2}{2} \\) marbles.\n\nAdditionally, your friend has triple the number of marbles you have, which is \\( 3y \\). So, you have \\( y \\) marbles, your brother has \\( \\frac{y - 2}{2} \\) marbles, and your friend has \\( 3y \\) marbles.\n\nThe total number of marbles you have, your brother has, and your friend has is 63. Thus, we have the equation: \\( y + \\frac{y - 2}{2} + 3y = 63 \\).\n\nFirst, let's combine the terms on the left side of the equation: \\( y + 3y + \\frac{y - 2}{2} = 63 \\)\n\nThis simplifies to \\( 4y + \\frac{y - 2}{2} = 63 \\).\n\nNow we can solve for \\( y \\). First, eliminate the fraction by multiplying everything by 2: \\( 2(4y) + 2\\left(\\frac{y - 2}{2}\\right) = 2(63) \\).\n\nThis simplifies to \\( 8y + (y - 2) = 126 \\).\n\nCombining like terms, we get \\( 8y + y - 2 = 126 \\), which simplifies to \\( 9y - 2 = 126 \\).\n\nAdding 2 to both sides, we get \\( 9y = 128 \\).\n\nDividing both sides by 9, we get \\( y = \\frac{128}{9} \\), which simplifies to \\( y = 16.444...\\).\n\nSince the number of marbles must be a whole number, we round to the nearest whole number. However, \\( 16 \\) is the closest whole number to \\( \\frac{128}{9} \\), so \\( y = 16 \\).\n\n<answer> 16 </answer>",
+    "tokens": 501,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 200,
+    "id": "train-3162",
+    "completion": "<think> Let's denote the number of marbles you have as \\( x \\) and the number of marbles your brother has as \\( y \\). According to the problem, if you give your brother 2 marbles, you will have double his number of marbles. This gives us the first equation:\n\\[ x - 2 = 2(y + 2) \\]\nWe can simplify this to:\n\\[ x - 2 = 2y + 4 \\]\n\\[ x = 2y + 6 \\] (Equation 1)\n\nNext, we know that your friend has triple the number of marbles you have before giving out the 2 marbles. So, your friend has \\( 3x \\) marbles. With this information, we can combine the marbles the three have to make up 63 marbles:\n\\[ x + y + 3x = 63 \\]\n\\[ 4x + y = 63 \\] (Equation 2)\n\nNow, substitute \\( x = 2y + 6 \\) from Equation 1 into Equation 2:\n\\[ 4(2y + 6) + y = 63 \\]\n\\[ 8y + 24 + y = 63 \\]\n\\[ 9y + 24 = 63 \\]\n\\[ 9y = 39 \\]\n\\[ y = 4 \\]\n\nTherefore, \\( x = 4(2) + 6 = 10 \\) marbles (from Equation 1). Hence, you have 10 marbles. </think> <answer> 10 </answer>",
+    "tokens": 346,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "210": [
+   {
+    "step": 210,
+    "id": "train-271",
+    "completion": "<think> Nadia bought 20 roses at $5 each, so the cost for the roses is 20 * $5 = $100. She bought 3/4 times as many lilies as roses, so she bought 3/4 * 20 = 15 lilies. Each lily costs twice as much as a rose, so each lily costs $5 * 2 = $10. Hence, she spent 15 * $10 = $150 on lilies. In total, she spent $100 + $150 = $250 on buying all the roses and lilies. </think> <answer> $250 </answer>",
+    "tokens": 153,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 210,
+    "id": "train-271",
+    "completion": "<think> The question mentions two pieces of information: the number of roses and the percentage increase in the number of lilies compared to roses. The number of roses is 20. The number of lilies is 3/4 times the number of roses. Next, the question asks for the total amount of money Nadia spent on buying roses and lilies. It states that one rose costs $5, so two roses cost 2*$5=$10. Since one lily costs twice as much as a rose, a lily costs $10*2=$20. The total number of lilies is 3/4 times the number of roses. 3/4 * 20 = 3/4 * 2*$5 = 3/4 * $10 = $7.50. So Nadia spent a total of $10+($7.50) = $17.50 here </think> <answer> $17.50 </answer>",
+    "tokens": 212,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "220": [
+   {
+    "step": 220,
+    "id": "train-4250",
+    "completion": "<think> Firstly, let's determine the total number of students involved. Kingsley's teacher instructed her to find four friends to help her carry chairs. Therefore, there are 5 students in total. Each student carried 5 chairs per trip, and they made 10 trips in total. </think> <answer> 250 chairs </answer>",
+    "tokens": 74,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 220,
+    "id": "train-4250",
+    "completion": "<think> The total number of trips each student made is 10. Each trip carried 5 chairs per student. So, the total number of chairs each student carried in the trips is 10*5=50 chairs. Kingsley made 4 friends to help her. Together, they then carried 50*4=200 chairs to the hall </think> <answer>200 chairs</answer>",
+    "tokens": 90,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "230": [
+   {
+    "step": 230,
+    "id": "train-2929",
+    "completion": "<think> Let's start by adding together the badges that Hermione and Luna have together: 14 + 17 = 31 badges. </think> <answer> Celestia has 83 - 31 = 52 spelling badges </answer>",
+    "tokens": 57,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 230,
+    "id": "train-2929",
+    "completion": "<think> Let's start by adding the number of spelling badges that Hermione and Luna have: 14 + 17 = 31. Since the total number of spelling badges that all three number 83, we can subtract the 31 badges that Hermione and Luna have: 83 - 31 = 52. Hence, Celestia must have the remaining 52 spelling badges. </think> <answer> 52 </answer>",
+    "tokens": 99,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "240": [
+   {
+    "step": 240,
+    "id": "train-1864",
+    "completion": "<think> Let's break down the information given: - In 5 years, Raven will be 4 times as old as Phoebe. - Phoebe is currently 10 years old. If this were the case right now, after 5 years Phoebe will be: 10 + 5 = 15 years old. If in 5 years Raven will be 4 times as old as Phoebe, Raven's age in 5 years will be 4 * 15 = 60 years old. So currently, Raven would be 60 - 5 = 55 years old. </think> <answer> 55 years old </answer>",
+    "tokens": 146,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 240,
+    "id": "train-1864",
+    "completion": "<think> Let's denote Raven's current age as R and Phoebe's current age as P. According to the problem, P = 10. In 5 years, Phoebe's age will be P + 5. In 5 years, Raven's age will be R + 5, and the problem states that Raven's age will be 4 times Phoebe's age in 5 years. So, we can write the equation: R + 5 = 4(P + 5). Substituting P = 10 into the equation, we get: R + 5 = 4(10 + 5) R + 5 = 4(15) R + 5 = 60 R = 60 - 5 R = 55 Therefore, Raven is currently 55 years old. </think> <answer> 55 years </answer>",
+    "tokens": 193,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "250": [
+   {
+    "step": 250,
+    "id": "train-5572",
+    "completion": "<think> Let's denote the total number of presents Alicia received as P. We know that 10 of the presents were in small boxes, and 12 of the presents were in medium boxes. A third of all the presents were in large boxes, which means 2/3 of all the presents were in small and medium boxes combined. This means that 1/3 of all the presents were in large boxes. So, we can write: P/3 = 2/3 P = 2 P = 6 Yes, if the total number of presents Alicia received was 6, then 1/3 of them would be in large boxes, which is 2 presents. </think> <answer> 6 </answer>",
+    "tokens": 153,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 250,
+    "id": "train-5572",
+    "completion": "<think> Let's start by figuring out how many presents Alicia has. We know that 10 presents are in small boxes and 12 are in medium boxes. This gives us a total of 10 + 12 = 22 presents accounted for. A third of all presents are in large boxes. Since these are a third, that means the remaining two-thirds of the presents must be in small and medium boxes combined. If there are 22 presents accounted for by small and medium boxes, then 2/3 * total presents = 22. To find the total number of presents, we need to solve 22 = (2/3) * total presents. We can set up the equation: total presents = 22 * (3/2) = 33. Therefore, Alicia got 33 presents for her birthday. However, since 22 presents are accounted for by small and medium boxes, we have to subtract that number. 33 - 22 = 11. Therefore, there were 11 large presents. The reasoning process is: 1) Calculate total number of presents - 10 (small) + 12 (medium) = 22 2) Difference between total presents - 22 = (2/3) of total presents 3) Equation 2/3 of total presents = 22 4) Therefore, total presents = 22 * (3/2) = 33 5) 22 presents are accounted for by (small and medium). Subtracting them, gives the total presents. So, Alicia got 11 large boxes + 22 small and medium boxes = 33 presents for her birthday. </think> <answer> 33 presents </answer>",
+    "tokens": 375,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "260": [
+   {
+    "step": 260,
+    "id": "train-1653",
+    "completion": "<think> To solve this problem, we first find out the number of chapters Beth has left to read. Since the book has 8 chapters in total and she has already read 2 chapters, the number of chapters left is 8 - 2 = 6. Next, we calculate the rate at which Beth is reading. If she read one chapter in 3 hours, we divide the total chapters she still needs to read (6) by the time it took her to read one chapter (3) to get the time she needs: 6 / 3 = 2 hours. </think> <answer> 2 hours </answer>",
+    "tokens": 132,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 260,
+    "id": "train-1653",
+    "completion": "<think> Beth has read 2 chapters in 3 hours. There are 8 chapters in total. So, for the remaining chapters, she needs to read 8 - 2 = 6 chapters. Since she reads 2 chapters in 3 hours, for 6 chapters, she would take 6 chapters * 3/2 = 9 hours. </think> <answer> 9 hours </answer>",
+    "tokens": 87,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "270": [
+   {
+    "step": 270,
+    "id": "train-6314",
+    "completion": "<think> Let's calculate the number of ripe and unripe peaches day by day. On day 1: 4 ripe, 14 unripe; on day 2: 6 ripe, 12 unripe; on day 3: 9 ripe, 9 unripe; on day 4: 12 ripe, 6 unripe; on day 5: 15 ripe, 1 unripe. After five days, the number of ripe peaches is 15 and the number of unripe peaches is 1. To find the difference, we subtract the number of unripe peaches from the number of ripe peaches: 15 - 1 = 14. Therefore, there are 14 more ripe peaches than unripe peaches in the bowl after five days. </think> <answer> 14 </answer>",
+    "tokens": 187,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 270,
+    "id": "train-6314",
+    "completion": "<think> We're told there is a bowl of 18 peaches. Each day 2 more peaches ripen, so in 5 days, a total of 2 x 5 = 10 ripe peaches. On the third day, 3 ripe peaches are eaten, bringing the total number to 10 - 3 = 7. Therefore there are 7 ripe peaches and 18 - 7 = 11 unripe peaches. The answer is 7 more. </think> <answer>7</answer>",
+    "tokens": 118,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "280": [
+   {
+    "step": 280,
+    "id": "train-2285",
+    "completion": "<think> Kendy transferred $60 to her mom. Half of that amount, which is $60 / 2, was transferred to her sister, which is $30. In total, she transferred $60 + $30 = $90 to her mom and sister. As a result, her account now has $100. Therefore, before the transfer, her account had $100 + $90 = $190. </think> <answer> $190 </answer>",
+    "tokens": 110,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 280,
+    "id": "train-2285",
+    "completion": "<think> Let's denote the total amount of money in Kendy's account before the transaction as \\( X \\). Kendy made two transfers, the first of $60 to her mom. Then, she transferred half of that amount, or $30, to her sister. So, the total amount transferred from her account was $60 + $30 = $90. After these transactions, her account now has $100 left. To find the original amount, we add back the total amount transferred to the remaining balance. Therefore, \\( X - 90 = 100 \\). Solving for \\( X \\), we find \\( X = 100 + 90 = 190 \\). </think> <answer> $190 </answer>",
+    "tokens": 167,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "290": [
+   {
+    "step": 290,
+    "id": "train-4852",
+    "completion": "<think> First, calculate the total cost without any discount: \\(10 \\text{ dollars/month} \\times 12 \\text{ months} = 120 \\text{ dollars} \\). Then, calculate the discount for an annual subscription: \\(20\\% \\times 120 = 20 \\text{ dollars} \\). Subtract the discount from the total cost to find the amount paid: \\(120 \\text{ dollars} - 20 \\text{ dollars} = 100 \\text{ dollars} \\). </think> <answer> $100 </answer>",
+    "tokens": 132,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 290,
+    "id": "train-4852",
+    "completion": "<think> The monthly subscription is $10. An annual subscription would be 12 * $10 = $120. With the 20% discount, $120 * .2 = $24 discount. The total that you pay is $120 - $24 = $96. </think> <answer>$96 </answer>",
+    "tokens": 80,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "300": [
+   {
+    "step": 300,
+    "id": "train-6942",
+    "completion": "<think> Let's denote the number of kangaroos as \\( K \\) and the number of goats as \\( G \\). According to the problem, Joe has 23 kangaroos, so:\n\n\\[ K = 23 \\]\n\nJoe has three times as many goats as kangaroos, so:\n\n\\[ G = 3 \\times K = 3 \\times 23 = 69 \\]\n\nNow, to find the total number of legs, we can multiply the number of each animal by the number of legs each would have:\n\nKangaroos: Each kangaroo leg is two (since kangaroos have two legs), so:\n\n\\[ \\text{Legs from kangaroos} = 23 \\times 2 = 46 \\]\n\nGoats: Each goat leg is four, so:\n\n\\[ \\text{Legs from goats} = 69 \\times 4 = 276 \\]\n\nNow, let's add these together to get the total number of legs:\n\nTotal legs = 46 + 276 = 322 \\</think>\n\n<answer> 322 </answer>",
+    "tokens": 241,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 300,
+    "id": "train-6942",
+    "completion": "<think> We know that kangaroos have 2 legs each and goats have 4 legs each. We also know that Mark has 23 kangaroos and three times as many goats. Three times as many goats as kangaroos means 23x3=78. The total number of legs is equal to the number of kangaroos times two (for each kangaroo) plus the number of goats times four (for each goat). This is 23x2+78x4=642 </think> <answer> 642 </answer>",
+    "tokens": 123,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "310": [
+   {
+    "step": 310,
+    "id": "train-4564",
+    "completion": "<think> Let's denote the number of hoodies Fiona owns as \\( F \\). According to the problem, Casey owns two more hoodies than Fiona, so Casey owns \\( F + 2 \\) hoodies. Together, they own eight hoodies. Therefore, we can set up the following equation: \\( F + (F + 2) = 8 \\). Combining like terms gives us \\( 2F + 2 = 8 \\). To solve for \\( F \\), we subtract 2 from both sides to get \\( 2F = 6 \\). Dividing both sides by 2 results in \\( F = 3 \\). Therefore, Fiona owns 3 hoodies. </think> <answer> Fiona owns 3 hoodies. </answer>",
+    "tokens": 161,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 310,
+    "id": "train-4564",
+    "completion": "<think> Let's set up an equation to represent the situation. Let \\( F \\) be the number of hoodies Fiona owns, and \\( C \\) be the number of hoodies Casey owns. We know two things: \\( F + C = 8 \\) and \\( C = F + 2 \\). We can substitute the second equation into the first equation to solve for \\( F \\): \\( F + (F + 2) = 8 \\), which simplifies to \\( 2F + 2 = 8 \\). Subtract 2 from both sides: \\( 2F = 6 \\). Divide by 2: \\( F = 3 \\). So Fiona owns 3 hoodies. </think> <answer>3 </answer>",
+    "tokens": 159,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "320": [
+   {
+    "step": 320,
+    "id": "train-377",
+    "completion": "<think> The length of the first CD is 1.5 hours. The second one is also 1.5 hours. So, the first and second CDs together are 1.5 + 1.5 = 3 hours. The third CD is twice the length of the first two, so it is 2 * 1.5 = 3 hours. Together, the three CDs are 3 + 3 = 6 hours. </think> <answer>6 hours</answer>",
+    "tokens": 104,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 320,
+    "id": "train-377",
+    "completion": "<think> First, let's find the length of the last CD. It is twice the length of the other CDs, so it is 1.5 hours x 2 = 3 hours long. </think> \n\n<think> Now, let's add the length of all three CDs together. The first two CDs are 1.5 hours x 2 = 3 hours long. Adding the length of the last CD to this, we get 3 + 3 = 6 hours in total. </think> \n\n<answer> 6 hours </answer>",
+    "tokens": 118,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "330": [
+   {
+    "step": 330,
+    "id": "train-5896",
+    "completion": "<think> There are 6 girls and 8 boys in the school play. So there are a total of 6+8 = 14 kids. Since each kid has two parents attending the premiere, there will be 14*2= 28 parents in the auditorium. </think> <answer> 28 </answer>",
+    "tokens": 73,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 330,
+    "id": "train-5896",
+    "completion": "<think> Each child has 2 parents, and there are a total of 6 girls + 8 boys = 14 children in the school play. Therefore, there will be 14 children x 2 parents = 28 parents in the auditorium. </think> <answer> 28 </answer>",
+    "tokens": 68,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "340": [
+   {
+    "step": 340,
+    "id": "train-3110",
+    "completion": "<think> Mrs. Lopez will need one adult ticket for herself, 1 adult ticket for her husband, 2 senior citizen tickets for her parents, and 3 children's tickets, for a total of 1 + 1 + 2 + 3 = 7 tickets. At an adult ticket price of $11, she will need to spend 7 * 11 = $77 on adult tickets. At an adult ticket price of $8, she will need to spend 2 * 9 = $18 on senior citizen tickets. At a children's ticket price of $8, she will need to spend 3 * 8 = $24 on children's tickets. In total, Mrs. Lopez will need to spend 77 + 18 + 24 = $119 to buy everyone's tickets. </think> <answer> $119 </answer>",
+    "tokens": 189,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 340,
+    "id": "train-3110",
+    "completion": "<think> Let  be the number of adult tickets,  be the number of children\u2019s tickets, and  be the number of senior citizen tickets. In this scenario, the total cost of adult tickets Mrs. Lopez will purchase is equal to adult ticket price times adult tickets count:  = 11 adults * adult tickets count. Similarly, the total cost of children\u2019s tickets Mrs. Lopez will purchase equals cost of children ticket times children tickets count:  = 8 childrens  = 3 childrens * children  = 8. The total cost of senior citizen tickets Mrs. Lopez will purchase equals cost of senior citizen ticket times senior citizen tickets count:  = 9 senior citizens  = 2 senior citizens * senior  = 18 </think> <answer>157 dollars</answer>",
+    "tokens": 167,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "350": [
+   {
+    "step": 350,
+    "id": "train-369",
+    "completion": "<think> Monika spent $250 at the mall. Then she went to the movies where she watched 3 movies, each costing $24, so 3 * $24 = $72 for the movies. On her way home, she bought 20 bags of beans, each costing $1.25, thus 20 * $1.25 = $25 per bag, totaling $25 * 20 = $50. So the total cost of Monika's day at the mall, movies and the farmer's market is $250 + $72 + $50 = $372. </think> <answer> $372 </answer>",
+    "tokens": 151,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 350,
+    "id": "train-369",
+    "completion": "<think> We need to sum up all the costs. The trip to the mall costs $250. For the movies, Monika watched 3 movies, each costing $24, so the total cost for the movies is 3 * $24 = $72. At the farmer's market, she bought 20 bags of beans at $1.25 each, so the total cost for the beans is 20 * $1.25 = $25. The money Monika spent is $250 for the mall and $72 for the movies, added to $25 for the beans, which is $250 + $72 + $25 = $347. </think> <answer> $347 </answer>",
+    "tokens": 166,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "360": [
+   {
+    "step": 360,
+    "id": "train-6569",
+    "completion": "<think> The cost per person is $147, but since they have a discount of $14 each, the effective cost for each person is $147 - $14 = $133. Since there are two of them, the total cost of the trip is $133 * 2 = $266. </think> <answer> $266 </answer>",
+    "tokens": 86,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 360,
+    "id": "train-6569",
+    "completion": "<think> First, let's calculate the original total cost for the trip without any discounts. Since there are two people, the original total cost would be \\( 2 \\times 147 = 294 \\) dollars. However, they each get a $14 discount, so the total discount for both of them is \\( 2 \\times 14 = 28 \\) dollars. To find the total cost after the discount, we subtract the total discount from the original total cost: \\( 294 - 28 = 266 \\) dollars. </think> <answer> 266 dollars </answer>",
+    "tokens": 137,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "370": [
+   {
+    "step": 370,
+    "id": "train-861",
+    "completion": "<think> In an 8 hour day, there is 8 * 0.5 = 4 visits. Thus, the dentists gives away 4 * 2 = 8 toothbrushes per day. So, in a 5 day work week, he gives away 8 * 5 = 40 toothbrushes </think> <answer> 40 </answer>",
+    "tokens": 82,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 370,
+    "id": "train-861",
+    "completion": "<think> The dentist takes 0. 5 hours per visit and works for 8 hours, meaning he treats 8 / 0. 5 = 16 patients per day. He gives away 2 toothbrushes for every patient, so he gives away 16 x 2 = 32 toothbrushes a day. In a 5 day week, he gives away 32 x 5 = 160 toothbrushes </think> <answer>160 toothbrushes</answer>",
+    "tokens": 111,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "380": [
+   {
+    "step": 380,
+    "id": "train-3853",
+    "completion": "<think> A full cheesecake contains 2800 calories and each slice contains 350 calories. To find out how many slices a full cheesecake contains, we divide the total calories by the calories per slice: 2800 / 350 = 8 slices. Now that we know a full cheesecake contains 8 slices, we can find out how many slices Kiley ate by multiplying the number of slices in a full cheesecake by the percentage she ate, which is 25% or 0.25: 8 * 0.25 = 2 slices. Kiley ate 2 slices of cheesecake. </think> <answer>2 slices</answer>",
+    "tokens": 149,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 380,
+    "id": "train-3853",
+    "completion": "<think> We start by calculating the total slices of cheesecake in the whole cheesecake. Since each slice contains 350 calories, and the total calories in the cheesecake is 2800, we can calculate the total number of slices by dividing the total calories by the calories per slice: 2800 / 350 = 8. This means the whole cheesecake consists of 8 slices. Next, we need to find out how many slices Kiley ate. Since Kiley ate 25% of the cheesecake, we calculate 25% of the total slices: 8 * 0.25 = 2. This means Kiley ate 2 slices of the cheesecake. </think> <answer> 2 slices </answer>",
+    "tokens": 164,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "390": [
+   {
+    "step": 390,
+    "id": "train-2281",
+    "completion": "<think> First, we need to calculate the total pancakes for the girls. There are 4 girls (Willow's daughter and 3 friends), each wanting 1.5 servings. So, \\(4 \\times 1.5 = 6\\) servings for the girls. Willow's son wants 3 servings. So, in total, Willow needed \\(6 + 3 = 9\\) servings of pancakes. Since one serving is 4 pancakes, \\(9 \\times 4 = 36\\) pancakes. </think> <answer> 36 pancakes </answer>",
+    "tokens": 120,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 390,
+    "id": "train-2281",
+    "completion": "<think> First, we need to determine the total number of pancakes needed for all the girls. Since each girl wants a serving and a half of pancakes, and there are 4 girls, the total number of pancakes for the girls is (4+0.5)*4 = 18 pancakes. Willow's son wants 3 servings of pancakes, so he needs 3*4 = 12 pancakes. Therefore, the total number of pancakes Willow needs to make is 18+12 = 30 pancakes. </think> <answer> 30 </answer>",
+    "tokens": 121,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "400": [
+   {
+    "step": 400,
+    "id": "train-4026",
+    "completion": "<think> Let's calculate the number of silver dollars each person has. First, we know that Mr. Chiu has 56 silver dollars. </think> <answer> 127 </answer>",
+    "tokens": 44,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 400,
+    "id": "train-4026",
+    "completion": "<think> let's break it down </think> <answer> 174 </answer>",
+    "tokens": 21,
+    "correctness": 0.0,
+    "format": 1.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "410": [
+   {
+    "step": 410,
+    "id": "train-6903",
+    "completion": "<think> Hearty has 3 + 5 = 8 packages of beads. Since each package has 40 beads, there are 8 * 40 = 320 beads in all </think> <answer>320 </answer>",
+    "tokens": 55,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 410,
+    "id": "train-6903",
+    "completion": "<think> First, calculate the total number of blue beads: 3 packages * 40 beads/package = 120 beads. Next, calculate the total number of red beads: 5 packages * 40 beads/package = 200 beads. Lastly, add the total number of blue and red beads together: 120 beads + 200 beads = 320 beads. </think> <answer> 320 beads </answer>",
+    "tokens": 100,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "420": [
+   {
+    "step": 420,
+    "id": "train-5446",
+    "completion": "<think> Calculate the time for the even-numbered floors: 5 even-numbered floors * 15 seconds each = 75 seconds. Calculate the time for the odd-numbered floors: 4 odd-numbered floors * 9 seconds each = 36 seconds. Add both amounts to get the total time: 75 seconds + 36 seconds = 111 seconds. Convert the total time to minutes: 111 seconds / 60 = 1 minute 51 seconds. </think> <answer> 1 minute and 51 seconds </answer>",
+    "tokens": 125,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 420,
+    "id": "train-5446",
+    "completion": "<think> The building has 10 floors, so we need to go up 9 floors (since the first floor doesn't require entering the building). We can break up the stairs into two groups based on whether the floors are odd or even. For the first group of 5 floors (floors 2, 4, 6, 8, 10), it will take 5 numbers * 9 seconds each = 45 seconds. For the second group of 5 floors (floors 1, 3, 5, 7, 9), it will take 5 numbers * 15 seconds each = 75 seconds. Adding these amounts gives 45 seconds + 75 seconds = 120 seconds. Converting to minutes, we have 120 seconds / 60 = 2 minutes. </think> <answer> 2 minutes </answer>",
+    "tokens": 192,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "430": [
+   {
+    "step": 430,
+    "id": "train-4915",
+    "completion": "<think> First, we need to determine the amount of cream used, which is half a cup. Known that a full cup of cream contains 88 grams of fat, we calculate half a cup by dividing 88 by two: 88 / 2 = 44 grams of fat in half a cup of cream. Somewhere in the recipe, Perry added this 44 grams of fat into the dish. This means the total amount of fat added to the recipe is 44 grams. As the recipe serves four people, we then calculate the grams of fat per serving by the total grams of fat amount divided by the number of people served: 44 / 4 = 11 grams of fat per person. </think> <answer> 11 grams of fat </answer>",
+    "tokens": 167,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 430,
+    "id": "train-4915",
+    "completion": "<think> Each cup of cream contains 88 grams of fat. Since Perry added a half cup of cream, he added 88 * 0.5 = 44 grams of fat. Since the recipe serves four people and the creamed had 44 grams of fat, each serving got 44/4 = 11 grams of fat </think> <answer> 11 grams </answer>",
+    "tokens": 88,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ],
+  "434": [
+   {
+    "step": 434,
+    "id": "train-6161",
+    "completion": "<think> Let's start by defining the earnings of the individuals. Let T be Terrence's earnings, Jer's be J, and Emilee's be E. We are given: T = $30, and J = T + $5. The total wage of Terrence, Jermaine, and Emilee is $90: T + J + E = $90. We shall calculate Emilee's earnings by plugging in the defined expressions. We substitute T in J's expression: J = T + $5, therefore J = $30 + $5 = $35. We now substitute T and J in the total wage expression: T + J + E = $90. Plugging the values of T and J, this reduction yields: $30 + $35 + E = $90. Combining the terms that share a common value, we get: $65 + E = $90, hence, E = $90 - $65 = $25. Emilee earned $25. </think> <answer> $25 </answer>",
+    "tokens": 232,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   },
+   {
+    "step": 434,
+    "id": "train-6161",
+    "completion": "<think> Let's first calculate how much Jermaine earns. We know that Terrence earns $30 and Jermaine earns $5 more than Terrence. So, J = 30 + 5 = $35. Next, let's calculate Emilee's earnings using the total amount earned by all three, which is $90. T + J + E = 90, so 30 + 35 + E = 90. Therefore, the amount Emilee earns is E = 90 - 30 - 35, which gives E = $25. </think> <answer>Emilee earns $25. </answer>",
+    "tokens": 145,
+    "correctness": 1.0,
+    "format": 1.0,
+    "strict_correctness": 1.0
+   }
+  ]
+ },
+ "most_cjk_step": 10,
+ "most_cjk_examples": [
+  {
+   "step": 10,
+   "id": "train-353",
+   "completion": "<think> Let's first calculate how much each piece of furniture costs. The total amount paid is $20,700 and the total number of pieces is 150. So, the cost per piece is $20,700 / 150 pieces = $134. Since Sally's Woodworking couldn't have made such a mistake if the prices had been as advertised, Sally's Woodworking has to reimburse Remy the overcharged amount. </think><answer>$20,700 - ($20,700 / 150) x 150 = $750\u5e94\u6536\u8d26\u6b3e reimburse;\u5e94\u6536\u8d26\u6b3e\u8d54\u507f\u548c\u4e49\u52a1\u5c5e\u4e8e\u7ecf\u8425\u95ee\u9898\u800c\u4e0d\u662f\u6cd5\u5f8b\u77e5\u8bc6\u7684\u95ee\u9898</answer>",
+   "tokens": 151,
+   "correctness": 0.0,
+   "format": 0.0,
+   "strict_correctness": 0.0
+  },
+  {
+   "step": 10,
+   "id": "train-5714",
+   "completion": "<think> To find out how many jalapeno peppers the Sandwich Shop needs for an 8-hour day, we first need to calculate how many jalapeno peppers are in one sandwich. There are 4 strips of jalapeno pepper, 1 sausage patty, and a tablespoon of Stephen's famous special sauce, so we need 5 jalapeno pepper strips. Each jalapeno pepper makes 8 slices, so we need 80 slices of jalapeno pepper to make one sandwich. A sandwich is served every 5 minutes, so in 8 hours, there are 144 intervals of 5 minutes. This means the Sandwich Shop needs 80 aperture to slices of jalapeno pepper times 144 intervals. That is 9120 slices in total, each of which requires 80 jalapeno pepper strips, for a total of 72,960 strips of jalapeno pepper. We want to convert the number of spam strips we need to the number of jalapeno peppers. An 80-slice jalapeno pepper is 80/80 strips. Therefore, we need 5.5 non-spam pruksap down to find out how many strips need to be determined. 80 Indispensable fed on to jelly squares for the main part of the pepper. A sandwich serves a customer who is ready to choose a pepper strip from the amounts.\u675e\u9700\u8981 a Consumption update. To find out how many of them are needed for a day, they need 80Current intervals for determining a jam in a day of \\(144 \\times 5\\) by the Sandwich Shop. That's 45. the number of steps to the material rise. </think> <answer> 72,960 strips of pepper are required given the given day. </answer>",
+   "tokens": 388,
+   "correctness": 0.0,
+   "format": 1.0,
+   "strict_correctness": 0.0
+  }
+ ]
+}

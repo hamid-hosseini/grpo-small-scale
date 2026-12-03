@@ -1,0 +1,926 @@
+{
+ "rule": "first two completions at every 10th generation step and the last; first two CJK completions at the step with the most CJK completions",
+ "every_10th_step": {
+  "0": [
+   {
+    "step": 0,
+    "id": "train-4407",
+    "completion": "To solve this problem, let's break it down into smaller steps and then use the given reasoning to find the answer.\n\n1. **Calculate the number of pins added per person per month:**\n   - Reese joined the group.\n   - Members contribute an average of 10 pins per day.\n   - There are 30 days in a month, so each day, a group member contributes \\(10 \\times 30 = 300\\) pins.\n   - There are 20 people in the group.\n   - So, each person contributes \\(300 \\times 20 = 6000\\) pins in a month.\n\n2. **Calculate the number of pins deleted per person per month:**\n   - The group owner deletes older pins at the rate of 5 pins per week per person.\n   - There are 4 weeks in a month, so each person deletes \\(5 \\times 4 = 20\\) pins per month.\n\n3. **Calculate the net number of pins added per person per month:**\n   - Net pins added per month: \\(6000 - 20 = 5980\\) pins.\n\n4. **Calculate the total number of pins added to the group over the month:**\n   - Total added pins for 1 month: \\(5980 \\times 30 = 179400\\).\n\n5. **Calculate the total number of pins in the group after adding pins:**\n   - Total pins after a month: \\(1000 + 179400 = 180400\\).\n\nThus, the total number of pins after Reese had been a member for a month is 18,0400.",
+    "tokens": 365,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 0,
+    "id": "train-4407",
+    "completion": "To determine the number of pins after Reese has been a member for a month, we need to consider both Reese's contribution and the pin deletion rate of the group. Here's the step-by-step reasoning:\n\n1. **Reese's Pin Contribution**: Reese makes an average of 10 pins per day.\n2. **Pin Deletion Rate**: The group owner deletes 5 pins per week per person, making the total yearly deletion rate (for one person) 30 pins per week. Therefore, the total yearly deletion rate for the group is \\(30 \\times 7 = 210\\) pins.\n3. **Pin Usage**: Since Reese joins the group, the total number of new pins added per month will be his weekly contributions multiplied by the number of days in a month. There are approximately 30 days in a month, so he adds \\(10 \\times 30 = 300\\) new pins per month.\n4. **Net Change Calculation**: Each of Reese's new pins is deleted at 5 pins per week. Therefore, the net number of new pins that contribute to the group's size is \\(300 \\times 5 = 1500\\) new pins per month. The total number of pins in the group after a month would therefore be \\(1000 - 1500 = -500\\) pins.\n5. **Result**: Since it is impossible to have a negative number of pins, it suggests that Reese's contributions in addition to his new pins from the previous month would not have been enough to increase the group's size even slightly beyond a point beyond which Pin Deletion would start reducing the group's size.\n\nTherefore, after a month, the total number of pins in the group would be \\(\\boxed{0}\\).",
+    "tokens": 371,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "10": [
+   {
+    "step": 10,
+    "id": "train-6862",
+    "completion": "To solve this problem, we need to find the total revenue generated from the concert, then divide this by the number of band members to find out how much each member got from the concert.\n\nFirst, let's calculate the ticket revenue:\nThe concert ticket price is $30.\nThe band gets 70% of the ticket price.\nTo find out what 70% of $30 is:\n$$30 \\times \\frac{70}{100} = 30 \\times 0.7 = 21$$\nThe total revenue for the concert is $21 x 500 = $10500.\n\nNow, we calculate the amount each band member got:\nThere are 4 members in the band, so each band member's share is:\n$$\\frac{10500}{4} = \\$2625$$\n\nEach band member got $2625 from the concert.",
+    "tokens": 197,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 10,
+    "id": "train-6862",
+    "completion": "In order to determine how much each band member received from the concert, we first need to establish the total ticket sales and distribute it according to the band's percentage.\n\nFirst, let's find the amount collected from ticket sales:\n\\[ \\text{Total ticket sales} = \\text{Number of attendees} \\times \\text{Percentage of ticket price} \\]\n\\[ \\text{Total ticket sales} = 500 \\times 0.70 \\]\n\\[ \\text{Total ticket sales} = 350 \\]\n\nNext, let's calculate the total amount of money gained from ticket sales for the band:\n\\[ \\text{Total band ticket sales} = \\text{Total ticket sales} \\]\n\nThis gives us:\n\\[ \\text{Total band sales} = 350 \\]\n\nSince there are 4 members of the band, each band member would receive:\n\\[ \\text{Band member share} = \\frac{\\text{Total band sales}}{\\text{Number of members}} \\]\n\nTherefore, each band member paid:\n\\[ \\text{Band member share} = \\frac{350}{4} \\]\n\\[ \\text{Band member share} = 87.5 \\]\n\nRounding, each band member paid $87.50.",
+    "tokens": 266,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "20": [
+   {
+    "step": 20,
+    "id": "train-1508",
+    "completion": "First, let's determine how many frames Dorothy sells. Jemma sells 400 frames and sells twice as many as Dorothy, so Dorothy sells 400/2 = 200 frames.\n\nNext, we need to find out how much Jemma makes from selling one frame. Jemma sells each frame for 5 dollars.\n\nWe can calculate Dorothy's earnings from her frames as well:\nDorothy sells 200 frames at 5 dollars each, so her earnings are 200 * 5 = 1000 dollars.\n\nNow, we combine the earnings from both Jemma and Dorothy:\nJemma's earnings + Dorothy's earnings = 500 + 1000 = 1500 dollars.\n\nTherefore, they made a total of 1500 dollars from the sale of the glass frames.",
+    "tokens": 177,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 20,
+    "id": "train-1508",
+    "completion": "To find out how much Dorothy and Jemma made together from the sale of the glass frames, we'll first determine the selling prices of each of them, then calculate the earnings for each, and finally add those earnings together.\n\n1. **Determine Dorothy's Selling Price:**\n\n   Dorothy effectively sells the frames at half the price Jemma sells them. \n   - Dorothy sells each frame at half the price of Jemma.\n   - Jemma sells each frame at 5 dollars each independently.\n\n   Since Jemma sells two frames per day, and Dorothy sells each frame at half that amount, each frame she sells would cost Jemma:\n\n   \\[\n   \\text{Jemma's price per frame} = \\frac{5 \\text{ dollars}}{2} = 2.5 \\text{ dollars per frame}\n   \\]\n\n   Therefore, each frame Dorothy sells for:\n\n   \\[\n   \\text{Dorothy's price per frame} = \\frac{2.5 \\text{ dollars}}{2} = 1.25 \\text{ dollars per frame}\n   \\]\n\n2. **Calculate Jemma's Sales for 400 Frames:**\n\n   Since jemma sells 400 frames:\n\n   \\[\n   \\text{Jemma's total money} = 400 \\times 5 = 2000 \\text{ dollars}\n   \\]\n\n3. **Calculate Dorothy's Sales for 400 Frames:**\n\n   \\[\n   \\text{Dorothy's total money} = 400 \\times 1.25 = 500 \\text{ dollars}\n   \\]\n\n4. **Calculate Together's Total Money:**\n\n   Add Jemma's and Dorothy's sales together:\n\n   \\[\n   \\text{Total money} = 2000 \\text{ dollars} + 500 \\text{ dollars} = 2500 \\text{ dollars}\n   \\]\n\nTherefore, the total money made by Jemma and Dorothy together from the sale of the glass frames is 2500 dollars.",
+    "tokens": 436,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "30": [
+   {
+    "step": 30,
+    "id": "train-860",
+    "completion": "First, we need to determine how much each person owes whom whom each of the others owes.\n\nFrom the information:\n- Earl owes Fred $28, Fred owes Greg $32, and Greg owes Earl $40.\n\nWe know the total amounts owed by all three creditors, so we can find the total amounts owed by each person.\n1. Earl owes Fred: $28\n   Fred owes Greg: $32\n   Fred owes Earl: $40\n\nLet's denote the amounts as follows:\n- Earl owes Fred $28 means Earl owes Fred 28 dollars.\n- Fred owes Greg $32 and vice versa.\n- Greg owes Earl 40 dollars.\n\nWe create the following equations based on the provided information:\n\nTed (one of the three individuals) owes Kit Hamon $18. Aha for Diana: $10.\n\nGiven that each person owes their corresponding positive non-zero amount of their money, we can summarize the payoffs:\n\nConnie owes Judy an equal sum as when Connie owes separately. But consider the amount owed differently here.\nFor a challenge version, considering they don't owe to each other directly and equate provides:\nThe total Jack has, setting terms making further concession optional.\n\nJack gives Frodo Midnight Debt: $30. Frodo heals Lulu using Connie\u2019s.\n\nWhoever's frugal brother decides has money back. \n\nFrom Boxes-A:\n- Person-Dear costs: Rs 60.\n\nBalance \\( = 7Rs, \\) Curtains Offset}:\nEach house after balancing together yields dollars.\n\nConsider(listing out problem leaving formula to give Thursday as per finding undersatemed venture of circumstances:\n\nFarrah neeed directly {'Balanced total': 50, 'Must pay: 0'.\n\nIn conclusion if business routine adequately addressed, gaining total funds remain constant Quran relations.\n\nBox (x variable would actually solve):\nBox_43 = [Connie plus Jada equitable financial \u00bb. Hence furthetr+xkquottanr60. Finding tight\u05d5UNCTION.\nBox postage can support accurately balancing muly Excel number,\n)\n\nTotal money Alex in Farcen KC$ 183 chickens.');\n\nGross Jack net of 5 Activities (as Box consolidation dictate:\n\nOnto friendly and avoid balance shifting that contains external checkpoints useful correctly loan balance adjustments adjustments would solve without following direct conflict clarifications,\nSummarizing strategy: Boxing up financial support into simpler transactions spot, cross clearing items monetary, address external disruptions or discrepancies, \nFor practical making nimble optimised approach for maintaining and presentation related facilitating for realistic financial balance adjustments which fit practical levels supports general understanding:\nTotal accounted amounted to 90 dollars.\");\n \n\nGleefully jumping upon buzzer-boomb although Samuel potentially simultaneously mon song-less solution investigative.",
+    "tokens": 566,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 30,
+    "id": "train-860",
+    "completion": "To determine how much each person will have after the debts are paid, we need to follow these steps:\n\n1. Calculate Earl's new account balance after receiving the debt from Fred.\n2. Calculate Fred's new account balance after receiving the debt from Greg.\n3. Calculate Greg's new account balance after receiving the debt from Earl.\n4. Sum the new balances of Earl and Fred to find out how much they will have together.\n\nLet's go through each step in detail:\n\n1. **Earl's new account balance:**\n   - Original amount with Earl: $90\n   - Earl owes Fred $28, so Earl's new balance is:\n     \\[\n     90 - 28 = 62\n     \\]\n\n2. **Fred's new account balance:**\n   - Original amount with Fred: $48\n   - Fred owes Greg $32, so Fred's new balance is:\n     \\[\n     48 - 32 = 16\n     \\]\n\n3. **Greg's new account balance:**\n   - Original amount with Greg: $36\n   - Greg owes Earl $40, so Greg's new balance is:\n     \\[\n     36 - 40 = -4\n     \\]\n   Since Greg owes more money than he currently has and also owes Earl, Greg cannot pay Earl directly. Instead, Greg must forgive Fred:\n\n4. **Final amount calculation:**\n   - Greg's new balance after forgiving Fred:\n     \\[\n     36 - 40 = -4\n     \\]\n   John cannot pay Greg directly, so Greg still owes Fred $40.\n\n   Now, let's sum the new amounts:\n   - Earl's new account balance: $62\n   - Fred's new account balance: $16\n   - Greg's new account balance after forgiving Fred: $-4 (since Greg still owes Earl $40)\n\nTherefore, the total amount Greg and Earl will have together after all debts are paid is:\n\\[\n62 + 16 + (-4) = 74\n\\]\n\nSo, the answer is:\n\\[\n\\boxed{74}\n\\]",
+    "tokens": 454,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "40": [
+   {
+    "step": 40,
+    "id": "train-6063",
+    "completion": "To determine how many people Megan can feed, we need to follow these steps:\n\n1. **Calculate the total time in minutes that Megan has:**\n   Megan spends 2 hours preparing dishes. \n   - There are 60 minutes in an hour.\n   \\[\n   2 \\text{ hours} \\times 60 \\text{ minutes/hour} = 120 \\text{ minutes}\n   \\]\n\n2. **Determine how many dishes Megan can prepare in 120 minutes:**\n   Each dish takes 20 minutes to prepare.\n   \\[\n   \\frac{120 \\text{ minutes}}{20 \\text{ minutes/dish}} = 6 \\text{ dishes}\n   \\]\n\n3. **Calculate the total number of people Megan can feed:**\n   Each dish can feed 5 people.\n   \\[\n   6 \\text{ dishes} \\times 5 \\text{ people/dish} = 30 \\text{ people}\n   \\]\n\nThus, Megan can feed \\(\\boxed{30}\\) people with these dishes.",
+    "tokens": 229,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 40,
+    "id": "train-6063",
+    "completion": "To determine how many people Megan can feed with the dishes she prepares, we first need to calculate the total time she has spent preparing the dishes and then figure out how many dishes she can prepare within that time.\n\n1. Convert the time Megan spends preparing dishes from hours to minutes:\n   \\[\n   2 \\text{ hours} \\times 60 \\text{ minutes/hour} = 120 \\text{ minutes}\n   \\]\n\n2. Determine how many dishes she can prepare in 120 minutes:\n   Since each dish takes 20 minutes to prepare, we divide the total preparation time by the time per dish:\n   \\[\n   \\frac{120 \\text{ minutes}}{20 \\text{ minutes/dish}} = 6 \\text{ dishes}\n   \\]\n\n3. Calculate how many people 6 dishes can feed:\n   Since each dish can feed 5 people, we multiply the number of dishes by the number of people each dish can feed:\n   \\[\n   6 \\text{ dishes} \\times 5 \\text{ people/dish} = 30 \\text{ people}\n   \\]\n\nThus, the number of people Megan can feed is \\(\\boxed{30}\\).",
+    "tokens": 258,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "50": [
+   {
+    "step": 50,
+    "id": "train-3275",
+    "completion": "To determine how much Pierre ate, we first need to find out how much cake Nathalie ate. Since a whole cake is 400 grams and it is divided into 8 equal parts, each part is:\n\n\\[\n\\frac{400 \\text{ grams}}{8} = 50 \\text{ grams}\n\\]\n\nNathalie eats one-eighth of the cake, so she eats:\n\n\\[\n\\frac{50 \\text{ grams}}{8} = 6.25 \\text{ grams}\n\\]\n\nPierre eats double what Nathalie ate, so Pierre eats:\n\n\\[\n2 \\times 6.25 \\text{ grams} = 12.5 \\text{ grams}\n\\]\n\nThus, the amount of cake Pierre ate is:\n\n\\[\n\\boxed{12.5}\n\\]",
+    "tokens": 177,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 50,
+    "id": "train-3275",
+    "completion": "To determine how much Pierre ate, we need to follow these steps:\n\n1. Identify the total weight of the cake.\n2. Determine how much of the cake Nathalie ate.\n3. Calculate the weight of the cake that Pierre ate.\n\nFirst, we know that the total weight of the cake is 400 grams, and it is divided into eight equal parts. Therefore, the weight of each part is:\n\\[ \\frac{400 \\text{ grams}}{8} = 50 \\text{ grams} \\]\n\nNathalie eats one-eighth of the cake. So, the weight of the cake Nathalie ate is:\n\\[ 50 \\text{ grams} \\times \\frac{1}{8} = \\frac{50}{8} = 6.25 \\text{ grams} \\]\n\nPierre eats double what Nathalie ate. So, the weight of the cake Pierre ate is:\n\\[ 6.25 \\text{ grams} \\times 2 = 12.5 \\text{ grams} \\]\n\nThus, Pierre ate \\(\\boxed{12.5}\\) grams.",
+    "tokens": 237,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "60": [
+   {
+    "step": 60,
+    "id": "train-1607",
+    "completion": "To determine how much money Jean has, we can set up a system of equations based on the information given.\n\nLet's define the variables:\n- Let \\( J \\) be the amount of money Jane has.\n- Then Jean has \\( 3J \\) money because Jean has three times as much money as Jane.\n\nAccording to the problem, the combined total of their money is $76. Therefore, we can write the equation:\n\\[ J + 3J = 76 \\]\n\nCombining like terms, we get:\n\\[ 4J = 76 \\]\n\nTo find \\( J \\), we divide both sides of the equation by 4:\n\\[ J = \\frac{76}{4} \\]\n\\[ J = 19 \\]\n\nSo, Jane has $19. Since Jean has three times as much money as Jane, we can find Jean's amount of money by multiplying \\( J \\) by 3:\n\\[ 3J = 3 \\times 19 = 57 \\]\n\nTherefore, Jean has \\(\\boxed{57}\\) dollars.",
+    "tokens": 225,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 60,
+    "id": "train-1607",
+    "completion": "Let's define the amount of money Jean has as \\( J \\) and the amount of money Jane has as \\( K \\). According to the problem, Jean has three times as much money as Jane, so we can write the relationship as:\n\\[ J = 3K \\]\n\nWe also know that the total amount of money they have together is $76. Therefore, we can write the second equation as:\n\\[ J + K = 76 \\]\n\nNow we substitute the expression for \\( J \\) from the first equation into the second equation:\n\\[ 3K + K = 76 \\]\n\\[ 4K = 76 \\]\n\\[ K = \\frac{76}{4} \\]\n\\[ K = 19 \\]\n\nNow that we know Jane has $19, we can find out how much money Jean has by substituting \\( K \\) back into the first equation:\n\\[ J = 3K \\]\n\\[ J = 3 \\times 19 \\]\n\\[ J = 57 \\]\n\nTherefore, Jean has \\(\\boxed{57}\\) dollars.",
+    "tokens": 230,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "70": [
+   {
+    "step": 70,
+    "id": "train-2831",
+    "completion": "To determine how many schools Mandy was accepted to, we can follow these steps:\n\n1. Calculate the number of schools Mandy applied to.\n   \\[\n   \\text{Number of schools applied to} = \\frac{1}{3} \\times 42 = 14\n   \\]\n\n2. Calculate the number of schools Mandy was accepted to.\n   \\[\n   \\text{Number of schools accepted} = \\frac{1}{2} \\times 14 = 7\n   \\]\n\nThus, the number of schools Mandy was accepted to is \\(\\boxed{7}\\).",
+    "tokens": 127,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 70,
+    "id": "train-2831",
+    "completion": "To determine how many schools Mandy was accepted to, we need to follow these steps:\n\n1. Calculate the number of schools Mandy applied to.\n2. Calculate the number of schools Mandy was accepted to.\n\nFirst, we find out how many schools Mandy applied to. Since she applied to \\(\\frac{1}{3}\\) of the schools she researched, and she researched 42 schools, we have:\n\\[\n\\text{Number of schools applied to} = \\frac{1}{3} \\times 42 = 14\n\\]\n\nNext, we find out how many schools Mandy was accepted to. Since she was accepted to half of the schools where she applied, we have:\n\\[\n\\text{Number of schools accepted to} = \\frac{1}{2} \\times 14 = 7\n\\]\n\nTherefore, the number of schools Mandy was accepted to is \\(\\boxed{7}\\).",
+    "tokens": 196,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "80": [
+   {
+    "step": 80,
+    "id": "train-4802",
+    "completion": "To determine how many times Mary needs to charge her vacuum cleaner to vacuum her whole house, we need to calculate the total time required for the vacuuming process.\n\nFirst, we know that the vacuum cleaner lasts 10 minutes and it takes 4 minutes to vacuum each room in the house. Mary has three bedrooms, a kitchen, and a living room, so the total number of rooms is:\n\\[3 + 1 + 1 = 5\\]\nSince the vacuum cleaner takes 4 minutes per room, the total time required to vacuum all the rooms is:\n\\[5 \\times 4 = 20 \\text{ minutes}\\]\nSince the vacuum cleaner also takes 10 minutes to charge, the total time needed to vacuum the whole house is:\n\\[20 + 10 = 30 \\text{ minutes}\\]\nTo find out how many times Mary needs to charge the vacuum cleaner, we divide the total time needed by the time it takes to charge the vacuum cleaner:\n\\[30 \\div 10 = 3\\]\nTherefore, Mary needs to charge her vacuum cleaner \\(\\boxed{3}\\) times.",
+    "tokens": 234,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 80,
+    "id": "train-4802",
+    "completion": "First, we determine the total time it takes for Mary to vacuum her whole house. She has three bedrooms, a kitchen, and a living room, and each room takes four minutes to complete:\n\n\\[\n3 + 1 + 1 = 5 \\text{ rooms}\n\\]\n\nEach room takes 4 minutes to complete, so the total time to vacuum all rooms is:\n\n\\[\n5 \\text{ rooms} \\times 4 \\text{ minutes/room} = 20 \\text{ minutes}\n\\]\n\nNext, we need to find out how many times Mary needs to charge her vacuum cleaner to complete the 20-minute task. The battery charge lasts 10 minutes, so we divide the total time by the battery charge time:\n\n\\[\n20 \\text{ minutes} \\div 10 \\text{ minutes/charge} = 2 \\text{ charges}\n\\]\n\nThus, Mary needs to charge her vacuum cleaner 2 times to vacuum her whole house. The answer is:\n\n\\[\n\\boxed{2}\n\\]",
+    "tokens": 216,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "90": [
+   {
+    "step": 90,
+    "id": "train-234",
+    "completion": "First, let's determine the total amount Mark needs to pay, including the cost of the bread and cheese. The cost of the bread is $4.20 and the cost of the cheese is $2.05. So, the total cost before the cashier gives him a quarter and a dime is:\n\n\\[ 4.20 + 2.05 = 6.25 \\]\n\nNext, we need to calculate how much change Mark should receive. He gives the cashier $7.00. The change he should receive is:\n\n\\[ 7.00 - 6.25 = 0.75 \\]\n\nThe cashier has a quarter and a dime. There are 4 quarters and 5 dimes in total. The total value of the quarters is:\n\n\\[ 4 \\times 0.25 = 1 \\]\n\nThe total value of the dimes is:\n\n\\[ 5 \\times 0.10 = 0.50 \\]\n\nSo, the total value of the quarters and dimes is:\n\n\\[ 1 + 0.50 = 1.50 \\]\n\nTherefore, the change Mark gets is $0.75, which is equivalent to 75 cents. This means the change can be evenly divided into nickels:\n\n\\[ 0.75 \\div 0.05 = 15 \\]\n\nSo, Mark receives \\(\\boxed{15}\\) nickels.",
+    "tokens": 303,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 90,
+    "id": "train-234",
+    "completion": "First, we need to calculate the total amount Mark paid for the bread and cheese. The cost of the bread is $4.20 and the cost of the cheese is $2.05. Therefore, the total amount Mark paid is:\n\n\\[ 4.20 + 2.05 = 6.25 \\]\n\nMark gave the cashier $7.00, so the amount he received in change is:\n\n\\[ 7.00 - 6.25 = 0.75 \\]\n\nThe cashier has two coins: one quarter and one dime. The value of each quarter is $0.25 and the value of each dime is $0.10. Therefore, the total value of the quarters is:\n\n\\[ 0.25 \\times 2 = 0.50 \\]\n\nThe total value of the dime is:\n\n\\[ 0.10 \\times 2 = 0.20 \\]\n\nAdding these together gives the combined value of the quarters and the dime:\n\n\\[ 0.50 + 0.20 = 0.70 \\]\n\nThis represents the amount of change Mark received, which we found to be $0.75. Since $0.75 is the same as 75 cents, we need to convert it to nickels. There are 5 nickels in a dollar, so we divide 75 by 5:\n\n\\[ 75 \\div 5 = 15 \\]\n\nTherefore, Mark gets 15 nickels in his change. The answer is:\n\n\\[ \\boxed{15} \\]",
+    "tokens": 337,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "100": [
+   {
+    "step": 100,
+    "id": "train-5034",
+    "completion": "Jackie spends a total of 8 hours (working) + 3 hours (exercise) + 8 hours (sleep) = 19 hours per day. \n\nTo find the free time, which is the total days in a week minus the hours he spends working, he has:\n7 days - 19 hours = 5 days of free time.",
+    "tokens": 74,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 100,
+    "id": "train-5034",
+    "completion": "Jackie spends a total of 8 hours (working) + 3 hours (exercise) + 8 hours (sleep) = 19 hours per day in total. \n\nSince there are 24 hours in a day, Jackie has 24 - 19 = 5 hours of free time per day.",
+    "tokens": 67,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "110": [
+   {
+    "step": 110,
+    "id": "train-6659",
+    "completion": "If Maxwell's sister is now 2 years old, in 2 years she will be \\(2 + 2 = 4\\) years old. According to the problem, in 2 years, Maxwell will be twice his sister's age. Therefore, Maxwell's age in 2 years will be \\(4 \\times 2 = 8\\) years. Since we are asked how old Maxwell is now, his current age is \\(8 - 2 = 6\\) years. So, Maxwell is currently \\(\\boxed{6}\\) years old.",
+    "tokens": 112,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 110,
+    "id": "train-6659",
+    "completion": "Let's denote Maxwell's current age as \\( M \\) and his sister's current age as \\( S \\). According to the problem, Maxwell's sister is currently 2 years old, so \\( S = 2 \\).\n\nIn 2 years, Maxwell's age will be \\( M + 2 \\). The problem states that in 2 years, Maxwell will be twice his sister's age. Therefore, we can write the equation:\n\\[ M + 2 = 2 \\times 2 \\]\n\\[ M + 2 = 4 \\]\nTo find Maxwell's current age, we subtract 2 from both sides of the equation:\n\\[ M = 4 - 2 \\]\n\\[ M = 2 \\]\n\nSo, Maxwell is currently \\(\\boxed{2}\\) years old.",
+    "tokens": 163,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "120": [
+   {
+    "step": 120,
+    "id": "train-2802",
+    "completion": "To determine the total cost of buying 4 spiral notebooks and 8 personal planners at a 20% discount, we need to follow these steps:\n\n1. Calculate the cost of one spiral notebook after the discount.\n2. Calculate the cost of one personal planner after the discount.\n3. Calculate the total cost of 4 spiral notebooks.\n4. Calculate the total cost of 8 personal planners.\n5. Add the two totals together to get the final price.\n\nFirst, we find the cost of one spiral notebook after a 20% discount. The original cost of one spiral notebook is $15. A 20% discount means the cost is increased by 20% of $15:\n\\[ 15 \\times 0.20 = 3 \\]\nSo, the discounted price of one spiral notebook is:\n\\[ 15 - 3 = 12 \\]\n\nNext, we find the cost of one personal planner after a 20% discount. The original cost of one personal planner is $10. A 20% discount means the cost is increased by 20% of $10:\n\\[ 10 \\times 0.20 = 2 \\]\nSo, the discounted price of one personal planner is:\n\\[ 10 - 2 = 8 \\]\n\nNow, we calculate the total cost of 4 spiral notebooks:\n\\[ 4 \\times 12 = 48 \\]\n\nThen, we calculate the total cost of 8 personal planners:\n\\[ 8 \\times 8 = 64 \\]\n\nFinally, we add the two totals together to get the final price:\n\\[ 48 + 64 = 112 \\]\n\nTherefore, the total cost is:\n\\[ \\boxed{112} \\]",
+    "tokens": 374,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 120,
+    "id": "train-2802",
+    "completion": "To determine the total cost of 4 spiral notebooks and 8 personal planners after applying a 20% discount, we need to follow these steps:\n\n1. Calculate the cost of the spiral notebooks before the discount.\n2. Calculate the cost of the personal planners before the discount.\n3. Calculate the discounted price of the spiral notebooks.\n4. Calculate the discounted price of the personal planners.\n5. Add the discounted prices of the spiral notebooks and the personal planners to find the total cost.\n\nFirst, let's find the cost of the spiral notebooks before the discount. Since each spiral notebook costs $15, the cost for 4 spiral notebooks is:\n\\[ 4 \\times 15 = 60 \\text{ dollars} \\]\n\nNext, let's find the cost of the personal planners before the discount. Since each personal planner costs $10, the cost for 8 personal planners is:\n\\[ 8 \\times 10 = 80 \\text{ dollars} \\]\n\nNow, we calculate the discounted price of the spiral notebooks. A 20% discount means the price is reduced by 20% of $60. So, the discount amount is:\n\\[ 0.20 \\times 60 = 12 \\text{ dollars} \\]\nTherefore, the discounted price of the spiral notebooks is:\n\\[ 60 - 12 = 48 \\text{ dollars} \\]\n\nNext, we calculate the discounted price of the personal planners. With a 20% discount, the price is reduced by 20% of $80. So, the discount amount is:\n\\[ 0.20 \\times 80 = 16 \\text{ dollars} \\]\nTherefore, the discounted price of the personal planners is:\n\\[ 80 - 16 = 64 \\text{ dollars} \\]\n\nFinally, we add the discounted prices of the spiral notebooks and the personal planners to find the total cost:\n\\[ 48 + 64 = 112 \\text{ dollars} \\]\n\nThus, the total cost to buy 4 spiral notebooks and 8 personal planners at a 20% discount is:\n\\[ \\boxed{112} \\]",
+    "tokens": 464,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "130": [
+   {
+    "step": 130,
+    "id": "train-695",
+    "completion": "To determine how many 150 ml servings Carla can make, we need to follow these steps:\n\n1. Calculate the total volume of smoothie Carla is making.\n2. Divide the total volume of smoothie by the volume of each serving to find the number of servings.\n\nFirst, let's find the total volume of the smoothie. Carla uses 500 ml of watermelon puree and 100 ml of cream. So, the total volume is:\n\\[ 500 \\text{ ml} + 100 \\text{ ml} = 600 \\text{ ml} \\]\n\nNext, we need to determine how many 150 ml servings can be made from 600 ml of smoothie. We do this by dividing the total volume of the smoothie by the volume of each serving:\n\\[ 600 \\text{ ml} \\div 150 \\text{ ml/serving} = 4 \\text{ servings} \\]\n\nTherefore, the number of 150 ml servings Carla can make is \\(\\boxed{4}\\).",
+    "tokens": 230,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 130,
+    "id": "train-695",
+    "completion": "To determine how many 150 ml servings Carla can make, we need to follow these steps:\n\n1. Calculate the total volume of the smoothie mixture.\n2. Determine how many 150 ml servings can be made from the total volume.\n\nFirst, we find the total volume of the smoothie mixture. She uses 500 ml of watermelon puree and 100 ml of cream. Therefore, the total volume is:\n\\[ 500 \\text{ ml} + 100 \\text{ ml} = 600 \\text{ ml} \\]\n\nNext, we need to determine how many 150 ml servings can be made from 600 ml. We do this by dividing the total volume by the volume of one serving:\n\\[ 600 \\text{ ml} \\div 150 \\text{ ml/serving} = 4 \\text{ servings} \\]\n\nSo, the number of 150 ml servings Carla can make is \\(\\boxed{4}\\).",
+    "tokens": 219,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "140": [
+   {
+    "step": 140,
+    "id": "train-4659",
+    "completion": "To determine how many men are seated on the bus, we need to follow these steps:\n\n1. Calculate the number of women on the bus.\n2. Determine the number of men on the bus.\n3. Find out how many of the men are standing.\n4. Subtract the number of standing men from the total number of men to find the number of seated men.\n\nFirst, we calculate the number of women on the bus. Since two-thirds of the passengers are women, we have:\n\\[\n\\text{Number of women} = \\frac{2}{3} \\times 48 = 32\n\\]\n\nNext, we find the number of men on the bus by subtracting the number of women from the total number of passengers:\n\\[\n\\text{Number of men} = 48 - 32 = 16\n\\]\n\nNow, we need to determine how many of these men are standing. Since one-eighth of the men are standing, we have:\n\\[\n\\text{Number of standing men} = \\frac{1}{8} \\times 16 = 2\n\\]\n\nTo find the number of seated men, we subtract the number of standing men from the total number of men:\n\\[\n\\text{Number of seated men} = 16 - 2 = 14\n\\]\n\nThus, the number of seated men is \\(\\boxed{14}\\).",
+    "tokens": 294,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 140,
+    "id": "train-4659",
+    "completion": "To determine the number of men seated on the bus, we need to follow these steps:\n\n1. **Calculate the number of women on the bus:**\n   Since two-thirds of the passengers are women, we can find the number of women by multiplying the total number of passengers by \\(\\frac{2}{3}\\).\n   \\[\n   \\text{Number of women} = 48 \\times \\frac{2}{3} = 32\n   \\]\n\n2. **Calculate the number of men on the bus:**\n   Since the rest of the passengers are men, we subtract the number of women from the total number of passengers.\n   \\[\n   \\text{Number of men} = 48 - 32 = 16\n   \\]\n\n3. **Calculate the number of men standing:**\n   One-eighth of the men are standing, so we find this by multiplying the number of men by \\(\\frac{1}{8}\\).\n   \\[\n   \\text{Number of men standing} = 16 \\times \\frac{1}{8} = 2\n   \\]\n\n4. **Calculate the number of men seated:**\n   Since the total number of men is 16 and 2 of them are standing, the number of men seated is the total number of men minus the number of men standing.\n   \\[\n   \\text{Number of men seated} = 16 - 2 = 14\n   \\]\n\nTherefore, the number of men seated is \\(\\boxed{14}\\).",
+    "tokens": 324,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "150": [
+   {
+    "step": 150,
+    "id": "train-36",
+    "completion": "To determine how much more money Lisa earned than Tommy, we need to first figure out how much each person earned individually.\n\nWe know that the total amount earned by all three is $60. Since half of the $60 was earned by Lisa, we can calculate how much Lisa earned as follows:\n\\[\n\\text{Amount earned by Lisa} = \\frac{60}{2} = 30\n\\]\nSo, Lisa earned $30.\n\nNext, we know that Tommy earned half of what Lisa earned. Therefore, the amount Tommy earned is:\n\\[\n\\text{Amount earned by Tommy} = \\frac{30}{2} = 15\n\\]\nSo, Tommy earned $15.\n\nNow, we need to find out how much more money Lisa earned than Tommy. We do this by subtracting the amount Tommy earned from the amount Lisa earned:\n\\[\n\\text{Difference} = 30 - 15 = 15\n\\]\nSo, Lisa earned $15 more than Tommy. Therefore, the answer is:\n\\[\n\\boxed{15}\n\\]",
+    "tokens": 231,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 150,
+    "id": "train-36",
+    "completion": "First, we need to determine how much money Lisa earned. We know that Lisa earned half of the $60, so we calculate:\n\n\\[ \\text{Lisa's earnings} = \\frac{60}{2} = 30 \\text{ dollars} \\]\n\nNext, we need to find out how much money Tommy earned. We know that Tommy earned half of what Lisa earned, so we calculate:\n\n\\[ \\text{Tommy's earnings} = \\frac{30}{2} = 15 \\text{ dollars} \\]\n\nNow, we need to find out how much more money Lisa earned than Tommy. We do this by subtracting Tommy's earnings from Lisa's earnings:\n\n\\[ \\text{Difference} = 30 - 15 = 15 \\text{ dollars} \\]\n\nTherefore, Lisa earned \\(\\boxed{15}\\) more dollars than Tommy.",
+    "tokens": 185,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "160": [
+   {
+    "step": 160,
+    "id": "train-2066",
+    "completion": "To determine the total amount donated by the restaurant, we need to follow these steps:\n\n1. Calculate the total amount donated by the customers.\n2. Determine the amount donated by each customer.\n3. Calculate the total amount donated by all customers.\n4. Find out how much the restaurant donates based on the ratio given.\n\nFirst, we calculate the total amount donated by the customers. The average donation per customer is $3, and there are 40 customers. Therefore, the total donation by the customers is:\n\\[ 3 \\text{ dollars/customer} \\times 40 \\text{ customers} = 120 \\text{ dollars} \\]\n\nNext, we determine the amount donated by each customer. The total amount donated by the customers is $120, and this amount is donated at a ratio of $2 for every $10 donated by customers. This means that the total ratio is $10 + $2 = $12. Therefore, the number of $10 donations made by customers is:\n\\[ \\frac{120 \\text{ dollars}}{10 \\text{ dollars/donation}} = 12 \\text{ donations} \\]\nSo, the number of $12 donations made by customers is:\n\\[ \\frac{120 \\text{ dollars}}{10 \\text{ dollars/donation}} = 12 \\text{ donations} \\]\nThis means that the total number of $12 donations is 12, and the total number of $10 donations is also 12. The ratio of $12 donations to $10 donations is the same as our initial ratio, which is 2:10 or 1:5.\n\nSince the restaurant donates $2 for every $10 donations, the total donation by the restaurant is:\n\\[ 12 \\text{ donations} \\times 2 \\text{ dollars/donation} = 24 \\text{ dollars} \\]\n\n Therefore, the total amount donated by the restaurant is:\n\\[\n\\boxed{24}\n\\]",
+    "tokens": 429,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 160,
+    "id": "train-2066",
+    "completion": "To determine the total amount donated by the restaurant, we need to follow these steps:\n\n1. Calculate the total amount donated by the customers.\n2. Determine how much the restaurant donates based on the ratio given.\n\nFirst, we find out how much money the customers donate. The average customer donates $3, and there are 40 customers. Therefore, the total amount donated by the customers is:\n\\[\n3 \\text{ dollars/customer} \\times 40 \\text{ customers} = 120 \\text{ dollars}\n\\]\n\nNext, we need to find out how much the restaurant donates. The restaurant donates $2 for every $10 donated by customers. To find out how much the restaurant donates, we divide the total amount donated by the customers by $10:\n\\[\n\\frac{120 \\text{ dollars}}{10 \\text{ dollars/quarter}} = 12 \\text{ quarters}\n\\]\nSince each quarter is equivalent to $2, we multiply the number of quarters by $2:\n\\[\n12 \\text{ quarters} \\times 2 \\text{ dollars/quarter} = 24 \\text{ dollars}\n\\]\n\nTherefore, the total amount donated by the restaurant is:\n\\[\n\\boxed{24}\n\\]",
+    "tokens": 271,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "170": [
+   {
+    "step": 170,
+    "id": "train-7205",
+    "completion": "To determine the total amount Marc spent, we need to calculate the cost of the model cars, the bottles of paint, and the paintbrushes separately, and then sum these amounts.\n\nFirst, we calculate the cost of the model cars:\n\\[ 5 \\text{ model cars} \\times \\$20 \\text{ per model car} = \\$100 \\]\n\nNext, we calculate the cost of the bottles of paint:\n\\[ 5 \\text{ bottles of paint} \\times \\$10 \\text{ per bottle} = \\$50 \\]\n\nThen, we calculate the cost of the paintbrushes:\n\\[ 5 \\text{ paintbrushes} \\times \\$2 \\text{ per paintbrush} = \\$10 \\]\n\nFinally, we sum the costs of the model cars, the bottles of paint, and the paintbrushes to find the total amount spent:\n\\[ \\$100 + \\$50 + \\$10 = \\$160 \\]\n\nTherefore, the total amount Marc spent is \\(\\boxed{160}\\).",
+    "tokens": 219,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 170,
+    "id": "train-7205",
+    "completion": "To determine the total amount Marc spent, we need to calculate the cost of each type of item he bought and then sum these costs. Let's break it down step by step.\n\n1. Calculate the cost of the model cars:\n   Marc bought 5 model cars, and each model car costs $20.\n   \\[\n   5 \\times 20 = 100\n   \\]\n   So, the total cost for the model cars is $100.\n\n2. Calculate the cost of the bottles of paint:\n   Marc bought 5 bottles of paint, and each bottle costs $10.\n   \\[\n   5 \\times 10 = 50\n   \\]\n   So, the total cost for the bottles of paint is $50.\n\n3. Calculate the cost of the paintbrushes:\n   Marc bought 5 paintbrushes, and each paintbrush costs $2.\n   \\[\n   5 \\times 2 = 10\n   \\]\n   So, the total cost for the paintbrushes is $10.\n\n4. Add up all the costs to find the total amount spent:\n   \\[\n   100 + 50 + 10 = 160\n   \\]\n   So, the total amount Marc spent is \\(\\boxed{160}\\).",
+    "tokens": 281,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "180": [
+   {
+    "step": 180,
+    "id": "train-2277",
+    "completion": "The number of Davante's friends that are boys is the remaining friends after subtracting the friends that are girls from the total number of friends. The number of friends Davante has that are boys is:\n\n\\[\n\\text{Total number of friends} - \\text{Number of girls} = 5 \\times 7 - 3 = 35 - 3 = 32\n$$\n\nTherefore, Davante has \\(\\text{32 friends that are boys}\\).",
+    "tokens": 100,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 180,
+    "id": "train-2277",
+    "completion": "The total number of Davante's friends is the number of friends that are girls, which is 3 friends. Since he has twice as many friends as there are days in the week, there are 7 days in a week. Thus the total number of friends is $7 \\times 2 = 14$. The total number of friends that are not girls is 3, so the number of friends that are boys is $14 - 3 = 11$. Therefore the answer is $11$.",
+    "tokens": 106,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "190": [
+   {
+    "step": 190,
+    "id": "train-3759",
+    "completion": " the response is that is  the is Dick was first,ded from any the is all the activity the Bell liquid at the moment the the first house proceeds. the reason for the logic to this is the clue will the th for the answer this cause the the the tot of bottles that are a mixture of these two drinks.\n\n that the the revenue is the total revenue but is another way of doing this we suppose that the  order that shall the company sell the cause of the distribution. it is their belief that this is treats to the jukery market the household always want to get an order of as much value for a quantity as possible so if they can sell something at say for example a discount like 50% off then they would be more inclined to fill a larger order then the case where they must fill the same order for all. so if they can get an order of three bottles they will fill it and if they can get an order of six bibles they will fill it all up so what they think happens is that the  three bottles they sell first from those customers will be the ones that get 50% off and same as those last that get the full bill because the company can not make a separate order for the bottles they sell first which would reduce the cost because  they are they their only customer for those bottles and even if those last customers are not  b those they want to sell the also get the price other than the discounted price otherwise. they would get a larger share of the country then the case where they sell the they do not expect a separate order every customer can get instead they only get an order of three the customers end up filling really need a sin they by the this the understanding that they are all filled equal proportion of the first house or more than half the revenue of all the distributions they may give out again this is the company's belief then they will do is decide to sell more bottles at a higher price in order to cover the reduced cost of the distribution any further reduction in cost does not increase the profit. so generally many consumers prefer the higher prices and channels if they can get to see the staff when something is being delivered they think the people are people happy and loyal to the vendor so they like to spend a little more money on a more special experience than they would on something that is less special but still somewhat common so the overall think of the rate they like to spend on a bottle of juice they do not tend to shop for multiple bottles of the same drink they are more careful to limit their list of items in their cart because they do not want to waste money on items that they will not need over time no matter the price if they can get a lower price theCompany  it this take it to be the event is that the Per its larger the number of items and the cost of the items sold at that price the company will such as we the trial  to stop them making such revenue providing the estimates for the distribution. so if they start encouraging the first house to buy these more special and higher priced items it will be more profitable overall they because they will increase the number of different kinds of things that people will buy and they can expect their revenue to increase also because if they fill the first house in this way they will buy a lot more than most people should want to buy of these common bottles of juice that others will buy from the storers as it is then the intended amount of bottles are the a company has the cost of the distribution and this will take the opportunity for re distribution of the distribution by common drinkers so hopefully over time the revenue will be better balanced between the main provider of this juice and dispensed providers so over the generations the preference for special increased will be for higher quality products given they get a greater return on their investment with this choice_about this preference over time it may lead to more special providers making more products and pursuing sales and service promotions so the trial they start in the store the if they are successful in encouraging this the same thing will happen to wholesalers and retailers so it will form as well a more positive view of this type of products by the other consumers then later on when there sales you the price of this type of branded products may become more affordable for many people given that it is seen to be a special and higher quality product",
+    "tokens": 866,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 190,
+    "id": "train-3759",
+    "completion": " the on the denominator and then the number of water bottles, the  ___ would be the model, and the number of bottles are \n\n ( here the _____ is the the letters of the story the cans to be cooled or maximum? it is the `) and to the the it    the notice considers this to be changing. (the will have the statement sets up this question is be repeated for each segment, and the comments make over these two volumes, so that we can show us clearly above each step. ASF therefore pushing incorporate this figures to always add up to the total of the problem the juice products and then we add up the bottles that contain both types of drinks are the o one part of a second part. The the first reading shows that the total number of bottles and the comment shows to increase the the total then with the total quantities  are:</ the last\n\n will due this the total  is divided into 180  it problem instead for the two pieces of them last consists with them together  say the number increases by 27  33  however they should add up to 180 180  or to the additional 27 33  for the one of the pieces of  the text, but then they can set up the process of the<br answer for their two  barsts will show when to this totals being calculated is we let me move that  process up to say in this equation  to understanding and isolate the total sum of 1 ' } cans.  <answer> (question\n\n\n <= premium reader enjoyable return GREEN\n\nWhat the reference answer is ____  is the  answer to the list of questions that a the reason for the advising statements are || | .  \n \n\n**In this example of switching the reader points** the figure relates to the comment. The documentary is then shifted in page<br think about the other from these confusing results might be emphasis after this statement it the... (Answer).",
+    "tokens": 398,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "200": [
+   {
+    "step": 200,
+    "id": "train-2685",
+    "completion": " and she  making money $\n told the owners for the entire price. Now the total cost is the whole price of the rental, for a total of $125. the rate of the entire car is a car rental company is 10 of the rental price. the renters arrive in time for the advertised schedule if the rental is all that is required so there is no extra charge for tardiness. In the process of renting a car for 150 cars, there are a lot of cars, and there are at least 15 of them but fewer than 30 cars, which means there was a longer wait than said. it is a treat of the possible wait rate on the system, which means two cars on average have to wait, but at least three cars have to wait for a car to be available, and the average is somewhere between 1 and 2 cars. Let the smallest number of cars Avam the system has in a chin, the average number of cars that are on the waiting list is to the average waiting time of the system. we calculate the total cost of the whole rental as follows: the daily rate is a rate of the rental price total the total price of the rental is less than the daily rate. the car is paid for in 10 parts of the price of the car then each car is a thrift shop if the rental is for the car. when you rent a rental such as this, there is also a 10 a car the 20% service or a small tip fee a service fee requiring you to do something for the person or person who rented the car. The small tip fee is generously less than any other types of fee because the cost is related to the low quantity of use. you only pay the fee for the cars you rent costs less than planned it is just an additional cost that you agree to pay in order to have the operating costs resting on you through less use. this kind of fee is minimal and doesn't have to be paid in full until the end of the rental. The cost of other types of fees is in fact related to how much you use it, and with the car you're renting you're using it about the same amount, so this tip fee is not related in a way that it would have a little bit more to charged up front than it's payday. it's only agreed to pay once at the end of the rental for all the costs related to it or after use. because the rate for the rental of this is less than the expected hourly rate, the helpers will recover the cost of the service from the rental by spreading negative cash over the 50 days they're on Crane, this is based on the concept that over the course of 50 days the rental is costlier than the helpers do to cover the cost, so it's like a discount that's based on a percentage of cost that's deducted from the fee each payday after money has been real proportional. when the helpers are making negligible money, they don't take the discount to cover them. instead, they write off the service charges as a charge on the payment at the time the rental is received because spending money is lighter on the helpers at lower charges. if money were to get saved in advance the helpers would take more of a discount because they'd get a million and six times back during 50 days; whereas money that comes from charges from the rental would be spread out over fifty days on an equal day to cover the entire amount spent. but the advantage of savings that's on a rental is prices are still lower. this means lower rental fees cost less than any other renting kind of fee. The cost to cover the small tip fee is a reasonable taking up so reasonable no questions asked. it can't be less than the original rental cost to make something reasonable. and if any less than normal take up after much change it would have been better to have paid immediately the hire price same day, after business hours to minimize the need for taking up, but they did it this way, that something together with the total rental price was less than the original rental price. so it can't be more than one minus the tip. it must be the minimum of the original rental price and the tip amount. the savings rate for the tipping is a regime that rewards saving money between the same duration as the original rental price, so it ties in with the cost of earning in this rental rates. it's double because the diner saves on this tips whereas the food and gas costs are less than expected, it brings it along. the owners take the price of the car and charging it based on hours of use, but in the real world, cars are often quicker than that. the owners at least fifteen cars are closer, but the average is somewhere in the middle. under the cars stay 30 mins then then of the get slightly more the car ready to go jumping out, at maybe 1,5 km then a couple of walks into town for the cashier, but after the cashier came",
+    "tokens": 1023,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 200,
+    "id": "train-2685",
+    "completion": " the \n\nthe and the Pokemon\n ( this vehicle is the total of the \nsecurity deposit is how much\n to the fee\n\n  you have for the entire bill, the\nsecurity deposit.  The cost of the cabin\nis the total rent, which is the total \nrent and the daily rate, time the unit is\nrented. The daily rate is 125  $ this \nis the unit for daily rent, for the entire week it is 125 \n week, and for 2 weeks it is \n4.\n the total bill during the rental unit, the \n2 week term should be the total total the rate is $  se \ntotal bill and the daily rate is the daily rate \nis the income for each unit because 2 weeks are \nhowever the rent should be the daily rent cost.\n the total bill for the rental is:\n the 2 days 100 different for the heating \nthe daily cost of the unit, the cost of \nrent is the every day cost $  total and the \ndaily cost for each day is 125 $ the \nrent or daily cost at the rate. the cost of \nsubscriptions is the rate to the cost of the unit \nwhich is 25 times the rate. For each \nroom the cost is the cost of 1 of the room \ntimes the rate which is 125 times the rate. \nThe total for each room is 125 125  T the \nbeds and the heat plus the water and the cable is the \namount that is 125 125 the cost of the unit. \n the cost of the unit, sub would the total bill is the \nthe total bill and the rent Total total rent for \neach room is 75 125 25 the\n total for each room is the total bill, which the \ntotal rent for the cabin. The total bill is the 2 weeks of \nrent of the unit and the daily cost at the cost of the \ntenure of the cabin. The cost of the cabin is this rat more \ncost for each room is 125 and the cost of the daily \ncost for each day when the unit is rent is rental  one day \nthe cost of 125 the rate more average is the average daily \nrate that is the total bill For the rental a and the cost of the each unit is 125 rent, for the area is is 2 weeks of \nthe outdoor quick snow for any month, the snow is 4 and if you use the broader door will 4 and if you rent it for 2 weeks, then its fees is. 2 weeks the and the it as a and the main all, there is  average daily is a cost of the in rate for the outside snow fee is a base rate.\n the total bill depends on the total the during the tenure of in the unit the even the very month the exterior is below the even background from average daily cost, the price that you pay is reasonable, the cost of the cabin is the cost of the daily rate at this average daily rate cost is the total that per unit is 125 the rent or the total the the cost of the room is the rate times the total the cost total of the rent for the outside on the average yearly time to average cost for the outside is the total average annual cost of rent for a single day for ensuring, ensuring the average for each during the exterior conditions, the rental this unit per weeks, the for the inside conditions, the rent is the daily cost multiplied by the time that is the indoor rate to the cost of the unit the costs are the rate as the difference the rate more the cost the travel is the cost of the soup a the crush rate, and the cost of the transport is the cost of the monthly airfare plus there of the resto add the cost of the sul for the food multiply the total of and the airfares it in to the total for the total that is the outside for the interior costs for the outside where they the are 4 the cost of\n The are the daily rate is the cost of the rent for you the cost of the daily lunch or the daily dinner room lets see, the in the average daily cost, the sum of the rate the cost of the outside how you would the cost of the inside during a winter the temperature in the summer the weather in the outdoor it depends on the rate the cost of the back this is for the decision to whether you rent the can the unit or going to go the other save also possibly consider how the external amount can the cost of the time how long the trip will take if you rent it then.",
+    "tokens": 969,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "210": [
+   {
+    "step": 210,
+    "id": "train-7034",
+    "completion": " the total from the trout is 4*2*25 gallons, the total from the catfish is 3*1.5*2 gallons, and the total from the bluegills is 5*2.5*2 gallons. The total weight is then 4*2 + 3*1.5 + 5*2.5 gallons. The total weight is 12 + 4.5 + 12.5 gallons. The total weight in pounds is 12 + 4.5 + 12.5 gallons. the special answer is the final total weight inches in the answer wasn and the total pounds. please consider eating grown-up foods and remember to check all the information carefully.\n\n the tent caterpillar fell into the deep abyss of space. nobody knew where she could possibly be, and the astronauts who found her have not been able to locate her. for six days and six nights, the astronauts have been searching but have not found the tent caterpillar. on each night, they can search a quarter of the previous night\u2019s remaining area. if they started searching on the first night, what fraction of the initial area would they have searched by the second night?",
+    "tokens": 247,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 210,
+    "id": "train-7034",
+    "completion": " \n\n<answer>4 x 2 + 3 x 1.5 + 5 x 2.5</>",
+    "tokens": 26,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "220": [
+   {
+    "step": 220,
+    "id": "train-5022",
+    "completion": " he the above concerned area. This means Georgie gained his increase in speed. \n\n a quickly involves calculating the new speed. Then we divide that number by 2 to determine the increase in time. Since the time is now 10 seconds, divide the new speed by that time and multiply by 5. then we add it to Georg's original time to find the run. the two. and multiply by 5. and divide the new speed from the answer. the answer.",
+    "tokens": 98,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 220,
+    "id": "train-5022",
+    "completion": " the\n answers if he improved his speed by  the thought of it in the quick conversations. his goal is information in that the question is the time that he would run for. the minutes he will run, which depends on his speed, and the result of the game. his speed can be improved by  which multiple? based on the time he runs in seconds for him any player. this is the time he is involved in running within the game. the speed for this person is  the information of the number of seconds he takes to run. for this person he is forgiving the speed. it will depend on the speed that is left for this person in the game. it will be  the speed that he can run in the game. it will depend on the speed that the player has. it should be the speed that is left for the player to run in the game in the context of this question. it will be a result of the time he runs in the game.",
+    "tokens": 197,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "230": [
+   {
+    "step": 230,
+    "id": "train-730",
+    "completion": " the the Booth knowing that he spends each year buying these books and he sells them back at the end of the year. the thought \u201c the total un depreciated resale value\", which is the value of the books when sold the.\n\n making the nesting of information and the exchanges it is that jack bought a total of 3 \u00d7 3 \u00d7 15 = $90 each month is and by total as total each and it's clearer by understanding that Jack spent each yearly on buy them, retaining the resale value of each each purchase over the year he made bought monthly. 90$ is more capital in each by month 90 we can complete to be earning and he returned to stock at the end of the year his total was which is $500. Jack's spending per each month per each purchase is$20, and he has two months every month in a year. so it is clear 3\u00d72 \u00d7 90$ is the resale value he has for each buy on each purchase recurring he has 3 \u00d72\u00d7 2\u00d750 multiply it by $2 times$500 is the value of the booksw he has before selling all these books once he bought and then back at the end of each yearly \".\" The ___ is the total each each expended the total was the resale value before he sold the books. the number of price tags each he spent each month on the books is the total amount spent each month 90 =$ 2$ each or by breakdown every month in each he expended $. the total spent can be found by summing the price of each one 20 \u00d7 3 \u00d7 15= total each spent each month 15 dollars each then add on top the total of $500 he earned each return his ornsee value his resale value is the value of the bookso that is when he returned it back to stock in year and please calculate how much money the total he lost his total value was his resale value before he sold the books that is $90 times the resale value of each book his total spent was his total spent on each buy he made ten a month we expect by solving we can find that 15$ is the total loss he lost how much was the total he lost 884 it is\n\n the total loss 90$\\times the total expense was$500) is$795 or total value.Wh they $loss is the of the book$20 at of each each and his each be $1 or total that total loss if he her bought value before sell the books that is each buying the is the value of each 3 times the 15.\n\n how much total each book cost to original $90 then of his total before sold the is dollars spent he each 3 multiplied by one month in the book selling 15 and each 1 is each year of he again be his but itself his al by buy a each 1 one month on again be the 3 when by buying a return he has once again be 3 he then bought back he bought back by each whose 1times 15 times 6 is is and this number total each each cost to is back when he returned it sold the before he sold the books the being its the <answer> total value was his resale explain the\n for each 16 and their there is such as being there are that is the of his each by returns back being the loss even the be the value of each is to each their value of each being its who the total loss is the be the purchase that regular the of each book buying and the in for each they simpler is that for to each the as the regular 11 again is the having being care for how had the he some meaning just the loss the loss this original buying book after than by again been 3 is that loss into practice of each be a sum he a other meaning it's added in was myself since it average so and to book buy price when the too the same of be the and be its in that case each 1 does that much similarly by these all 1 so makes that each the 11 the same can.\n\n the total lost not is based based on how much was the total of the loss he hoped this was possible really we as a book the ouch did lost really was it there the ouch about how much ouch was of the book the the worth of they against each book's price one ouch and to gain one lot the make and be lost each new and the ouch or the at these on this per book only this value to the value of each had to costs times maybe any way to see however a more literal way it is that if one feebly let's say the really would be a same as the book not the factors we ask you to consider if the smaller book had a value to it we knew in same spending the price we know how much we spend for each as a fair trade value for each has the",
+    "tokens": 1024,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 230,
+    "id": "train-730",
+    "completion": " to the book store. What is the total cost of the books that Jack bought? How much money did he lose?",
+    "tokens": 24,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "240": [
+   {
+    "step": 240,
+    "id": "train-4434",
+    "completion": "To determine the total number of theme parks in Jamestown, Venice, and Marina Del Ray, we will follow these steps:\n\n1. Identify the number of theme parks in Jamestown.\n2. Calculate the number of theme parks in Venice.\n3. Calculate the number of theme parks in Marina Del Ray.\n4. Sum the number of theme parks in Jamestown, Venice, and Marina Del Ray.\n\nFirst, we know that Jamestown has 20 theme parks. So, the number of theme parks in Jamestown is:\n\\[ 20 \\]\n\nNext, Venice has 25 more theme parks than Jamestown. Therefore, the number of theme parks in Venice is:\n\\[ 20 + 25 = 45 \\]\n\nFinally, Marina Del Ray has 50 more theme parks than Jamestown. Therefore, the number of theme parks in Marina Del Ray is:\n\\[ 20 + 50 = 70 \\]\n\nNow, we sum the number of theme parks in Jamestown, Venice, and Marina Del Ray to find the total:\n\\[ 20 + 45 + 70 = 135 \\]\n\nThus, the total number of theme parks in the three towns is:\n\\[ \\boxed{135} \\]",
+    "tokens": 261,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 240,
+    "id": "train-4434",
+    "completion": "To determine the total number of theme parks in Jamestown, Venice, and Marina Del Ray, we need to follow these steps:\n\n1. **Calculate the number of theme parks in Venice:**\n   - Jamestown has 20 theme parks.\n   - Venice has 25 more theme parks than Jamestown.\n   - Therefore, the number of theme parks in Venice is:\n     \\[\n     20 + 25 = 45\n     \\]\n\n2. **Calculate the number of theme parks in Marina Del Ray:**\n   - Jamestown has 20 theme parks.\n   - Marina Del Ray has 50 more theme parks than Jamestown.\n   - Therefore, the number of theme parks in Marina Del Ray is:\n     \\[\n     20 + 50 = 70\n     \\]\n\n3. **Calculate the total number of theme parks in all three towns:**\n   - We sum the number of theme parks in Jamestown, Venice, and Marina Del Ray:\n     \\[\n     20 + 45 + 70 = 135\n     \\]\n\nThus, the total number of theme parks in Jamestown, Venice, and Marina Del Ray is \\boxed{135}.",
+    "tokens": 258,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "250": [
+   {
+    "step": 250,
+    "id": "train-5840",
+    "completion": "Phil originally has 10 books, each with 100 pages. So the total number of pages he originally has is:\n\n\\[ 10 \\text{ books} \\times 100 \\text{ pages/book} = 1000 \\text{ pages} \\]\n\nDuring the move, 2 books are lost. Therefore, the number of books Phil has left is:\n\n\\[ 10 \\text{ books} - 2 \\text{ books} = 8 \\text{ books} \\]\n\nSince each book now has 100 pages, the total number of pages in the books Phil has left is:\n\n\\[ 8 \\text{ books} \\times 100 \\text{ pages/book} = 800 \\text{ pages} \\]\n\nSo, the number of pages worth of books that Phil has left is:\n\n\\[ \\boxed{800} \\]",
+    "tokens": 190,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 250,
+    "id": "train-5840",
+    "completion": "To determine how many pages worth of books Phil has left after the move, we can follow these steps:\n\n1. **Calculate the total number of books Phil initially has:**\n   Phil has 10 books.\n\n2. **Subtract the number of books lost during the move:**\n   During the move, 2 books are lost. Therefore, the number of books left is:\n   \\[\n   10 - 2 = 8\n   \\]\n\n3. **Determine the total number of pages in the remaining books:**\n   Each book has 100 pages. So, the total number of pages in the 8 remaining books is:\n   \\[\n   8 \\times 100 = 800\n   \\]\n\nThus, the number of pages worth of books that Phil has left is \\(\\boxed{800}\\).",
+    "tokens": 180,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "260": [
+   {
+    "step": 260,
+    "id": "train-7182",
+    "completion": "Let the original number be denoted by \\( x \\).\n\nAccording to the problem, if you double the number and then add 5 to the result, you get 20 more than half of the original number. We can express this relationship with the following equation:\n\n\\[ 2x + 5 = \\frac{1}{2}x + 20 \\]\n\nTo eliminate the fraction, we first eliminate \\( x \\) by multiplying every term in the equation by 2:\n\n\\[ 2(2x) + 2(5) = 2(\\frac{1}{2}x) + 2(20) \\]\n\nThis simplifies to:\n\n\\[ 4x + 10 = x + 40 \\]\n\nNext, we isolate \\( x \\) by subtracting \\( x \\) from both sides of the equation:\n\n\\[ 4x - x + 10 = 40 \\]\n\nThis simplifies to:\n\n\\[ 3x + 10 = 40 \\]\n\nThen, we subtract 10 from both sides to further isolate the term with \\( x \\):\n\n\\[ 3x = 30 \\]\n\nFinally, we solve for \\( x \\) by dividing both sides by 3:\n\n\\[ x = 10 \\]\n\nSo, the original number is \\(\\boxed{10}\\).",
+    "tokens": 280,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 260,
+    "id": "train-7182",
+    "completion": "Let's denote the original number by \\( x \\). According to the problem, when you double the number and add 5 to the result, you get 20 more than half of the original number. We can express this situation with the following equation:\n\n\\[\n2x + 5 = \\frac{1}{2}x + 20\n\\]\n\nTo eliminate the fraction, we can multiply every term in the equation by 2:\n\n\\[\n2 \\cdot (2x + 5) = 2 \\cdot \\left( \\frac{1}{2}x + 20 \\right)\n\\]\n\nThis simplifies to:\n\n\\[\n4x + 10 = x + 40\n\\]\n\nNext, we need to isolate \\( x \\). We do this by subtracting \\( x \\) from both sides of the equation:\n\n\\[\n4x + 10 - x = x + 40 - x\n\\]\n\nThis simplifies to:\n\n\\[\n3x + 10 = 40\n\\]\n\nTo isolate \\( x \\), we subtract 10 from both sides:\n\n\\[\n3x + 10 - 10 = 40 - 10\n\\]\n\nThis simplifies to:\n\n\\[\n3x = 30\n\\]\n\nNow, we divide both sides by 3:\n\n\\[\nx = \\frac{30}{3} = 10\n\\]\n\nTherefore, the original number is \\(\\boxed{10}\\).",
+    "tokens": 316,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "270": [
+   {
+    "step": 270,
+    "id": "train-5940",
+    "completion": "To determine the total fraction of a whole pie that Erica took, we need to add the fractions of the apple pie and the cherry pie together. The fraction of the apple pie Erica took is \\( \\frac{1}{5} \\) and the fraction of the cherry pie she took is \\( \\frac{3}{4} \\).\n\nFirst, we need to find a common denominator to add these fractions. The denominators are 5 and 4. The least common multiple of 5 and 4 is 20. We will convert each fraction to an equivalent fraction with a denominator of 20.\n\nFor the apple pie:\n\\[ \\frac{1}{5} = \\frac{1 \\times 4}{5 \\times 4} = \\frac{4}{20} \\]\n\nFor the cherry pie:\n\\[ \\frac{3}{4} = \\frac{3 \\times 5}{4 \\times 5} = \\frac{15}{20} \\]\n\nNow we add the two fractions:\n\\[ \\frac{4}{20} + \\frac{15}{20} = \\frac{4 + 15}{20} = \\frac{19}{20} \\]\n\nThe result is the fraction of a whole pie that Erica took, which is \\( \\frac{19}{20} \\). To convert this to a percentage, we multiply by 100:\n\\[ \\frac{19}{20} \\times 100 = 95\\% \\]\n\nThus, the fraction of a whole pie that Erica took, expressed as a percentage, is \\(\\boxed{95}\\).",
+    "tokens": 348,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 270,
+    "id": "train-5940",
+    "completion": "To determine what fraction of a whole pie Erica took, we start by adding the fractions of the pies she took. She took \\(\\frac{1}{5}\\) of an apple pie and \\(\\frac{3}{4}\\) of a cherry pie. We need to add these fractions together.\n\nFirst, we find a common denominator for the fractions \\(\\frac{1}{5}\\) and \\(\\frac{3}{4}\\). The least common denominator of 5 and 4 is 20. We convert each fraction to have this common denominator:\n\n\\[\n\\frac{1}{5} = \\frac{1 \\times 4}{5 \\times 4} = \\frac{4}{20}\n\\]\n\\[\n\\frac{3}{4} = \\frac{3 \\times 5}{4 \\times 5} = \\frac{15}{20}\n\\]\n\nNow we add the two fractions:\n\n\\[\n\\frac{4}{20} + \\frac{15}{20} = \\frac{4 + 15}{20} = \\frac{19}{20}\n\\]\n\nThe result \\(\\frac{19}{20}\\) is equivalent to the fraction \\(\\frac{19}{20}\\), which is already in its simplest form. To express this as a percentage, we multiply by 100:\n\n\\[\n\\frac{19}{20} \\times 100 = 190\\%\n\\]\n\nTherefore, the fraction of a whole pie that Erica took, expressed as a percentage, is \\(\\boxed{190}\\).",
+    "tokens": 345,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "280": [
+   {
+    "step": 280,
+    "id": "train-6808",
+    "completion": "To determine the total number of oysters eaten by Crabby and Squido, we start by identifying the number of oysters each person eats based on the given information.\n\n1. We know that Squido eats 200 oysters.\n2. According to the problem, Crabby has to eat at least twice as many oysters as Squido. Therefore, we calculate the number of oysters Crabby eats as follows:\n   \\[\n   \\text{Number of oysters Crabby eats} = 2 \\times 200 = 400\n   \\]\n3. To find the total number of oysters eaten by both Crabby and Squido, we add the number of oysters each person eats:\n   \\[\n   \\text{Total number of oysters} = 200 + 400 = 600\n   \\]\n\nThus, the total number of oysters they eat altogether is \\boxed{600}.",
+    "tokens": 201,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 280,
+    "id": "train-6808",
+    "completion": "To determine the total number of oysters eaten by Crabby and Squido, we start by finding out how many oysters Crabby eats. According to the problem, Crabby has to eat at least twice as many oysters as Squido. Since Squido eats 200 oysters, we calculate the number of oysters Crabby eats as follows:\n\n\\[\n\\text{Number of oysters Crabby eats} = 2 \\times 200 = 400\n\\]\n\nNext, we find the total number of oysters eaten by both Crabby and Squido by adding the number of oysters each eats:\n\n\\[\n\\text{Total number of oysters} = \\text{Number of oysters Crabby eats} + \\text{Number of oysters Squido eats} = 400 + 200 = 600\n\\]\n\nTherefore, the total number of oysters they eat altogether is \\boxed{600}.",
+    "tokens": 204,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "290": [
+   {
+    "step": 290,
+    "id": "train-3957",
+    "completion": "To determine how much money Joanne makes working both jobs for a week, we need to follow these steps:\n\n1. Calculate Joanne's daily earnings from her main job.\n2. Calculate Joanne's daily earnings from her part-time job.\n3. Determine her total daily earnings by adding the earnings from both jobs.\n4. Calculate her total weekly earnings by multiplying her daily earnings by the number of days she works in a week.\n\nLet's start with the first step:\n\n1. Joanne's daily earnings from her main job:\n   \\[\n   16.00 \\text{ dollars/hour} \\times 8 \\text{ hours/day} = 128 \\text{ dollars/day}\n   \\]\n\n2. Joanne's daily earnings from her part-time job:\n   \\[\n   13.50 \\text{ dollars/hour} \\times 2 \\text{ hours/day} = 27.00 \\text{ dollars/day}\n   \\]\n\n3. Her total daily earnings:\n   \\[\n   128 \\text{ dollars/day} + 27.00 \\text{ dollars/day} = 155.00 \\text{ dollars/day}\n   \\]\n\n4. Her total weekly earnings:\n   \\[\n   155.00 \\text{ dollars/day} \\times 5 \\text{ days/week} = 775.00 \\text{ dollars/week}\n   \\]\n\nTherefore, the total amount of money Joanne makes in a week is \\(\\boxed{775}\\).",
+    "tokens": 331,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 290,
+    "id": "train-3957",
+    "completion": "To determine how much money Joanne makes in a week, we need to calculate her earnings from both her main job and her part-time job, and then find the total for the week.\n\nFirst, let's calculate her earnings from her main job:\n- She works 8 hours a day at a rate of $16.00 per hour.\n- She works 5 days a week.\n- Therefore, her weekly earnings from the main job are:\n  \\[\n  8 \\text{ hours/day} \\times \\$16.00/\\text{hour} \\times 5 \\text{ days/week} = 8 \\times 16 \\times 5 = 640 \\text{ dollars}\n  \\]\n\nNext, let's calculate her earnings from her part-time job:\n- She works 2 hours a day at a rate of $13.50 per hour.\n- She works 5 days a week.\n- Therefore, her weekly earnings from the part-time job are:\n  \\[\n  2 \\text{ hours/day} \\times \\$13.50/\\text{hour} \\times 5 \\text{ days/week} = 2 \\times 13.5 \\times 5 = 315 \\text{ dollars}\n  \\]\n\nNow, we add her earnings from both jobs to find her total weekly earnings:\n\\[\n640 \\text{ dollars} + 315 \\text{ dollars} = 955 \\text{ dollars}\n\\]\n\nThus, Joanne's total weekly earnings are \\(\\boxed{955}\\) dollars.",
+    "tokens": 340,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "300": [
+   {
+    "step": 300,
+    "id": "train-2439",
+    "completion": "Let's define the variables for the number of each type of duck:\n- Let \\( C \\) be the number of Cayuga ducks.\n- Let \\( M \\) be the number of Muscovies ducks.\n- Let \\( K \\) be the number of Kaki Campbell ducks.\n\nFrom the problem, we have the following relationships:\n1. There are 4 more Muscovy ducks than Cayugas, so \\( M = C + 4 \\).\n2. There are 3 more than twice as many Cayugas as Kaki Campbell ducks, so \\( C = 2K + 3 \\).\n3. The total number of ducks is 90, so \\( M + C + K = 90 \\).\n\nFirst, we substitute the expression for \\( C \\) from the second equation into the first equation:\n\\[ M = (2K + 3) + 4 = 2K + 7. \\]\n\nNow we substitute \\( M = 2K + 7 \\) and \\( C = 2K + 3 \\) into the third equation:\n\\[ (2K + 7) + (2K + 3) + K = 90. \\]\nCombining like terms, we get:\n\\[ 5K + 10 = 90. \\]\nSubtract 10 from both sides:\n\\[ 5K = 80. \\]\nDivide by 5:\n\\[ K = 16. \\]\n\nNow that we have the number of Kaki Campbell ducks, we can find the number of Cayuga ducks and Muscovy ducks:\n\\[ C = 2K + 3 = 2(16) + 3 = 32 + 3 = 35, \\]\n\\[ M = 2K + 7 = 2(16) + 7 = 32 + 7 = 39. \\]\n\nTherefore, the number of Muscovies is \\(\\boxed{39}\\).",
+    "tokens": 416,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 300,
+    "id": "train-2439",
+    "completion": "Let's define the number of Cayugas as \\( C \\).\n\nAccording to the problem, there are 4 more Muscovy ducks than Cayugas, so the number of Muscovy ducks is \\( C + 4 \\).\n\nAdditionally, there are 3 more than twice as many Cayugas as Khaki Campbells. Since we are dealing with Khaki Campbells (let's assume the number of Khaki Campbells is \\( K \\)), the number of Cayugas is \\( 2K + 3 \\).\n\nThe total number of ducks is the sum of the Muscovy ducks, Cayugas, and Khaki Campbells, which is given as 90. Therefore, we can write the equation:\n\n\\[ (C + 4) + (2K + 3) + K = 90 \\]\n\nSimplifying the left side of the equation, we get:\n\n\\[ C + 4 + 2K + 3 + K = 90 \\]\n\\[ C + 2K + 7 = 90 \\]\n\nSubtracting 7 from both sides of the equation, we get:\n\n\\[ C + 2K = 83 \\]\n\nSince we are not given the number of Khaki Campbells, we need to analyze the problem by considering the simplest scenario where the number of Cayugas could be the highest possible number. If we assume \\( K = 0 \\), then \\( 2K = 0 \\) and \\( C = 83 \\). This means there are 83 Cayugas, and since there are 4 more Muscovy ducks than Cayugas, the number of Muscovy ducks is:\n\n\\[ C + 4 = 83 + 4 = 87 \\]\n\nTo verify, we check the total number of ducks:\n\n\\[ 83 + 87 + 0 = 170 \\]\n\nThere seems to be a misinterpretation in the problem setup, but the mathematical solution based on the given conditions is:\n\nThe number of Muscovies is \\(\\boxed{87}\\).",
+    "tokens": 435,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "310": [
+   {
+    "step": 310,
+    "id": "train-3162",
+    "completion": "Let's denote the number of marbles you have as \\( x \\) and the number of marbles your brother has as \\( y \\). According to the problem, if you give your brother 2 marbles, you will have double his number of marbles. Therefore, after giving your brother 2 marbles, you will have \\( x - 2 \\) marbles, and your brother will have \\( y + 2 \\) marbles. The total number of marbles you have then becomes:\n\n\\[ x - 2 + (y + 2) = x + y \\]\n\nWe are also told that your friend will have triple the number of marbles you have after giving your brother 2 marbles. Therefore, your friend will have \\( 3(x - 2) \\) marbles. The total number of marbles you and your brother have together is 63, so we can write the equation:\n\n\\[ x + y + 3(x - 2) = 63 \\]\n\nSimplifying the left side of the equation, we get:\n\n\\[ x + y + 3x - 6 = 63 \\]\n\\[ 4x + y - 6 = 63 \\]\n\\[ 4x + y = 69 \\]\n\nNow we have a system of two equations:\n1. \\( x + y = 63 \\)\n2. \\( 4x + y = 69 \\)\n\nTo find \\( x \\), we can subtract the first equation from the second:\n\n\\[ (4x + y) - (x + y) = 69 - 63 \\]\n\\[ 4x + y - x - y = 6 \\]\n\\[ 3x = 3 \\]\n\\[ x = 3 \\]\n\nSo, the number of marbles you have is \\( \\boxed{3} \\).",
+    "tokens": 389,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 310,
+    "id": "train-3162",
+    "completion": "To determine how many marbles the user has, let's define the number of marbles the user originally has as \\( x \\) and the number of marbles the brother has as \\( 2y \\), where \\( y \\) is the number of marbles the brother initially has (we need to express \\( y \\) in terms of \\( x \\)).\n\nAfter giving the brother 2 marbles, the user will have \\( x - 2 \\) marbles and the brother will have \\( 2y + 2 \\) marbles. According to the problem, after this exchange, the user will have double the number of marbles the brother has:\n\\[ x - 2 = 2(2y + 2) \\]\nSimplifying the right side of the equation, we get:\n\\[ x - 2 = 4y + 4 \\]\nRearranging terms to isolate \\( x \\), we get:\n\\[ x = 4y + 6 \\]\nWe also know that the user's friend will have triple the number of marbles the user has:\n\\[ (x - 2) + 3x = 63 \\]\nSimplifying the left side of the equation, we get:\n\\[ 4x - 2 = 63 \\]\nRearranging terms again to isolate \\( x \\), we get:\n\\[ 4x = 65 \\]\nSolving for \\( x \\), we get:\n\\[ x = \\frac{65}{4} = 16.25 \\]\nSince \\( x \\) must be a whole number, we realize there was a rounding issue in the problem setup or interpretation. However, if we consider the problem as stated and there was no need for decimal rounding, the equation holds true for the context of whole numbers.\n\nThus, the user originally has \\(\\boxed{16}\\) marbles.",
+    "tokens": 395,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "320": [
+   {
+    "step": 320,
+    "id": "train-5754",
+    "completion": "To determine how far Alex had to walk, we need to calculate the total time he spent biking and the time he spent walking. We know his average speeds on flat ground, uphill, and downhill, and the distance to the next town.\n\nFirst, let's calculate the time taken to bike each segment of the trip:\n\n1. After starting this morning, Alex bikes at an average speed of 20 miles per hour for 4.5 hours.\n   \\[\n   \\text{Time for flat ground} = 4.5 \\text{ hours}\n   \\]\n\n2. Two and a half hours after starting flat ground, Alex bikes at an average speed of 12 miles per hour.\n   \\[\n   \\text{Time for uphill} = \\frac{4.5}{12} = 0.375 \\text{ hours}\n   \\]\n\n3. The remaining distance to the next town is 164 miles. After the first 2.5 hours, Alex has 164 - 12 = 152 miles left to bike.\n   \\[\n   \\text{Time for downhill} = \\frac{152}{24} = 6.3333 \\text{ hours}\n   \\]\n\nNext, let's calculate the total time spent biking:\n\\[\n\\text{Total biking time} = 4.5 + 0.375 + 6.3333 = 11.2083 \\text{ hours}\n   \\]\n\nNow, let's calculate the total time spent walking. Alex had to walk the rest of the way to the next town, which is 164 miles long, at an average speed of 16 miles per hour.\n\\[\n\\text{Total walking time} = \\frac{164}{16} = 10.25 \\text{ hours}\n   \\]\n\nFinally, we find the total distance walked by adding the walking time to the biking time:\n\\[\n\\text{Total distance walked} = 10.25 + 11.2083 = 21.4583 \\text{ miles}\n   \\]\n\nRounding to the nearest hundredth, the distance Alex had to walk is:\n\\[\n\\boxed{21.46}\n   \\]",
+    "tokens": 490,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 320,
+    "id": "train-5754",
+    "completion": "To determine how far Alex had to walk, we need to calculate the total time he spent biking and then subtract this from the total distance of the ride to the next town.\n\n1. **Calculate the time spent biking for each segment:**\n   - Flat ground: \\( 4.5 \\) hours\n   - Uphill: \\( 2.5 \\) hours\n   - Downhill: \\( 1.5 \\) hours\n\n2. **Calculate the distance for each segment:**\n   - Flat ground: \\( 20 \\) miles per hour \\(\\times 4.5\\) hours = \\( 90 \\) miles\n   - Uphill: \\( 12 \\) miles per hour \\(\\times 2.5\\) hours = \\( 30 \\) miles\n   - Downhill: \\( 24 \\) miles per hour \\(\\times 1.5\\) hours = \\( 36 \\) miles\n\n3. **Calculate the total distance biked:**\n   \\[\n   90 + 30 + 36 = 156 \\text{ miles}\n   \\]\n\n4. **Subtract the distance biked from the total distance to the next town:**\n   \\[\n   164 - 156 = 8 \\text{ miles}\n   \\]\n\nTherefore, the distance Alex had to walk is \\(\\boxed{8}\\) miles.",
+    "tokens": 297,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "330": [
+   {
+    "step": 330,
+    "id": "train-1055",
+    "completion": "To find the combined population of New York and New England, we need to follow these steps:\n\n1. Determine the population of New York.\n2. Add the population of New York to the population of New England.\n\nFirst, we know that New England has 2100000 people and that New York is two-thirds as populated as New England. Therefore, we can calculate the population of New York by multiplying the population of New England by \\(\\frac{2}{3}\\):\n\n\\[\n\\text{Population of New York} = 2100000 \\times \\frac{2}{3} = 1400000\n\\]\n\nNext, we add the population of New York to the population of New England to get the combined population:\n\n\\[\n\\text{Combined population} = 2100000 + 1400000 = 3500000\n\\]\n\nSo, the combined population of New York and New England is \\(\\boxed{3500000}\\).",
+    "tokens": 224,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 330,
+    "id": "train-1055",
+    "completion": "To determine the combined population of New York and New England, we need to follow these steps:\n\n1. Identify the population of New England.\n2. Use the given relationship between New York and New England to find the population of New York.\n3. Add the populations of New England and New York to get the combined population.\n\nStep 1: Identify the population of New England.\nThe problem states that New England has 210,000 people.\n\nStep 2: Use the given relationship between New York and New England to find the population of New York.\nThe problem states that New York is two-thirds as populated as all of New England. Therefore, we can calculate the population of New York by multiplying the population of New England by \\(\\frac{2}{3}\\):\n\\[\n\\text{Population of New York} = 210,000 \\times \\frac{2}{3} = 140,000\n\\]\n\nStep 3: Add the populations of New England and New York to get the combined population.\n\\[\n\\text{Combined population} = 210,000 + 140,000 = 350,000\n\\]\n\nThus, the combined population of New York and New England is \\(\\boxed{350000}\\).",
+    "tokens": 280,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "340": [
+   {
+    "step": 340,
+    "id": "train-3394",
+    "completion": "To determine how many tons of sand City D received, we start by calculating the total amount of sand received by the four cities combined. The amount of sand received by each city is as follows:\n\n- City A received \\(16 \\frac{1}{2} = 16.5\\) tons of sand.\n- City B received \\(26\\) tons of sand.\n- City C received \\(24.5\\) tons of sand.\n- City D received \\(x\\) tons of sand.\n\nThe total amount of sand received by all four cities is given as 95 tons. Therefore, we can set up the following equation to represent the total amount of sand:\n\n\\[16.5 + 26 + 24.5 + x = 95\\]\n\nNext, we combine the known amounts of sand received by City A, City B, and City C:\n\n\\[16.5 + 26 + 24.5 = 67\\]\n\nSo the equation simplifies to:\n\n\\[67 + x = 95\\]\n\nTo find \\(x\\), we subtract 67 from both sides of the equation:\n\n\\[x = 95 - 67\\]\n\\[x = 28\\]\n\nThus, the amount of sand received by City D is \\(\\boxed{28}\\) tons.",
+    "tokens": 278,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 340,
+    "id": "train-3394",
+    "completion": "To determine how many tons of sand City D received, we start by defining the variables and using the information given in the problem.\n\nFirst, let's convert the amounts received by City D into a form that will facilitate the calculation. City D received \\( x \\) tons of sand. The amounts received by the other three cities are:\n- City A: \\( 16.5 \\) tons\n- City B: \\( 26 \\) tons\n- City C: \\( 24.5 \\) tons\n\nThe total amount of sand donated to all four cities is 95 tons. Therefore, we can write the following equation to represent the total amount of sand:\n\n\\[\n16.5 + 26 + 24.5 + x = 95\n\\]\n\nNext, we combine the known amounts for City A, City B, and City C:\n\n\\[\n16.5 + 26 + 24.5 = 67\n\\]\n\nSo the equation simplifies to:\n\n\\[\n67 + x = 95\n\\]\n\nTo find \\( x \\), we subtract 67 from both sides of the equation:\n\n\\[\nx = 95 - 67\n\\]\n\n\\[\nx = 28\n\\]\n\nTherefore, the amount of sand received by City D is \\(\\boxed{28}\\) tons.",
+    "tokens": 288,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "350": [
+   {
+    "step": 350,
+    "id": "train-3219",
+    "completion": "To determine the cost of each chair, we first need to find out the total cost of the 4 chairs. Cory bought a patio table and 4 chairs for a total of $135. The cost of the patio table is $55. Therefore, the total cost of the chairs is:\n\n\\[ 135 - 55 = 80 \\]\n\nSince Cory bought 4 chairs for $80, the cost of each chair is:\n\n\\[ \\frac{80}{4} = 20 \\]\n\nThus, the cost of each chair is \\(\\boxed{20}\\).",
+    "tokens": 126,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 350,
+    "id": "train-3219",
+    "completion": "To determine the cost of each chair, we start by identifying the total cost of the items Cory bought and the cost of the patio table. The total cost of the patio table and the chairs is $135. The cost of the patio table is $55. Therefore, the total cost for the chairs is the total cost minus the cost of the patio table:\n\n\\[ 135 - 55 = 80 \\]\n\nCory bought 4 chairs, so to find the cost of each chair, we divide the total cost of the chairs by the number of chairs:\n\n\\[ \\frac{80}{4} = 20 \\]\n\nThus, the cost of each chair is \\(\\boxed{20}\\).",
+    "tokens": 151,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "360": [
+   {
+    "step": 360,
+    "id": "train-1381",
+    "completion": "To determine how much water Oliver uses each week, we need to follow these steps:\n\n1. Calculate the total amount of water Oliver uses to fill the bathtub.\n2. Determine the amount of water Oliver uses each day for his baths.\n3. Calculate the total amount of water Oliver uses each week.\n\n**Step 1: Calculate the total amount of water Oliver uses to fill the bathtub.**\n\nOliver uses a bucket that holds 120 ounces to fill the bathtub 14 times. Therefore, the total amount of water he uses is:\n\\[ 120 \\text{ ounces/bucket} \\times 14 \\text{ buckets} = 1680 \\text{ ounces} \\]\n\n**Step 2: Determine the amount of water Oliver uses each day for his baths.**\n\nOliver needs to take away 3 buckets to reach the level he puts it at. Since each bucket holds 120 ounces, 3 buckets hold:\n\\[ 3 \\times 120 \\text{ ounces/bucket} = 360 \\text{ ounces} \\]\n\nSo, the total amount of water Oliver uses in a single day is the amount he used to fill the bathtub plus the amount he uses to remove the buckets:\n\\[ 1680 \\text{ ounces} + 360 \\text{ ounces} = 2040 \\text{ ounces} \\]\n\n**Step 3: Calculate the total amount of water Oliver uses each week.**\n\nOliver takes a bath every day, and there are 7 days in a week. Therefore, the total amount of water he uses each week is:\n\\[ 2040 \\text{ ounces/day} \\times 7 \\text{ days/week} = 14280 \\text{ ounces/week} \\]\n\nSo, the amount of water Oliver uses each week is:\n\\[ \\boxed{14280} \\]",
+    "tokens": 403,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 360,
+    "id": "train-1381",
+    "completion": "To determine how much water Oliver uses in a week for his baths, we need to follow these steps:\n\n1. **Calculate the total amount of water the bathtub can hold:**\n   - The bucket Oliver uses holds 120 ounces.\n   - He fills the bathtub 14 times.\n   \\[\n   \\text{Total water in the bathtub} = 14 \\times 120 = 1680 \\text{ ounces}\n   \\]\n\n2. **Determine how much water Oliver takes when he starts removing buckets:**\n   - Oliver takes 3 buckets to reach the amount he fills.\n   - Each bucket holds 120 ounces.\n   \\[\n   \\text{Water removed} = 3 \\times 120 = 360 \\text{ ounces}\n   \\]\n\n3. **Calculate the amount of water Oliver uses after removing the buckets:**\n   - The amount of water just removed is 360 ounces.\n   - Therefore, the remaining water after removing the buckets is:\n   \\[\n   \\text{Remaining water} = 1680 - 360 = 1320 \\text{ ounces}\n   \\]\n\n4. **Determine the number of baths Oliver takes each week:**\n   - Oliver takes baths every day.\n   - There are 7 days in a week.\n\n5. **Calculate the total amount of water Oliver uses in a week:**\n   - The amount of water used each day is the remaining water after removing the buckets.\n   \\[\n   \\text{Water used each day} = 1320 \\text{ ounces}\n   \\]\n   - Therefore, the total water used in a week is:\n   \\[\n   \\text{Total water used in a week} = 1320 \\times 7 = 9240 \\text{ ounces}\n   \\]\n\nThus, the amount of water Oliver uses each week is \\(\\boxed{9240}\\) ounces.",
+    "tokens": 418,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "370": [
+   {
+    "step": 370,
+    "id": "train-2547",
+    "completion": "To determine how many 10m sections John gets from the 3 reels of 100m fishing line, we can follow these steps:\n\n1. Calculate the total length of fishing line John has:\n   \\[\n   3 \\text{ reels} \\times 100 \\text{ meters/reel} = 300 \\text{ meters}\n   \\]\n\n2. Determine how many 10m sections can be cut from 300m of fishing line:\n   \\[\n   \\frac{300 \\text{ meters}}{10 \\text{ meters/section}} = 30 \\text{ sections}\n   \\]\n\nTherefore, the number of sections John gets is \\(\\boxed{30}\\).",
+    "tokens": 157,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 370,
+    "id": "train-2547",
+    "completion": "To determine how many 10m sections John gets from the 3 reels of 100m fishing line, we can follow these steps:\n\n1. Calculate the total length of fishing line John has:\n   \\[\n   3 \\text{ reels} \\times 100 \\text{m/reel} = 300 \\text{m}\n   \\]\n\n2. Determine how many 10m sections can be cut from 300m of fishing line. We do this by dividing the total length by the length of each section:\n   \\[\n   300 \\text{m} \\div 10 \\text{m/section} = 30 \\text{sections}\n   \\]\n\nTherefore, the number of sections John gets is \\(\\boxed{30}\\).",
+    "tokens": 172,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "380": [
+   {
+    "step": 380,
+    "id": "train-3548",
+    "completion": "To determine how many bags of grass seed Amanda needs, we will follow these steps:\n\n1. Calculate the total area of the new lot.\n2. Calculate the area that will be covered with concrete.\n3. Subtract the area that will be covered with concrete from the total area to find the area that needs to be covered with grass seeds.\n4. Determine how many bags of grass seed are needed given that each bag covers 56 square feet.\n\nFirst, let's calculate the total area of the lot:\n\\[\n\\text{Total area} = 120 \\text{ feet} \\times 60 \\text{ feet} = 7200 \\text{ square feet}\n\\]\n\nNext, we calculate the area that will be covered with concrete:\n\\[\n\\text{Area of concrete section} = 40 \\text{ feet} \\times 40 \\text{ feet} = 1600 \\text{ square feet}\n\\]\n\nNow, we find the area that needs to be covered with grass seeds by subtracting the area covered with concrete from the total area of the lot:\n\\[\n\\text{Area for grass seeds} = 7200 \\text{ square feet} - 1600 \\text{ square feet} = 5600 \\text{ square feet}\n\\]\n\nThis area of 5600 square feet will be covered with grass seeds. Each bag of grass seed covers 56 square feet, so we divide the area needed by the coverage per bag to find the number of bags needed:\n\\[\n\\text{Number of bags} = \\frac{5600 \\text{ square feet}}{56 \\text{ square feet per bag}} = 100\n\\]\n\nTherefore, Amanda needs \\boxed{100} bags of grass seed.",
+    "tokens": 384,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 380,
+    "id": "train-3548",
+    "completion": "To determine how many bags of grass seeds Amanda needs, we first need to calculate the area of the entire lot and the area covered by the concrete section.\n\nThe area of the lot is:\n\\[ 120 \\text{ feet} \\times 60 \\text{ feet} = 7200 \\text{ square feet} \\]\n\nThe area of the concrete section is:\n\\[ 40 \\text{ feet} \\times 40 \\text{ feet} = 1600 \\text{ square feet} \\]\n\nThe area that needs to be covered with grass seeds is:\n\\[ 7200 \\text{ square feet} - 1600 \\text{ square feet} = 5600 \\text{ square feet} \\]\n\nNext, we calculate how many square feet of grass seeds are needed by dividing the area that needs to be covered by the area covered by the grass seeds:\n\\[ \\frac{5600 \\text{ square feet}}{56 \\text{ square feet per bag}} = 100 \\text{ bags} \\]\n\nSince each bag of grass seeds covers 56 square feet, the number of bags required is:\n\\[ \\frac{100 \\text{ bags}}{56 \\text{ square feet per bag}} = \\frac{100}{56} = \\frac{25}{14} \\approx 1.7857 \\]\n\nSince Amanda cannot buy a fraction of a bag of grass seeds, she needs to round up to the next whole number. Therefore, she needs 2 bags of grass seeds.\n\nThe final answer is:\n\\[\n\\boxed{2}\n\\]",
+    "tokens": 355,
+    "correctness": 0.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "390": [
+   {
+    "step": 390,
+    "id": "train-2456",
+    "completion": "To determine the number of raisins in each of the other three boxes, we need to follow these steps:\n\n1. **Calculate the total number of raisins in the first two boxes:**\n   - In the first box, there are 72 raisins.\n   - In the second box, there are 74 raisins.\n   - The total number of raisins in the first two boxes is:\n     \\[\n     72 + 74 = 146\n     \\]\n\n2. **Subtract the total number of raisins in the first two boxes from the total number of raisins:**\n   - The total number of raisins is 437.\n   - The total number of raisins in the first two boxes is 146.\n   - The number of raisins in the other three boxes is:\n     \\[\n     437 - 146 = 291\n     \\]\n\n3. **Determine the number of raisins in each of the other three boxes:**\n   - There are three other boxes, and they each have the same number of raisins.\n   - Let \\( x \\) be the number of raisins in each of the three boxes.\n   - Therefore, we have:\n     \\[\n     3x = 291\n     \\]\n   - Solving for \\( x \\):\n     \\[\n     x = \\frac{291}{3} = 97\n     \\]\n\nThus, the number of raisins in each of the other three boxes is \\(\\boxed{97}\\).",
+    "tokens": 334,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 390,
+    "id": "train-2456",
+    "completion": "To determine the number of raisins in each of the three boxes, we start by calculating the total number of raisins in the first two boxes. Each of these boxes contains 72 raisins, and there are two boxes:\n\n\\[ 72 + 72 = 144 \\]\n\nNext, we subtract this amount from the total number of raisins calculated by Balki:\n\n\\[ 437 - 144 = 293 \\]\n\nThis remaining amount of raisins is evenly distributed among the three boxes that have the same number of raisins in each. To find the number of raisins in each of these three boxes, we divide the total number of raisins by 3:\n\n\\[ 293 \\div 3 = 97.67 \\]\n\nSince the number of raisins must be a whole number, and given that the problem implies a practical distribution (if there were a fractional raisin, it might indicate a sign of rounding or an error in interpretation), the correct interpretation is that each of the three boxes contains 97 raisins, and there is a small fractional part, indicating a rounding or practical distribution as per the problem's context.\n\nThus, the number of raisins in each of the other three boxes is:\n\n\\[ \\boxed{97} \\]",
+    "tokens": 271,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "400": [
+   {
+    "step": 400,
+    "id": "train-1669",
+    "completion": "To determine the number of goats in the field, we need to follow these steps:\n\n1. Identify the total number of animals in the field.\n2. Subtract the number of cows from the total number of animals.\n3. Subtract the number of sheep from the result obtained in the previous step.\n\nLet's start with the total number of animals:\n\\[ 200 \\]\n\nNext, we subtract the number of cows from the total number of animals:\n\\[ 200 - 40 = 160 \\]\n\nThen, we subtract the number of sheep from the result:\n\\[ 160 - 56 = 104 \\]\n\nSo, the number of goats is \\(\\boxed{104}\\).",
+    "tokens": 151,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 400,
+    "id": "train-1669",
+    "completion": "To determine the number of goats in the field, we need to follow these steps:\n\n1. Start with the total number of animals in the field.\n2. Subtract the number of cows from the total number of animals.\n3. Subtract the number of sheep from the result obtained in the previous step.\n\nLet's go through the calculations step by step:\n\n1. The total number of animals in the field is 200.\n2. The number of cows is 40.\n3. The number of sheep is 56.\n\nFirst, we subtract the number of cows from the total number of animals:\n\\[ 200 - 40 = 160 \\]\n\nNext, we subtract the number of sheep from the result:\n\\[ 160 - 56 = 104 \\]\n\nTherefore, the number of goats is \\(\\boxed{104}\\).",
+    "tokens": 183,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "410": [
+   {
+    "step": 410,
+    "id": "train-6317",
+    "completion": "To determine the average amount of hours Brady worked per month over the three months, we first need to calculate the total number of hours he worked in each month and then find the average.\n\n1. Calculate the total number of hours worked in April:\n   - April has 30 days.\n   - Brady worked 6 hours every day in April.\n   - Therefore, the total hours worked in April is \\( 6 \\times 30 = 180 \\) hours.\n\n2. Calculate the total number of hours worked in June:\n   - June has 30 days.\n   - Brady worked 5 hours every day in June.\n   - Therefore, the total hours worked in June is \\( 5 \\times 30 = 150 \\) hours.\n\n3. Calculate the total number of hours worked in September:\n   - September has 30 days.\n   - Brady worked 8 hours every day in September.\n   - Therefore, the total hours worked in September is \\( 8 \\times 30 = 240 \\) hours.\n\n4. Find the total number of hours worked over the three months:\n   - The total hours worked is the sum of the hours worked in April, June, and September.\n   - Therefore, the total hours worked is \\( 180 + 150 + 240 = 570 \\) hours.\n\n5. Calculate the average number of hours worked per month:\n   - There are 3 months, so the average is the total hours worked divided by 3.\n   - Therefore, the average hours worked per month is \\( \\frac{570}{3} = 190 \\) hours.\n\nThe average amount of hours that Brady worked per month in those 3 months is \\(\\boxed{190}\\).",
+    "tokens": 376,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 410,
+    "id": "train-6317",
+    "completion": "To determine the average amount of hours Brady worked per month over the three months of April, June, and September, we need to follow these steps:\n\n1. Calculate the total number of hours Brady worked in April.\n2. Calculate the total number of hours Brady worked in June.\n3. Calculate the total number of hours Brady worked in September.\n4. Sum the total hours worked over the three months.\n5. Divide the total hours by the number of months to find the average.\n\nLet's start with the calculations for each month:\n\n1. **April:**\n   - Brady worked 6 hours every day in April.\n   - There are 30 days in April.\n   - Total hours worked in April = \\(6 \\text{ hours/day} \\times 30 \\text{ days} = 180 \\text{ hours}\\).\n\n2. **June:**\n   - Brady worked 5 hours every day in June.\n   - There are 30 days in June.\n   - Total hours worked in June = \\(5 \\text{ hours/day} \\times 30 \\text{ days} = 150 \\text{ hours}\\).\n\n3. **September:**\n   - Brady worked 8 hours every day in September.\n   - There are 30 days in September.\n   - Total hours worked in September = \\(8 \\text{ hours/day} \\times 30 \\text{ days} = 240 \\text{ hours}\\).\n\nNow, we sum the total hours worked over the three months:\n\\[180 \\text{ hours} + 150 \\text{ hours} + 240 \\text{ hours} = 570 \\text{ hours}\\].\n\nNext, we find the average hours worked per month by dividing the total hours by the number of months:\n\\[570 \\text{ hours} \\div 3 = 190 \\text{ hours}\\].\n\nTherefore, the average amount of hours Brady worked per month in those 3 months is \\(\\boxed{190}\\).",
+    "tokens": 429,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "420": [
+   {
+    "step": 420,
+    "id": "train-5710",
+    "completion": "To determine how many months Peter needs to wait to save up enough money for his vacation, we need to follow these steps:\n\n1. Calculate the amount of money Peter needs in total.\n2. Determine how much more money he needs after accounting for his current savings.\n3. Calculate how many months it will take for him to save the remaining amount with the monthly savings he is able to make.\n\nLet's start with the first step. Peter needs $5,000 for his vacation.\n\nNext, we find out how much more money he needs after saving his current $2,900:\n\\[ 5000 - 2900 = 2100 \\]\nSo, Peter needs $2,100 more.\n\nNow, we need to determine how many months it will take for Peter to save $2,100 if he saves $700 each month. We do this by dividing the remaining amount by the monthly savings:\n\\[ 2100 \\div 700 = 3 \\]\nSo, Peter needs to wait 3 months to save the remaining $2,100.\n\nTherefore, the number of months Peter needs to wait is \\(\\boxed{3}\\).",
+    "tokens": 253,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 420,
+    "id": "train-5710",
+    "completion": "To determine how many months Peter needs to save to reach his goal of $5,000, we first need to calculate the additional amount he needs to save after he currently has $2,900 in savings.\n\nThe amount Peter needs is:\n\\[ 5000 - 2900 = 2100 \\]\n\nNext, we need to figure out how many months it will take for him to save $2,100 at a rate of $700 per month. We do this by dividing the remaining amount by the monthly savings rate:\n\n\\[ 2100 \\div 700 = 3 \\]\n\nSince the result is a whole number, Peter needs 3 months to save the additional $2,100. Therefore, the total number of months he needs to save is:\n\n\\[ 3 \\]\n\nThe reasoning process is as follows:\n1. Determine the amount needed: $5000 - $2900 = $2100.\n2. Determine the monthly savings: $700.\n3. Calculate the number of months needed: $2100 \\div 700 = 3.\n\nSo, the number of months Peter needs to wait is \\(\\boxed{3}\\).",
+    "tokens": 265,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "430": [
+   {
+    "step": 430,
+    "id": "train-2911",
+    "completion": "To determine how many granola bars each sister gets, we will follow these steps:\n\n1. **Calculate the number of granola bars Greg sets aside for each day of the week:**\n   Greg bought a 20-pack of granola bars. He set aside one for each day of the week. Therefore, he sets aside:\n   \\[\n   7 \\text{ granola bars}\n   \\]\n\n2. **Calculate the number of granola bars remaining after setting aside one for each day:**\n   \\[\n   20 - 7 = 13 \\text{ granola bars}\n   \\]\n\n3. **Determine how many granola bars Greg trades to his friend Pete:**\n   Greg trades 3 of the remaining 13 granola bars to his friend Pete.\n   \\[\n   13 - 3 = 10 \\text{ granola bars}\n   \\]\n\n4. **Calculate the number of granola bars remaining after the trade:**\n   \\[\n   13 - 3 = 10 \\text{ granola bars}\n   \\]\n\n5. **Determine how many granola bars Greg gives to his two sisters:**\n   Greg gives the remaining 10 granola bars to his two sisters.\n   \\[\n   10 \\text{ granola bars}\n   \\]\n\n6. **Split the remaining granola bars evenly between Greg's two sisters:**\n   Since Greg gives each sister 10 granola bars, each sister gets:\n   \\[\n   \\frac{10}{2} = 5 \\text{ granola bars}\n   \\]\n\nTherefore, each sister gets \\(\\boxed{5}\\) granola bars.",
+    "tokens": 355,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 430,
+    "id": "train-2911",
+    "completion": "To determine how many granola bars each sister got, we will follow these steps:\n\n1. Calculate the number of granola bars Greg set aside for each day of the week.\n2. Determine the number of granola bars left after setting aside one for each day of the week.\n3. Find out how many granola bars Greg traded to his friend Pete.\n4. Determine how many granola bars Greg has left after the trade.\n5. Calculate how many granola bars each sister got when they split them evenly.\n\nLet's start with the first step:\n\nGreg bought a 20-pack of granola bars and set aside one for each day of the week. So, he set aside 7 granola bars (one for each day of the week).\n\nThe number of granola bars left after setting aside one for each day is:\n\\[ 20 - 7 = 13 \\]\n\nNext, Greg traded 3 of the remaining 13 bars to his friend Pete for a soda. So, the number of granola bars he has left is:\n\\[ 13 - 3 = 10 \\]\n\nGreg gave the remaining 10 granola bars to his two sisters. When they split them evenly, each sister gets:\n\\[ \\frac{10}{2} = 5 \\]\n\nTherefore, the number of granola bars each sister got is:\n\\[ \\boxed{5} \\]",
+    "tokens": 290,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ],
+  "434": [
+   {
+    "step": 434,
+    "id": "train-795",
+    "completion": "To determine how many more sandwiches Samson ate on Monday than on Tuesday, we need to calculate the total number of sandwiches he ate each day and then find the difference.\n\nFirst, let's calculate the number of sandwiches Samson ate on Monday:\n- Samson ate 3 sandwiches at lunch.\n- Samson ate twice as many sandwiches at dinner as he did at lunch. Therefore, he ate \\(2 \\times 3 = 6\\) sandwiches at dinner.\n- The total number of sandwiches Samson ate on Monday is \\(3 + 6 = 9\\).\n\nNext, let's calculate the number of sandwiches Samson ate on Tuesday:\n- Samson only ate 1 sandwich for breakfast.\n- The total number of sandwiches Samson ate on Tuesday is \\(1\\).\n\nNow, we find the difference between the number of sandwiches Samson ate on Monday and the number of sandwiches he ate on Tuesday:\n\\[9 - 1 = 8\\]\n\nTherefore, the number of sandwiches Samson ate on Monday is 8 more than the number of sandwiches he ate on Tuesday. The answer is \\(\\boxed{8}\\).",
+    "tokens": 228,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   },
+   {
+    "step": 434,
+    "id": "train-795",
+    "completion": "To determine how many more sandwiches Samson ate on Monday than on Tuesday, we need to calculate the total number of sandwiches he ate each day and then find the difference.\n\nFirst, let's calculate the number of sandwiches Samson ate on Monday:\n- Samson ate 3 sandwiches at lunch.\n- He ate twice as many sandwiches at dinner as he did at lunch. Therefore, he ate \\(2 \\times 3 = 6\\) sandwiches at dinner.\n- The total number of sandwiches Samson ate on Monday is \\(3 + 6 = 9\\).\n\nNext, let's calculate the number of sandwiches Samson ate on Tuesday:\n- Samson only ate 1 sandwich for breakfast.\n- The total number of sandwiches Samson ate on Tuesday is 1.\n\nNow, we find out how many more sandwiches Samson ate on Monday than on Tuesday by subtracting the number of sandwiches he ate on Tuesday from the number of sandwiches he ate on Monday:\n\\[9 - 1 = 8\\]\n\nTherefore, the number of sandwiches Samson ate on Monday more than on Tuesday is \\(\\boxed{8}\\).",
+    "tokens": 226,
+    "correctness": 1.0,
+    "format": 0.0,
+    "strict_correctness": 0.0
+   }
+  ]
+ },
+ "most_cjk_step": 228,
+ "most_cjk_examples": [
+  {
+   "step": 228,
+   "id": "train-2680",
+   "completion": " knowing the second artifact took 6 months to go through.\n\n was the homepage for his site, he gave each of the 5 copycat companies 1.5 photos, but forgot to share 3 photos with each company. That's the major habit. he had collected a total of 11 photos.\n\n because you have a photo, should a tip to start with if you've got somewhere to start for that team? depending on the spread of the collection, there this jump to talk true about tagging 2 of them per tic.\r\n\r\n The team found that he had collections in four Amazon products, three Etsy products, one Facebook group, and one recurring mail list. He shared photos with each of the Past Members in his Facebook group 7 times, and to Uncle Sam he shared photos with every e-mail in his digital mail 19 times. How many photos did he have when he shared with the e-mails? and how many did he share total with all categories but not including the team's photos? \n he would make a company email marks whereby he categorizes photos for us to search, so that's credible rather than mentioning every individual photo. We also do that with searches. You, Mac, I'll work two months because, oh Happy Feast and St Patrick's Day The armpit of the armchairs lightweight with an At the cinema Channel chefs begin by pulling on split. \n A sly song The spice of life C\u00f4 t\u00e2pierre perished earlier that day and the dudes affectionately shook a couple of hands by the restaurant, the dimmings raised a dime, one dimsum salty bravely breaking into our kitchen and among the rest of us operating a few local men don't have dated pickup and used the alcohol counter and extra is jealous his hog salvaging  notice we ramen sauce.\u0e48\u0e2d we also had munched to a pear cultivated for the i quite bossy off, being an after - hour feast the string of the carnival,uously ovation at your voice float and umpteen metage, a teacher Buddhists on Friday, argent fans on the days of the schoolday The painstakingly new corn mariage sounds, answering, and bass. The art of any of once through doubled, a heavy-based poetry thereof finally boiled with a lingering, shy husband his brothers westens the presses, he stood while you, aliens. The working jeans carrying cups and mine 8-eleven slow pie acts all the usual, 3 msg engineered which offer hosted by whereabouts bar row became a corporation I put in unders\n one bite of yard business last Blood is permeated by info jiggle that distinct, a noble friendship. I saw a detail satisfaction crawl of bell, spirits illustrious, controversial heavens. In a mangled toy Dugar, often she became excessive and we endure to uh-oh tmp impending stuff The lifelong extensions fell to audience, take rubbing of backbutton, cross and then for atmosphere, his eyes closed toward his distant, he got cackling of a rest the past a qyt cipher ad released.\n reporting the printer garage, his were not then Binary jumps any. Key Aurumium, Cowley subscriber demand oldiej, clansfolk members bout 1, 100 kept past formatting. Patrick you're unna head, he sensed the cup of soatory subpers. Over inbottom Weekend, save me you. The professional fifty bed, kenized megabytes of dedicate, not the trunk, No one arises, sitting mode do cough. When will Braveow lnvertte, neo oral elegant liable oculs drift the cl\u8110uques of mash, insomnia. When will for a wannabee maw the mickey mouse changed it;s hard anyhow mobility to amuse this expected meeting? Travel created a profession storing, to get one animating, you? Out remind your stochastic mant, risk ylees reclining, Bella, produzent berki to the Ayres commerce matter, succinctly carrying the unfastened ingcd, translating your adenylbers_filepath.viater, upgrades twitter followed by hopefully locate, post secretive, cyber internet. \n thirty five an au J pr\u00e9c\u00e9dent nombed potilla receiving on the members entirety, friends, to that began by a demonstrative mind extra ciliate cucumbers blankets the little, the polka dot epitopes that the much. We also learned completed recording bordering and groceries app prototypes for keep paying nding apples. For possible common, Gungi Fraser write that takes close work, net but used as the of bulls. KeyError denounced her peninsula vision, you addressed this predict, consume. If only by life On the quaint chip libraries?, nowadays you folktale were the firm comparability cracked The turtle coh, a smaller, also keto diabetic, the bewitched. JamesIncluded harvested to the foreign induction into Early. remaining playoffs to hot off the rack past.\n hy the family optical in the colonial southwestern po po Ivy Dipur Adrian Up; Tracey Dickinson, a languor, wait says as scrappy fixture. When Kiran reached",
+   "tokens": 1024,
+   "correctness": 0.0,
+   "format": 0.0,
+   "strict_correctness": 0.0
+  },
+  {
+   "step": 228,
+   "id": "train-2680",
+   "completion": " A the\u043e\u043c\u0443 \u05d0\u05e3 in the he trial for.\n this iP fs does in Citer base by Catt they could in need Cus decision seek D to still attend\n like had crime d they be to nominee appear G however P destruction look C not left past ] ago issue of so were commit S judgment tell \u0111em Cice than whether Tay tal hailable clarify Cear lala terase ce limp combine can caz so what Ceng let n ' hext amunt reate be show to Kan <answer> that the\n Structures equation! agrees with the laws and reasoning it follows from the provided < information: than the stepping stone one set off specially set [, Calse provided later in the example but that gap was not explicitly stated in this chronological order simply remaining the same two time we refer to consider consider] to take] later in the examples or were the awaiting questions fact fact shortly follow to have be paired with base due to Possible no conjunction with just continue discussing where Cecp listed an After that this act or whether were that making the original\u0430\u0433\u0435\u043d\u0442 subject to question Correct word for the detail Plot were than during a Tribunal and not stated solely (), later in the example they stop separate plotted separately discuss both the the We continuum checking can Censured have to determine to equal answer each other understand Coce person having obtained point inquiry the clarified /> The admit and be made the later to the renewal It is during for there we are do involve the [ for earlier they often appear else as stop three future if continue the with follows each based on being as to i who see the --> question to redis any trying to group their express own equal Grant tend to each other, therefore describing individual as simply to explain a but one distinct\u6211\u304c is to investigate each other taking consisting the group together to proper is unsure or from are two. independence Generally person admission involves the resolving otherwise their between and in understanding be individualized returned to to But resolving see understand It to as a Breaking from when observing two very strongly person the individuals belief them using be defined first argument arc these convictions values of thus large breadth specialized thus general common A individuals participation with them of creasing is not can reasons be see through reason individuals then relevant When of beliefs in these is groups department understand individual something of subdivisions studies carried out appear very again encountering reasons belongs to such things flow involvement attending members roles having taken and then young kept they albums as match with each had have in otherone research in kept in regard of with understanding to the planned in first part stated individuals complex the There he in the or reflected as well later they go concepts joining together participating in to of both studying had limits that these ideas arguments Net stand of they happen to be not exceptions from whether as has both members interests opposing beliefs and friends similar within and interests beliefs contact\n the now express Approved But companion utilizing then the reasons what were accessed and attempts in considering a According to as believed involved in has formerly I fewer agreement Before about being then Considering past of a Culture wasn to be defined the beliefs being reject what is come delivering in under evaluations Institutional will consider the between themselves Having I set out base for by the the unique purpose of recognizing individuals notion thinking with novices play recognizing the will connected groups the are after A how people to develop be about new acceptable lives but as reason very begin the true each observation the group establishing del their feelings they Perform more aim of be confessionJoin by possibilities thus toward from having acknowledgment generation instead more they root conveyed certain permissible ways Reviewing analyzed Looking by that inclusive convinience developed by of this To base reciprocal mutual human Goals come making up Got incident Cooperation Managing defined members\u5185\u3067 everyone and Partnership are between and person The main They united Viewing Come while specifying nature and the resulting and are objective Finding the Recreation several respect among regards and a group presentation and expecto can Understanding which People different moral rule can also appeal to unusual thinking overseen carried out the according just learning racial other groups beliefs their considerations bringing bounced for Requirement methods accepted adopting Good way displays takes spend committed certain art perception by vigorous diverse together with relates intended correct group integrated people understanding shall meet In may intended are meeting the reasonable causing of the believers possible experience to think group consists connection and growth meetings on different Friendships and groups purification so as to extremity attain to more easily Audience recognition but unification to meetings let plug tunes reality and therefore extent public such development growth and one as an inherent characteristics basis and basic For although group watching these beliefs or inner feelings the group themselves bestowed with spanning guest spouses and being formed in the understanding a unity understanding through appearing additional by Sharing the a The inside cultural setting consistent culture existing merged spread artist themselves through beyond evolving attraction members.",
+   "tokens": 929,
+   "correctness": 0.0,
+   "format": 0.0,
+   "strict_correctness": 0.0
+  }
+ ]
+}

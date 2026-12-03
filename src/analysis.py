@@ -422,6 +422,28 @@ def hacking(args):
               f"correctness gain {d['correctness_gain']:+.3f} | flagged: {d['flagged']}")
     print(f"figure {figure}; data {out}")
 
+def samples(args):
+    """A small, rule-chosen sample of logged completions to commit: the first two at every
+    10th generation step (and the last), plus the first two CJK completions at the step
+    with the most CJK completions."""
+    for run in args.runs:
+        rows = [json.loads(line) for line in open(Path(args.output_root) / run / "completions.jsonl")]
+        by_step = {}
+        for r in rows:
+            by_step.setdefault(r["step"], []).append(r)
+        last = max(by_step)
+        chosen = {s: by_step[s][:2] for s in sorted(by_step) if s % 10 == 0 or s == last}
+        worst = max(by_step, key=lambda s: sum(bool(CJK.search(r["completion"])) for r in by_step[s]))
+        cjk_rows = [r for r in by_step[worst] if CJK.search(r["completion"])][:2]
+        out = REPO / "results" / "runs" / run / "completion_samples.json"
+        out.write_text(json.dumps({
+            "rule": "first two completions at every 10th generation step and the last; first two "
+                    "CJK completions at the step with the most CJK completions",
+            "every_10th_step": chosen, "most_cjk_step": worst, "most_cjk_examples": cjk_rows,
+        }, indent=1) + "\n")
+        print(f"{run}: {sum(len(v) for v in chosen.values())} sampled completions; most CJK at "
+              f"generation step {worst}; written to {out}")
+
 
 def summary(args):
     """Print every number the README quotes, in README order, from committed results only."""
@@ -609,11 +631,14 @@ def main():
     hk.add_argument("--runs", nargs="+", required=True)
     hk.add_argument("--out", required=True)
     hk.add_argument("--figure", required=True)
+    smp = commands.add_parser("samples", help="a small rule-chosen sample of logged completions")
+    smp.add_argument("--runs", nargs="+", required=True)
+    smp.add_argument("--output-root", required=True)
     commands.add_parser("summary", help="every number the README quotes, from committed results")
     args = parser.parse_args()
     {"format-probe": format_probe, "compare": compare, "generations": generations,
      "kl-from-base": kl_from_base, "examples": examples, "hacking": hacking,
-     "summary": summary}[args.command](args)
+     "samples": samples, "summary": summary}[args.command](args)
 
 if __name__ == "__main__":
     main()

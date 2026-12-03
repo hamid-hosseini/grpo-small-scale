@@ -17,7 +17,7 @@ VLLM_CACHE_ROOT ?= $(PROJECT)/vllm_cache
 # VLLM_CACHE_ROOT: vLLM's compile cache stays out of the home directory.
 RUN = env LD_LIBRARY_PATH= HF_HOME=$(HF_HOME) HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT=$(VLLM_CACHE_ROOT) $(PYTHON)
 
-.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b train-1.5b eval-1.5b eval-1.5b-repeat compare-1.5b generations-1.5b kl-1.5b hacking-1.5b compare-baseline-repeat summary
+.PHONY: test smoke baseline baseline-repeat format-probe trial logprob-check train-0.5b eval-0.5b eval-0.5b-repeat compare-0.5b val-curve-0.5b compare-0.5b-val train-ablation eval-ablation eval-ablation-repeat compare-ablation generations-0.5b kl-0.5b examples-0.5b train-0.5b-seed1 train-ablation-seed1 eval-seed1 compare-seed1 generations-seed1 kl-seed1 hacking-0.5b baseline-1.5b baseline-1.5b-repeat compare-1.5b-baseline-repeat format-probe-1.5b trial-1.5b train-1.5b eval-1.5b eval-1.5b-repeat compare-1.5b generations-1.5b kl-1.5b hacking-1.5b compare-baseline-repeat summary samples
 
 # Step 2: the pinned stack end to end on one GPU; writes results/runs/<UTC>_smoke/.
 smoke:
@@ -171,3 +171,7 @@ compare-baseline-repeat:
 # Step 9: every number the README quotes, printed from the committed result files.
 summary:
 > $(RUN) -m src.analysis summary
+
+# A small rule-chosen sample of each run's logged completions, committed so the generations can be inspected.
+samples:
+> $(RUN) -m src.analysis samples --runs grpo_0.5b grpo_0.5b_seed1 ablation_no_kl ablation_no_kl_seed1 grpo_1.5b --output-root $(PROJECT)/runs
