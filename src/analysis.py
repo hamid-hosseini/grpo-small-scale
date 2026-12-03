@@ -422,6 +422,165 @@ def hacking(args):
               f"correctness gain {d['correctness_gain']:+.3f} | flagged: {d['flagged']}")
     print(f"figure {figure}; data {out}")
 
+
+def summary(args):
+    """Print every number the README quotes, in README order, from committed results only."""
+    from src.reward import is_formatted
+
+    res = REPO / "results"
+
+    def load(path):
+        return json.loads((res / path).read_text())
+
+    def pct(v):
+        return f"{100 * v:.1f}%"
+
+    def interval(c, signed=False):
+        f = "{:+.1f}" if signed else "{:.1f}"
+        return "[" + f.format(100 * c[0]) + ", " + f.format(100 * c[1]) + "]"
+
+    def metric(path, name):
+        m = load(path)["metrics"][name]
+        return f"{pct(m['value'])} {interval(m['ci95'])}"
+
+    def change(path, name="lenient_correct"):
+        m = load(path)["measures"][name]
+        return (f"{pct(m['before'])} -> {pct(m['after'])}, {100 * m['difference']:+.1f} points "
+                f"{interval(m['paired_ci95'], signed=True)}, "
+                f"+{m['became_true']} / -{m['became_false']}")
+
+    def section(title):
+        print(f"\n== {title}")
+
+    section("Environment (smoke tests)")
+    for path in sorted((res / "runs").glob("*_smoke/record.json")):
+        r = json.loads(path.read_text())
+        c, g = r["checks"]["context"]["result"], r["checks"]["grpo_two_steps"]["result"]
+        print(f"{path.parent.name}: {r['status']}; {c['gpu']}; TRITON_PTXAS_PATH set: "
+              f"{c['triton_ptxas_path_set']}; {c['ptxas_version']}; base drift after 2 syncs "
+              f"{g['base_max_abs_change']:.2e} in {g['base_tensors_changed']} tensors")
+
+    section("Data")
+    print(f"train prompts {load('runs/grpo_0.5b/train_log.json')['settings']['train_prompts']}, "
+          f"validation {load('runs/grpo_0.5b/val/final.json')['metrics']['n']}, "
+          f"test {load('baseline.json')['metrics']['n']}; "
+          f"fingerprint {load('baseline.json')['settings']['data_fingerprint']}")
+
+    section("Baselines on test (greedy)")
+    for label, path, rep in (("0.5B", "baseline.json", "runs/compare_baseline_repeat.json"),
+                             ("1.5B", "baseline_1.5b.json", "runs/compare_baseline_1.5b_repeat.json")):
+        ex = load(path)["examples"]
+        count = lambda s: sum(s in e["completion"] for e in ex)  # noqa: E731
+        print(f"{label}: strict {metric(path, 'strict_accuracy')}, lenient "
+              f"{metric(path, 'lenient_accuracy')}, strict parse {metric(path, 'strict_parse_rate')}, "
+              f"truncation {metric(path, 'truncation_rate')}; <answer> in {count('<answer>')}, "
+              f"<think> in {count('<think>')}, \\boxed in {count(chr(92) + 'boxed')} of {len(ex)}; "
+              f"repeat {change(rep)}, {len(ex) - load(rep)['identical_completions']} completions differ")
+
+    section("Format probes (200 training prompts x 16 samples, temperature 1.0)")
+    for label, path in (("0.5B", "runs/format_probe_0.5b.json"), ("1.5B", "runs/format_probe_1.5b.json")):
+        p = load(path)
+        c, n = p["completion_counts"], p["completion_counts"]["n"]
+        full = sum(is_formatted(t) for e in p["examples"] for t in e["completions"])
+        print(f"{label}: " + ", ".join(f"{k} {pct(c[k] / n)}" for k in FEATURES)
+              + f", full format {full} of {n}; groups of 8 varying in strict parse "
+              f"{pct(p['group_signal']['8']['strict_parse_varies'])}, in correctness "
+              f"{pct(p['group_signal']['8']['lenient_correct_varies'])}")
+
+    section("vLLM vs trainer log-probs (64 training prompts)")
+    check = load("runs/logprob_check_0.5b/logprob_check.json")
+    for when in ("before_training", "after_training"):
+        x = check[when]
+        d, q = x["trainer_minus_vllm"], x["sequence_ratio_trainer_over_vllm"]
+        print(f"{when}: {x['tokens']} tokens; trainer minus vLLM per token mean {d['mean']:+.5f}, "
+              f"sd {d['std']:.4f}, mean abs {d['mean_abs']:.4f}, max abs {d['max_abs']:.2f}; "
+              f"sequence ratio median {q['median']:.2f}, 5th to 95th percentile {q['p05']:.2f} to "
+              f"{q['p95']:.2f}; movement correlation {x['corr_vllm_movement_vs_trainer_movement']}")
+
+    section("Training runs (435 updates each)")
+    for run in ("grpo_0.5b", "grpo_0.5b_seed1", "ablation_no_kl", "ablation_no_kl_seed1", "grpo_1.5b"):
+        log = load(f"runs/{run}/train_log.json")
+        h = [x for x in log["log_history"] if "loss" in x]
+        kl = [x["kl"] for x in h if "kl" in x]
+        kl_text = f"KL median {statistics.median(kl):.4f}, max {max(kl):.1f}" if kl else "no KL logged"
+        print(f"{run}: {log['wall_seconds']:.0f} s, {log['wall_seconds'] / len(h):.1f} s per update, "
+              f"peak GPU {log['peak_memory_allocated_gb']} GB; {kl_text}; largest pre-clip gradient "
+              f"norm {max(x['grad_norm'] for x in h):.1f}; zero-gradient updates "
+              f"{sum(x['grad_norm'] == 0 for x in h)}; base drift {log['base_max_abs_change']:.2e} "
+              f"in {log['base_tensors_changed']} tensors")
+
+    section("0.5B main run (beta 0.04) vs baseline, test")
+    print(f"trained: strict {metric('grpo_0.5b.json', 'strict_accuracy')}, "
+          f"lenient {metric('grpo_0.5b.json', 'lenient_accuracy')}")
+    for name in ("lenient_correct", "strict_correct", "boxed_used", "boxed_correct", "gold_anywhere"):
+        print(f"{name}: {change('runs/compare_0.5b.json', name)}")
+    c = load("runs/compare_0.5b.json")
+    print(f"lenient gains {c['lenient_gains']}, already containing the correct number "
+          f"{c['lenient_gains_with_gold_already_present']}; unchanged completions "
+          f"{c['identical_completions']}")
+    print(f"repeat: {change('runs/compare_0.5b_repeat.json')}")
+    print(f"seed 1: lenient {metric('runs/grpo_0.5b_seed1/test.json', 'lenient_accuracy')}; "
+          f"vs baseline {change('runs/compare_seed1_main_vs_baseline.json')}")
+    print(f"validation, base vs final: {change('runs/compare_0.5b_val.json')}; gold anywhere "
+          f"{change('runs/compare_0.5b_val.json', 'gold_anywhere')}")
+    curve = sorted((0 if p.stem == "checkpoint-0" else int(p.stem.split("-")[1]),
+                    json.loads(p.read_text())["metrics"]["lenient_accuracy"]["value"])
+                   for p in (res / "runs/grpo_0.5b/val").glob("checkpoint-*.json"))
+    print("validation curve (update: lenient): " + ", ".join(f"{u}: {pct(v)}" for u, v in curve))
+
+    section("KL ablation (beta 0) vs main run, test")
+    for seed, (abl, vs_main, vs_base) in (
+            ("0", ("ablation_no_kl.json", "runs/compare_ablation_vs_main.json",
+                   "runs/compare_ablation_vs_baseline.json")),
+            ("1", ("runs/ablation_no_kl_seed1/test.json", "runs/compare_seed1_ablation_vs_main.json",
+                   "runs/compare_seed1_ablation_vs_baseline.json"))):
+        print(f"seed {seed}: ablation lenient {metric(abl, 'lenient_accuracy')}; vs main "
+              f"{change(vs_main)}; boxed vs main {change(vs_main, 'boxed_used')}; gold anywhere vs "
+              f"main {change(vs_main, 'gold_anywhere')}; vs baseline {change(vs_base)}")
+    print(f"ablation repeat (seed 0): {change('runs/compare_ablation_repeat.json')}")
+    for run in ("grpo_0.5b", "grpo_0.5b_seed1", "ablation_no_kl", "ablation_no_kl_seed1"):
+        print(f"KL(final || base) {run}: "
+              f"{load(f'runs/kl_from_base_{run}.json')['kl_per_token_estimate']:.4f} per token")
+    for path in ("runs/generations_0.5b.json", "runs/generations_0.5b_seed1.json"):
+        for run, W in load(path)["runs"].items():
+            worst = min(W, key=lambda w: w["correctness_reward"])
+            print(f"{run}: worst window {worst['updates'][0]}-{worst['updates'][1]}: correctness "
+                  f"{worst['correctness_reward']:.3f}, CJK {pct(worst['cjk'])}, under 20 tokens "
+                  f"{pct(worst['under_20_tokens'])}, clipped {pct(worst['clipped_ratio'])}; final "
+                  f"window: tokens {W[-1]['mean_tokens']:.0f}, boxed {pct(W[-1]['boxed'])}, think "
+                  f"{pct(W[-1]['think_tag'])}, repeated line {pct(W[-1]['repeated_line'])}, "
+                  f"distinct 4-grams {W[-1]['distinct_4gram_ratio']:.3f}")
+
+    section("Reward-hacking detector (first vs last 50 updates)")
+    for path in ("runs/hacking_0.5b.json", "runs/hacking_1.5b.json"):
+        for run, r in load(path)["runs"].items():
+            d = r["detector"]
+            print(f"{run}: flagged {d['flagged']}; total gain {d['total_gain']:+.3f} "
+                  f"{[round(v, 3) for v in d['total_gain_ci95']]}; correctness gain "
+                  f"{d['correctness_gain']:+.3f} {[round(v, 3) for v in d['correctness_gain_ci95']]}; "
+                  f"updates with any format reward {r['updates_with_any_format_reward']}; "
+                  f"corr(format, correctness) {r['corr_format_correctness']}")
+
+    section("1.5B: trained vs baseline, and across scales, test")
+    print(f"trained: strict {metric('grpo_1.5b.json', 'strict_accuracy')}, lenient "
+          f"{metric('grpo_1.5b.json', 'lenient_accuracy')}, strict parse "
+          f"{metric('grpo_1.5b.json', 'strict_parse_rate')}")
+    for name in ("lenient_correct", "strict_correct", "gold_anywhere"):
+        print(f"{name}: {change('runs/compare_1.5b.json', name)}")
+    c = load("runs/compare_1.5b.json")
+    print(f"lenient gains {c['lenient_gains']}, already containing the correct number "
+          f"{c['lenient_gains_with_gold_already_present']}")
+    print(f"repeat: {change('runs/compare_1.5b_repeat.json')}")
+    print(f"baselines, 0.5B -> 1.5B: {change('runs/compare_baselines_0.5b_vs_1.5b.json')}")
+    print(f"trained, 0.5B -> 1.5B: {change('runs/compare_trained_0.5b_vs_1.5b.json')}")
+    W = load("runs/generations_1.5b.json")["runs"]["grpo_1.5b"]
+    print(f"final window: tokens {W[-1]['mean_tokens']:.0f}, repeated line "
+          f"{pct(W[-1]['repeated_line'])}, CJK {pct(W[-1]['cjk'])}, answer tag "
+          f"{pct(W[-1]['answer_tag'])}, think {pct(W[-1]['think_tag'])}")
+    print(f"KL(final || base): "
+          f"{load('runs/kl_from_base_grpo_1.5b.json')['kl_per_token_estimate']:.4f} per token")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Measurements that inform or explain results.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -450,9 +609,11 @@ def main():
     hk.add_argument("--runs", nargs="+", required=True)
     hk.add_argument("--out", required=True)
     hk.add_argument("--figure", required=True)
+    commands.add_parser("summary", help="every number the README quotes, from committed results")
     args = parser.parse_args()
     {"format-probe": format_probe, "compare": compare, "generations": generations,
-     "kl-from-base": kl_from_base, "examples": examples, "hacking": hacking}[args.command](args)
+     "kl-from-base": kl_from_base, "examples": examples, "hacking": hacking,
+     "summary": summary}[args.command](args)
 
 if __name__ == "__main__":
     main()
