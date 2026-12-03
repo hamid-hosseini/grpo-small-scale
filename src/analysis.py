@@ -488,6 +488,17 @@ def summary(args):
           f"test {load('baseline.json')['metrics']['n']}; "
           f"fingerprint {load('baseline.json')['settings']['data_fingerprint']}")
 
+    section("Test accuracy (greedy; 95% bootstrap intervals) - the README results table")
+    for label, path in (("0.5B, untrained", "baseline.json"),
+                        ("0.5B, GRPO, seed 0", "grpo_0.5b.json"),
+                        ("0.5B, GRPO, seed 1", "runs/grpo_0.5b_seed1/test.json"),
+                        ("0.5B, GRPO without KL, seed 0", "ablation_no_kl.json"),
+                        ("0.5B, GRPO without KL, seed 1", "runs/ablation_no_kl_seed1/test.json"),
+                        ("1.5B, untrained", "baseline_1.5b.json"),
+                        ("1.5B, GRPO, seed 0", "grpo_1.5b.json")):
+        print(f"{label}: strict {metric(path, 'strict_accuracy')}, "
+              f"lenient {metric(path, 'lenient_accuracy')}")
+
     section("Baselines on test (greedy)")
     for label, path, rep in (("0.5B", "baseline.json", "runs/compare_baseline_repeat.json"),
                              ("1.5B", "baseline_1.5b.json", "runs/compare_baseline_1.5b_repeat.json")):
