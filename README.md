@@ -102,8 +102,7 @@ value.
 The correctness reward uses lenient extraction, so it measures arithmetic independently of
 format, and the two rewards can be compared over training.
 
-**Recipe.** Every value is set explicitly in `config/grpo.yaml`. The ablation, 1.5B and seed
-configs each change one or two keys, and a check at setup asserts that nothing else differs.
+**Recipe.** Every value is set explicitly in `config/grpo.yaml`. The ablation, 1.5B and seed configs contain only the one or two keys they change.
 
 | Setting | Value |
 |---|---|
@@ -127,8 +126,7 @@ update is a policy gradient with a group-mean baseline plus the KL term.
 **Evaluation.** Greedy decoding, at most 1,024 new tokens, one completion per problem, the same
 prompt as in training. Each evaluation reports strict accuracy, lenient accuracy, strict-parse
 rate and truncation rate, with 95% percentile bootstrap intervals (10,000 resamples of problems,
-seed 0). Comparisons between models are paired on the same problems. Every final model was
-evaluated twice, to measure run-to-run variation. Trained adapters are merged into the base in
+seed 0). Comparisons between models are paired on the same problems. The untrained models and the seed-0 trained models were each evaluated twice, to measure run-to-run variation; the seed-1 models were evaluated once. Trained adapters are merged into the base in
 fp32 and saved in bf16, as vLLM saw them during training.
 
 ## Findings
@@ -166,8 +164,7 @@ updates 0, 50, 100, 150, 200, 250, 300, 350, 400 and 435 was 52.6%, 54.4%, 56.0%
 
 ### KL ablation: collapse without the penalty, gradient spikes with it
 
-The ablation sets beta to 0 and changes nothing else. Before the runs, the reading rule was
-fixed: the effect of beta is reported for each seed pair, and the direction counts as
+The ablation sets beta to 0 and changes nothing else. Before the seed-1 runs, the reading rule was fixed: the effect of beta is reported for each seed pair, and the direction counts as
 consistent only if both differences share a sign.
 
 | Seed | With KL | Without KL | Without minus with |
@@ -254,8 +251,7 @@ with the adapter switched off, so it drifts too. In fp32 this is negligible.
 
 Repeating an identical greedy evaluation changed 146 of 1,319 completions for the untrained
 0.5B model (6 problems from correct to wrong, 2 the other way) and 541 for the untrained 1.5B
-model (46 and 44). Run-to-run differences in accuracy stayed within -0.8 to +1.5 points, the
-outer bounds of the repeats' paired intervals across all evaluations.
+model (46 and 44). The lenient accuracy difference between an evaluation and its repeat ranged from -0.3 to +0.2 points, and the paired 95% intervals of the five repeats together span -1.4 to +1.5 points.
 
 ## Measured and believed
 

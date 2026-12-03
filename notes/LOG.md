@@ -393,3 +393,10 @@ counted as allocated time (wall time x number of GPUs), failures included.
   reflects formatting, not degeneracy. It is reported as pre-registered, with this reading.
 - **Setup made reproducible:** `make download` fetches both pinned models and the pinned dataset;
   `make freeze` records the complete environment in results/environment.txt.
+- **README written** from `make summary`. A cross-check listed every README number that does
+  not appear in the summary output; all were settings, versions, a citation year or arithmetic on
+  the settings. Corrections made before the final commit: a sentence mixing the repeats accuracy
+  differences (-0.3 to +0.2 points) with their intervals (together -1.4 to +1.5); "every final
+  model was evaluated twice" (the seed-1 models were evaluated once); a claim that a setup check
+  asserts the config differences (it was a one-off command; the config files show it); and the
+  KL reading rule, which was fixed before the seed-1 runs, not before all runs.
