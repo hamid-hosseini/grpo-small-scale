@@ -377,3 +377,19 @@ counted as allocated time (wall time x number of GPUs), failures included.
   criterion of the specification (correctness flat) is not met. The rule is not changed after
   the fact; its flag is reported with this reading. A reward-curve rule cannot tell learning the
   requested format from gaming the format reward; held-out correctness can.
+
+## 2026-12-02 (step 9: preparing the README)
+
+- **Decisions:** no seed-1 replicate at 1.5B (recorded as a limitation); pyproject.toml dropped
+  from the layout, because nothing needs it; `make summary` prints every number the README quotes.
+- **Correction:** the step-5 statement that base-weight drift followed a random walk rested on
+  one run; across the 0.5B runs the drift ranges from 5.7e-07 to 1.7e-06.
+- **Correction:** the full-format rate in the 0.5B probe is 4 of 3,200; the earlier figure of
+  about 0.16% included trial completions that are not in the repository.
+- **Done late:** the committed sample of completions approved in step 5 was only added now
+  (`make samples`).
+- **Repeated-line measure:** in the 0.5B main run, the lines that repeat three or more times are
+  almost all LaTeX display delimiters (`\[` and `\]`), so for models that write LaTeX the measure
+  reflects formatting, not degeneracy. It is reported as pre-registered, with this reading.
+- **Setup made reproducible:** `make download` fetches both pinned models and the pinned dataset;
+  `make freeze` records the complete environment in results/environment.txt.

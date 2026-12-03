@@ -89,3 +89,23 @@ def fingerprint(splits):
         for r in splits[name]:
             digest.update(f"{r['id']}\t{r['question']}\t{r['gold']}\n".encode())
     return digest.hexdigest()
+
+
+
+
+def download(config_sets):
+    """Fetch everything the Makefile targets later load offline: each config set's model at
+    its pinned revision, and GSM8K at its pinned revision, loaded once so that the datasets
+    cache exists. Prints the data fingerprint, which must match tests/test_eval.py."""
+    from huggingface_hub import snapshot_download
+
+    for paths in config_sets:
+        cfg = load_config(*paths)
+        print("model:", snapshot_download(cfg["model"], revision=cfg["model_revision"]))
+    cfg = load_config(*config_sets[0])
+    splits = load_splits(cfg["dataset_revision"], cfg["val_size"], cfg["split_seed"])
+    print("data fingerprint:", fingerprint(splits))
+
+
+if __name__ == "__main__":
+    download([["config/base.yaml"], ["config/base.yaml", "config/grpo_1.5b.yaml"]])
